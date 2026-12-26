@@ -502,7 +502,8 @@ export const storefrontWithdrawalReviewSchema = z.object({
 
 export const adminStorefrontSchema = z.object({
   userId: z.string().min(1, "Select a user"),
-  action: z.enum(["ENABLE", "SUSPEND", "REVOKE", "APPROVE", "REJECT", "REACTIVATE"]),
+  action: z.enum(["ENABLE", "SUSPEND", "REVOKE", "APPROVE", "REJECT", "REACTIVATE", "TOGGLE_ACTIVE"]),
+  isActive: z.boolean().optional(),
   slug: z
     .string()
     .trim()
@@ -510,6 +511,13 @@ export const adminStorefrontSchema = z.object({
     .regex(/^[a-z0-9][a-z0-9-]{2,31}$/, "Slug must be 3-32 lowercase letters, numbers or dashes")
     .optional(),
   note: z.string().max(300).optional().or(z.literal("")),
+});
+
+export const adminStorefrontWalletAdjustSchema = z.object({
+  userId: z.string().min(1, "User is required"),
+  direction: z.enum(["CREDIT", "DEBIT"]),
+  amountGHS: z.coerce.number().positive("Amount must be greater than 0").max(100000),
+  note: z.string().trim().min(2, "Provide a short reason").max(250),
 });
 
 export const afaRegistrationSchema = z.object({

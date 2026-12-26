@@ -3,6 +3,7 @@
 import * as React from "react";
 import { useRouter } from "next/navigation";
 import { cleanDomain, buildStorefrontUrl } from "@/lib/storefront-utils";
+import { Wallet, Search, X, ExternalLink, Pause, Play } from "lucide-react";
 
 interface StorefrontRow {
   id: string;
@@ -12,6 +13,13 @@ interface StorefrontRow {
   status: string;
   isActive?: boolean;
   owner: string;
+  ownerName?: string;
+  ownerEmail?: string;
+  balanceGHS: number;
+  pendingBalanceGHS: number;
+  orderCount: number;
+  grossSalesGHS: number;
+  commissionGHS: number;
 }
 interface Candidate {
   id: string;
@@ -62,6 +70,87 @@ export function AdminStorefrontPanel({
   const [approveSlugs, setApproveSlugs] = React.useState<Record<string, string>>({});
   const [msg, setMsg] = React.useState<{ kind: "ok" | "err"; text: string } | null>(null);
   const [busy, setBusy] = React.useState(false);
+
+  // Search / filter + Wallet adjustment modal state
+  const [search, setSearch] = React.useState("");
+  const [statusFilter, setStatusFilter] = React.useState<string>("ALL");
+  const [adjustTarget, setAdjustTarget] = React.useState<StorefrontRow | null>(null);
+  const [adjustDir, setAdjustDir] = React.useState<"CREDIT" | "DEBIT">("CREDIT");
+  const [adjustAmount, setAdjustAmount] = React.useState("");
+  const [adjustNote, setAdjustNote] = React.useState("");
+  const [adjustBusy, setAdjustBusy] = React.useState(false);
+
+  const totalBalanceGHS = React.useMemo(
+    () => storefronts.reduce((sum, s) => sum + (s.balanceGHS || 0), 0),
+    [storefronts]
+  );
+  const totalPendingGHS = React.useMemo(
+    () => storefronts.reduce((sum, s) => sum + (s.pendingBalanceGHS || 0), 0),
+    [storefronts]
+  );
+  const totalPendingWithdrawalGHS = React.useMemo(
+    () => pendingWithdrawals.reduce((sum, w) => sum + (w.amount || 0), 0),
+    [pendingWithdrawals]
+  );
+  const enabledCount = React.useMemo(
+    () => storefronts.filter((s) => s.status === "ENABLED").length,
+    [storefronts]
+  );
+
+  const filteredStorefronts = React.useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return storefronts.filter((s) => {
+      if (statusFilter !== "ALL" && s.status !== statusFilter) return false;
+      if (!q) return true;
+      return (
+        s.name.toLowerCase().includes(q) ||
+        s.slug.toLowerCase().includes(q) ||
+        s.owner.toLowerCase().includes(q)
+      );
+    });
+  }, [storefronts, search, statusFilter]);
+
+  async function toggleActive(sf: StorefrontRow) {
+    const next = sf.isActive === false;
+    await call(
+      "/api/admin/storefronts",
+      { userId: sf.userId, action: "TOGGLE_ACTIVE", isActive: next },
+      `Storefront ${next ? "resumed" : "paused"} for ${sf.name}.`
+    );
+  }
+
+  async function submitWalletAdjust(e: React.FormEvent) {
+    e.preventDefault();
+    if (!adjustTarget) return;
+    setAdjustBusy(true);
+    setMsg(null);
+    try {
+      const res = await fetch("/api/admin/storefronts/wallet", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          userId: adjustTarget.userId,
+          direction: adjustDir,
+          amountGHS: Number(adjustAmount),
+          note: adjustNote.trim(),
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error ?? "Adjustment failed");
+      setMsg({
+        kind: "ok",
+        text: `${adjustDir === "CREDIT" ? "Credited" : "Debited"} GHS ${Number(adjustAmount).toFixed(2)} ${adjustDir === "CREDIT" ? "to" : "from"} ${adjustTarget.name} (new balance: GHS ${Number(data.balanceGHS).toFixed(2)}).`,
+      });
+      setAdjustTarget(null);
+      setAdjustAmount("");
+      setAdjustNote("");
+      router.refresh();
+    } catch (err) {
+      setMsg({ kind: "err", text: err instanceof Error ? err.message : "Adjustment failed" });
+    } finally {
+      setAdjustBusy(false);
+    }
+  }
 
   async function toggleMasterStorefronts() {
     setTogglingMaster(true);
@@ -164,6 +253,54 @@ export function AdminStorefrontPanel({
           {msg.text}
         </p>
       )}
+
+      {/* 4-Cell Storefront Telemetry Strip */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 rounded-lg border border-[#DFDBD2] bg-white divide-y lg:divide-y-0 lg:divide-x divide-[#DFDBD2] dark:border-[#2E2D28] dark:bg-[#181815] dark:divide-[#2E2D28]">
+        <div className="px-4 py-3.5 border-r lg:border-r-0 border-[#DFDBD2] dark:border-[#2E2D28]">
+          <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-[#5C5A54] dark:text-[#9A968C]">
+            Storefronts
+          </p>
+          <p className="mt-1 font-mono text-xl font-bold tabular-nums text-[#141413] dark:text-[#F2EFE9]">
+            {storefronts.length}
+          </p>
+          <p className="mt-0.5 font-mono text-[10px] text-[#1F5C45] dark:text-[#4FA886]">
+            {enabledCount} live
+          </p>
+        </div>
+        <div className="px-4 py-3.5">
+          <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-[#5C5A54] dark:text-[#9A968C]">
+            Available Wallets
+          </p>
+          <p className="mt-1 font-mono text-xl font-bold tabular-nums text-[#1F5C45] dark:text-[#4FA886]">
+            GHS {totalBalanceGHS.toFixed(2)}
+          </p>
+          <p className="mt-0.5 font-mono text-[10px] text-[#5C5A54] dark:text-[#9A968C]">
+            Withdrawable total
+          </p>
+        </div>
+        <div className="px-4 py-3.5 border-r lg:border-r-0 border-[#DFDBD2] dark:border-[#2E2D28]">
+          <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-[#5C5A54] dark:text-[#9A968C]">
+            Pending Clearing
+          </p>
+          <p className="mt-1 font-mono text-xl font-bold tabular-nums text-[#8F6700] dark:text-[#E5B842]">
+            GHS {totalPendingGHS.toFixed(2)}
+          </p>
+          <p className="mt-0.5 font-mono text-[10px] text-[#5C5A54] dark:text-[#9A968C]">
+            Awaiting delivery
+          </p>
+        </div>
+        <div className="px-4 py-3.5">
+          <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-[#5C5A54] dark:text-[#9A968C]">
+            Pending Payouts
+          </p>
+          <p className="mt-1 font-mono text-xl font-bold tabular-nums text-[#C84B2A] dark:text-[#E2603C]">
+            GHS {totalPendingWithdrawalGHS.toFixed(2)}
+          </p>
+          <p className="mt-0.5 font-mono text-[10px] text-[#5C5A54] dark:text-[#9A968C]">
+            {pendingWithdrawals.length} request{pendingWithdrawals.length === 1 ? "" : "s"}
+          </p>
+        </div>
+      </div>
 
       {/* Master Storefront Killswitch Card */}
       <div className={`rounded-lg border p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4 transition ${
@@ -311,86 +448,257 @@ export function AdminStorefrontPanel({
         </button>
       </form>
 
-      {/* Storefront list */}
+      {/* Search & Status Filter Toolbar */}
+      <div className="flex flex-wrap items-center justify-between gap-2.5">
+        <div className="relative flex-1 min-w-[220px] max-w-sm">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#5C5A54] dark:text-[#9A968C]" />
+          <input
+            type="text"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search store name, slug, or owner…"
+            className="h-9 w-full rounded-md border border-[#DFDBD2] bg-white pl-9 pr-3 text-xs text-[#141413] placeholder:text-[#5C5A54]/70 focus:border-[#C84B2A] focus:outline-none dark:border-[#2E2D28] dark:bg-[#181815] dark:text-[#F2EFE9]"
+          />
+        </div>
+        <select
+          value={statusFilter}
+          onChange={(e) => setStatusFilter(e.target.value)}
+          className="h-9 rounded-md border border-[#DFDBD2] bg-white px-3 font-mono text-xs text-[#141413] dark:border-[#2E2D28] dark:bg-[#181815] dark:text-[#F2EFE9]"
+        >
+          <option value="ALL">All statuses ({storefronts.length})</option>
+          <option value="ENABLED">Enabled</option>
+          <option value="SUSPENDED">Suspended</option>
+          <option value="PENDING">Pending</option>
+          <option value="NOT_ENABLED">Revoked</option>
+          <option value="REJECTED">Rejected</option>
+        </select>
+      </div>
+
+      {/* Storefront list with Wallet Balances & Admin Controls */}
       <div className="overflow-x-auto rounded-lg border border-[#DFDBD2] bg-white dark:border-[#2E2D28] dark:bg-[#181815]">
         <table className="w-full text-left text-sm">
-          <thead className="bg-[#F6F4EF] text-xs uppercase text-[#5C5A54] dark:bg-[#22221E]">
+          <thead className="border-b border-[#DFDBD2] bg-[#F6F4EF] font-mono text-[10px] font-semibold uppercase tracking-wider text-[#5C5A54] dark:border-[#2E2D28] dark:bg-[#22221E] dark:text-[#9A968C]">
             <tr>
-              <th className="px-4 py-2">Owner</th>
-              <th className="px-4 py-2">Store</th>
-              <th className="px-4 py-2">Status</th>
-              <th className="px-4 py-2">Actions</th>
+              <th className="px-4 py-2.5">Owner &amp; Store</th>
+              <th className="px-4 py-2.5 text-right">Available Bal</th>
+              <th className="px-4 py-2.5 text-right">Pending Bal</th>
+              <th className="px-4 py-2.5 text-right">Orders / Sales</th>
+              <th className="px-4 py-2.5">Status</th>
+              <th className="px-4 py-2.5 text-right">Actions</th>
             </tr>
           </thead>
-          <tbody>
-            {storefronts.length === 0 && (
-              <tr><td colSpan={4} className="px-4 py-6 text-center text-[#5C5A54]">No storefronts yet</td></tr>
+          <tbody className="divide-y divide-[#DFDBD2] dark:divide-[#2E2D28]">
+            {filteredStorefronts.length === 0 && (
+              <tr><td colSpan={6} className="px-4 py-8 text-center text-xs text-[#5C5A54]">No storefronts match your filter.</td></tr>
             )}
-            {storefronts.map((s) => (
-              <tr key={s.id} className="border-t border-[#DFDBD2] dark:border-[#2E2D28]">
-                <td className="px-4 py-2">{s.owner}</td>
-                <td className="px-4 py-2">
-                  <a
-                    href={buildStorefrontUrl(s.slug, storefrontDomain)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-semibold text-brand-600 hover:underline dark:text-brand-400"
-                  >
-                    {storefrontDomain}/{s.slug}
-                  </a>
-                  <span className="ml-2 text-[#5C5A54]">{s.name}</span>
+            {filteredStorefronts.map((s) => (
+              <tr key={s.id} className="hover:bg-[#F6F4EF]/60 dark:hover:bg-[#22221E]/40 transition-colors">
+                <td className="px-4 py-3">
+                  <div className="flex items-center gap-1.5">
+                    <span className="font-semibold text-[#141413] dark:text-[#F2EFE9]">{s.name}</span>
+                    <a
+                      href={buildStorefrontUrl(s.slug, storefrontDomain)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-brand-600 hover:text-brand-500 dark:text-brand-400"
+                      title={`Open /store/${s.slug}`}
+                    >
+                      <ExternalLink className="h-3.5 w-3.5" />
+                    </a>
+                  </div>
+                  <p className="font-mono text-[10px] text-[#5C5A54] dark:text-[#9A968C]">
+                    /{s.slug} · {s.owner}
+                  </p>
                 </td>
-                <td className="px-4 py-2">
+                <td className="px-4 py-3 text-right font-mono text-sm font-bold tabular-nums text-[#1F5C45] dark:text-[#4FA886] whitespace-nowrap">
+                  GHS {s.balanceGHS.toFixed(2)}
+                </td>
+                <td className="px-4 py-3 text-right font-mono text-xs font-semibold tabular-nums text-[#8F6700] dark:text-[#E5B842] whitespace-nowrap">
+                  GHS {s.pendingBalanceGHS.toFixed(2)}
+                </td>
+                <td className="px-4 py-3 text-right whitespace-nowrap">
+                  <p className="font-mono text-xs font-semibold tabular-nums text-[#141413] dark:text-[#F2EFE9]">
+                    {s.orderCount} orders
+                  </p>
+                  <p className="font-mono text-[10px] tabular-nums text-[#5C5A54] dark:text-[#9A968C]">
+                    GHS {s.grossSalesGHS.toFixed(2)} gross
+                  </p>
+                </td>
+                <td className="px-4 py-3">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${s.status === "ENABLED" ? "bg-forest-500/10 text-forest-500 dark:bg-forest-500/15 dark:text-[#34966F]" : s.status === "SUSPENDED" ? "bg-[#B8860B]/10 text-[#7A5900] dark:bg-[#B8860B]/15 dark:text-[#E5B842]" : s.status === "PENDING" ? "bg-brand-100 text-brand-700 dark:bg-brand-500/15 dark:text-brand-300" : s.status === "REJECTED" ? "bg-[#B3261E]/10 text-[#B3261E] dark:bg-[#B3261E]/20 dark:text-[#E05A4F]" : "bg-[#EDEAE2] text-[#5C5A54] dark:bg-[#2E2D28]"}`}>
+                    <span className={`rounded-sm border px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider ${s.status === "ENABLED" ? "border-[#1F5C45]/30 bg-[#1F5C45]/10 text-[#1F5C45] dark:border-[#4FA886]/30 dark:text-[#4FA886]" : s.status === "SUSPENDED" ? "border-[#B8860B]/30 bg-[#B8860B]/10 text-[#7A5900] dark:border-[#E5B842]/30 dark:text-[#E5B842]" : s.status === "PENDING" ? "border-brand-500/30 bg-brand-500/10 text-brand-700 dark:text-brand-300" : s.status === "REJECTED" ? "border-[#B3261E]/30 bg-[#B3261E]/10 text-[#B3261E] dark:border-[#E05A4F]/30 dark:text-[#E05A4F]" : "border-[#DFDBD2] bg-[#EDEAE2] text-[#5C5A54] dark:border-[#2E2D28] dark:bg-[#2E2D28]"}`}>
                       {s.status}
                     </span>
                     {s.status === "ENABLED" && s.isActive === false && (
-                      <span className="rounded-full bg-[#B8860B]/10 px-2 py-0.5 text-[11px] font-medium text-[#7A5900] dark:bg-[#B8860B]/15 dark:text-[#E5B842]">
-                        Paused by user
+                      <span className="rounded-sm border border-[#B8860B]/30 bg-[#B8860B]/10 px-1.5 py-0.5 font-mono text-[9px] font-semibold uppercase text-[#7A5900] dark:text-[#E5B842]">
+                        Paused
                       </span>
                     )}
                   </div>
                 </td>
-                <td className="px-4 py-2">
-                  {s.status === "ENABLED" ? (
-                    <button onClick={() => setStatus(s, "SUSPEND")} disabled={busy} className="rounded-lg bg-[#B8860B] px-3 py-1 text-xs font-semibold text-white hover:bg-[#B8860B] disabled:opacity-50">
-                      Suspend
+                <td className="px-4 py-3">
+                  <div className="flex items-center justify-end gap-1.5 flex-wrap">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setAdjustTarget(s);
+                        setAdjustDir("CREDIT");
+                        setAdjustAmount("");
+                        setAdjustNote("");
+                      }}
+                      disabled={busy}
+                      className="inline-flex items-center gap-1 rounded-md border border-[#DFDBD2] bg-[#F6F4EF] px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#141413] hover:border-[#C84B2A] dark:border-[#2E2D28] dark:bg-[#22221E] dark:text-[#F2EFE9] cursor-pointer disabled:opacity-50"
+                      title="Credit or debit storefront wallet"
+                    >
+                      <Wallet className="h-3 w-3 text-[#C84B2A] dark:text-[#E2603C]" />
+                      Wallet
                     </button>
-                  ) : s.status === "SUSPENDED" ? (
-                    <div className="flex items-center gap-1.5">
+
+                    {s.status === "ENABLED" && (
+                      <button
+                        type="button"
+                        onClick={() => toggleActive(s)}
+                        disabled={busy}
+                        className="inline-flex items-center gap-1 rounded-md border border-[#DFDBD2] bg-white px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#5C5A54] hover:text-[#141413] dark:border-[#2E2D28] dark:bg-[#181815] dark:text-[#9A968C] dark:hover:text-[#F2EFE9] cursor-pointer disabled:opacity-50"
+                      >
+                        {s.isActive === false ? <Play className="h-3 w-3" /> : <Pause className="h-3 w-3" />}
+                        {s.isActive === false ? "Resume" : "Pause"}
+                      </button>
+                    )}
+
+                    {s.status === "ENABLED" ? (
+                      <button onClick={() => setStatus(s, "SUSPEND")} disabled={busy} className="rounded-md bg-[#B8860B] px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-white hover:bg-[#9A6E08] cursor-pointer disabled:opacity-50">
+                        Suspend
+                      </button>
+                    ) : s.status === "SUSPENDED" ? (
+                      <>
+                        <button
+                          onClick={() => setStatus(s, "REACTIVATE")}
+                          disabled={busy}
+                          className="rounded-md bg-[#1F5C45] px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-white hover:bg-[#184836] cursor-pointer disabled:opacity-50"
+                        >
+                          Re-enable
+                        </button>
+                        <button
+                          onClick={() => setStatus(s, "REVOKE")}
+                          disabled={busy}
+                          className="rounded-md bg-[#B3261E] px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-white hover:bg-[#8E1E18] cursor-pointer disabled:opacity-50"
+                        >
+                          Revoke
+                        </button>
+                      </>
+                    ) : s.status === "NOT_ENABLED" || s.status === "REJECTED" ? (
                       <button
                         onClick={() => setStatus(s, "REACTIVATE")}
                         disabled={busy}
-                        className="rounded-lg bg-forest-500 px-3 py-1 text-xs font-semibold text-white hover:bg-forest-500 disabled:opacity-50"
+                        className="rounded-md bg-[#1F5C45] px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-white hover:bg-[#184836] cursor-pointer disabled:opacity-50"
                       >
                         Re-enable
                       </button>
-                      <button
-                        onClick={() => setStatus(s, "REVOKE")}
-                        disabled={busy}
-                        className="rounded-lg bg-[#B3261E] px-3 py-1 text-xs font-semibold text-white hover:bg-[#B3261E] disabled:opacity-50"
-                      >
-                        Revoke
-                      </button>
-                    </div>
-                  ) : s.status === "NOT_ENABLED" || s.status === "REJECTED" ? (
-                    <button
-                      onClick={() => setStatus(s, "REACTIVATE")}
-                      disabled={busy}
-                      className="rounded-lg bg-forest-500 px-3 py-1 text-xs font-semibold text-white hover:bg-forest-500 disabled:opacity-50"
-                    >
-                      Re-enable
-                    </button>
-                  ) : (
-                    <span className="text-xs text-[#5C5A54]">—</span>
-                  )}
+                    ) : null}
+                  </div>
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
+
+      {/* Wallet Adjustment Modal */}
+      {adjustTarget && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div
+            className="fixed inset-0 bg-[#10100E]/65 backdrop-blur-[2px]"
+            onClick={() => !adjustBusy && setAdjustTarget(null)}
+          />
+          <form
+            onSubmit={submitWalletAdjust}
+            className="relative z-10 w-full max-w-md rounded-md border border-[#DFDBD2] border-t-2 border-t-[#C84B2A] bg-white p-5 space-y-4 dark:border-[#2E2D28] dark:border-t-[#E2603C] dark:bg-[#181815]"
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-widest text-[#C84B2A] dark:text-[#E2603C]">
+                  Storefront Wallet Control
+                </p>
+                <h3 className="font-display text-lg font-bold text-[#141413] dark:text-[#F2EFE9]">
+                  {adjustTarget.name}
+                </h3>
+                <p className="font-mono text-[11px] text-[#5C5A54] dark:text-[#9A968C]">
+                  Current available: <strong className="text-[#1F5C45] dark:text-[#4FA886]">GHS {adjustTarget.balanceGHS.toFixed(2)}</strong>
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setAdjustTarget(null)}
+                disabled={adjustBusy}
+                className="rounded-sm border border-[#DFDBD2] p-1 text-[#5C5A54] hover:text-[#141413] dark:border-[#2E2D28] dark:text-[#9A968C] cursor-pointer"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2 rounded-md border border-[#DFDBD2] bg-[#F6F4EF] p-1 dark:border-[#2E2D28] dark:bg-[#10100E]">
+              {(["CREDIT", "DEBIT"] as const).map((dir) => (
+                <button
+                  key={dir}
+                  type="button"
+                  onClick={() => setAdjustDir(dir)}
+                  className={`h-8 rounded-sm font-mono text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer ${
+                    adjustDir === dir
+                      ? dir === "CREDIT"
+                        ? "bg-[#1F5C45] text-white"
+                        : "bg-[#B3261E] text-white"
+                      : "text-[#5C5A54] dark:text-[#9A968C]"
+                  }`}
+                >
+                  {dir === "CREDIT" ? "+ Credit" : "− Debit"}
+                </button>
+              ))}
+            </div>
+
+            <div className="space-y-1">
+              <label className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#5C5A54] dark:text-[#9A968C]">
+                Amount (GHS)
+              </label>
+              <input
+                type="number"
+                step="0.01"
+                min="0.01"
+                required
+                value={adjustAmount}
+                onChange={(e) => setAdjustAmount(e.target.value)}
+                placeholder="50.00"
+                className="h-10 w-full rounded-md border border-[#DFDBD2] bg-[#F6F4EF] px-3 font-mono text-sm tabular-nums text-[#141413] focus:border-[#C84B2A] focus:outline-none dark:border-[#2E2D28] dark:bg-[#10100E] dark:text-[#F2EFE9]"
+              />
+            </div>
+
+            <div className="space-y-1">
+              <label className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#5C5A54] dark:text-[#9A968C]">
+                Reason / Audit Note
+              </label>
+              <input
+                type="text"
+                required
+                minLength={2}
+                value={adjustNote}
+                onChange={(e) => setAdjustNote(e.target.value)}
+                placeholder="e.g. Commission correction or manual payout"
+                className="h-10 w-full rounded-md border border-[#DFDBD2] bg-[#F6F4EF] px-3 text-xs text-[#141413] focus:border-[#C84B2A] focus:outline-none dark:border-[#2E2D28] dark:bg-[#10100E] dark:text-[#F2EFE9]"
+              />
+            </div>
+
+            <button
+              type="submit"
+              disabled={adjustBusy}
+              className={`h-10 w-full rounded-md font-mono text-xs font-semibold uppercase tracking-wider text-white transition-colors cursor-pointer disabled:opacity-50 ${
+                adjustDir === "CREDIT" ? "bg-[#1F5C45] hover:bg-[#184836]" : "bg-[#B3261E] hover:bg-[#8E1E18]"
+              }`}
+            >
+              {adjustBusy ? "Applying…" : `Confirm ${adjustDir === "CREDIT" ? "Credit" : "Debit"}`}
+            </button>
+          </form>
+        </div>
+      )}
 
       {/* Pending withdrawals */}
       <section>

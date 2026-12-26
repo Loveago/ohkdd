@@ -7,7 +7,7 @@ import { Store, Banknote, AlertCircle } from "lucide-react";
 
 export default async function AdminStorefrontsPage() {
   await requireAdmin();
-  const [storefronts, users, withdrawals, applications, storefrontEnabledSetting] = await Promise.all([
+  const [storefronts, users, withdrawals, applications, storefrontEnabledSetting, wallets, orderStats] = await Promise.all([
     prisma.storefront.findMany({
       include: { user: { select: { name: true, email: true } } },
       orderBy: { createdAt: "desc" },
@@ -28,7 +28,28 @@ export default async function AdminStorefrontsPage() {
       orderBy: { updatedAt: "asc" },
     }),
     prisma.systemSetting.findUnique({ where: { key: "storefront_feature_enabled" } }),
+    prisma.storefrontWallet.findMany({
+      select: { userId: true, balance: true, pendingBalance: true },
+    }),
+    prisma.storefrontOrder.groupBy({
+      by: ["storefrontId"],
+      where: { paidAt: { not: null } },
+      _count: { id: true },
+      _sum: { sellingPrice: true, commission: true },
+    }),
   ]);
+
+  const walletByUser = new Map(wallets.map((w) => [w.userId, w]));
+  const statsByStorefront = new Map(
+    orderStats.map((row) => [
+      row.storefrontId,
+      {
+        orderCount: row._count.id,
+        grossSalesGHS: fromPesewas(row._sum.sellingPrice ?? 0),
+        commissionGHS: fromPesewas(row._sum.commission ?? 0),
+      },
+    ])
+  );
 
   const storefrontUserIds = new Set(storefronts.map((s) => s.userId));
   const candidates = users.filter((u) => !storefrontUserIds.has(u.id));
@@ -93,15 +114,26 @@ export default async function AdminStorefrontsPage() {
       )}
 
       <AdminStorefrontPanel
-        storefronts={storefronts.map((s) => ({
-          id: s.id,
-          userId: s.userId,
-          slug: s.slug,
-          name: s.name,
-          status: s.status,
-          isActive: s.isActive,
-          owner: `${s.user.name} (${s.user.email})`,
-        }))}
+        storefronts={storefronts.map((s) => {
+          const w = walletByUser.get(s.userId);
+          const st = statsByStorefront.get(s.id);
+          return {
+            id: s.id,
+            userId: s.userId,
+            slug: s.slug,
+            name: s.name,
+            status: s.status,
+            isActive: s.isActive,
+            owner: `${s.user.name} (${s.user.email})`,
+            ownerName: s.user.name,
+            ownerEmail: s.user.email,
+            balanceGHS: fromPesewas(w?.balance ?? 0),
+            pendingBalanceGHS: fromPesewas(w?.pendingBalance ?? 0),
+            orderCount: st?.orderCount ?? 0,
+            grossSalesGHS: st?.grossSalesGHS ?? 0,
+            commissionGHS: st?.commissionGHS ?? 0,
+          };
+        })}
         candidates={candidates.map((u) => ({ id: u.id, label: `${u.name} (${u.email})` }))}
         pendingWithdrawals={withdrawals.map((w) => ({
           id: w.id,

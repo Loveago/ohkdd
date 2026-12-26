@@ -126,6 +126,15 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ storefront });
     }
 
+    if (input.action === "TOGGLE_ACTIVE") {
+      const nextActive = typeof input.isActive === "boolean" ? input.isActive : !existing.isActive;
+      const storefront = await prisma.storefront.update({
+        where: { id: existing.id },
+        data: { isActive: nextActive },
+      });
+      return NextResponse.json({ storefront });
+    }
+
     // REVOKE — store stays visible to its owner but the public page closes
     // and new sales stop (§6). Wallet + history are preserved.
     const storefront = await prisma.storefront.update({
