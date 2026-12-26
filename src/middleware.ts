@@ -17,13 +17,16 @@ const ADMIN_ONLY_PREFIXES = [
 
 import { cleanDomain } from "@/lib/storefront-utils";
 
-const STOREFRONT_DOMAIN = cleanDomain(
-  process.env.STOREFRONT_DOMAIN || process.env.NEXT_PUBLIC_STOREFRONT_DOMAIN,
-  "cmtshop.net"
-);
+const EXPLICIT_STOREFRONT_DOMAIN =
+  process.env.STOREFRONT_DOMAIN || process.env.NEXT_PUBLIC_STOREFRONT_DOMAIN || "";
+const STOREFRONT_DOMAIN = EXPLICIT_STOREFRONT_DOMAIN
+  ? cleanDomain(EXPLICIT_STOREFRONT_DOMAIN, "")
+  : "";
 const MAIN_DOMAIN = cleanDomain(
-  process.env.MAIN_DOMAIN || process.env.NEXT_PUBLIC_MAIN_DOMAIN,
-  "commontech.net"
+  process.env.MAIN_DOMAIN ||
+    process.env.NEXT_PUBLIC_MAIN_DOMAIN ||
+    process.env.VERCEL_PROJECT_PRODUCTION_URL,
+  "ohkdd.vercel.app"
 );
 
 export async function middleware(request: NextRequest) {
@@ -31,7 +34,8 @@ export async function middleware(request: NextRequest) {
   const rawHost = request.headers.get("x-forwarded-host") || request.headers.get("host") || "";
   const host = cleanDomain(rawHost);
   const isLocalhost = host.startsWith("localhost") || host.startsWith("127.0.0.1");
-  const isStorefrontDomain = !isLocalhost && host === STOREFRONT_DOMAIN;
+  const hasSeparateStorefrontDomain = Boolean(STOREFRONT_DOMAIN && STOREFRONT_DOMAIN !== host);
+  const isStorefrontDomain = !isLocalhost && Boolean(STOREFRONT_DOMAIN) && host === STOREFRONT_DOMAIN;
 
   // ---------------------------------------------------------------------------
   // 1. STOREFRONT DOMAIN ROUTING
@@ -120,11 +124,12 @@ export async function middleware(request: NextRequest) {
   // 2. MAIN PLATFORM ROUTING (mycedinet.com / localhost)
   // ---------------------------------------------------------------------------
 
-  // Friendly /@slug redirects to the dedicated storefront domain (or rewrites in local dev)
+  // Friendly /@slug redirects to the dedicated storefront domain when configured,
+  // otherwise rewrites directly to /store/:slug on the current host.
   if (pathname.startsWith("/@")) {
     const slug = pathname.slice(2).replace(/\/+$/, "");
     if (/^[a-z0-9-]{3,32}$/.test(slug)) {
-      if (isLocalhost) {
+      if (isLocalhost || !hasSeparateStorefrontDomain) {
         const url = request.nextUrl.clone();
         url.pathname = `/store/${slug}`;
         return NextResponse.rewrite(url);
@@ -171,8 +176,8 @@ export async function middleware(request: NextRequest) {
     }
   }
 
-  // If in production on main domain and visitor accesses /store/slug, redirect to clean storefront domain
-  if (!isLocalhost && pathname.startsWith("/store/")) {
+  // Only redirect /store/:slug to a separate storefront domain if one is explicitly configured.
+  if (!isLocalhost && hasSeparateStorefrontDomain && pathname.startsWith("/store/")) {
     const cleanPath = pathname.replace(/^\/store/, "");
     return NextResponse.redirect(`https://${STOREFRONT_DOMAIN}${cleanPath}${search}`);
   }
