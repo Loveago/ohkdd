@@ -137,7 +137,7 @@ export default async function DashboardPage() {
               className="inline-flex h-9 items-center gap-1.5 rounded-md bg-[#C84B2A] hover:bg-[#A93A1E] dark:bg-[#E2603C] dark:hover:bg-[#C84B2A] px-3.5 text-xs font-semibold text-white transition-colors"
             >
               <Zap className="h-3.5 w-3.5" strokeWidth={1.75} />
-              <span>Buy Now</span>
+              <span>Buy Data</span>
             </Link>
             <Link
               href="/dashboard/send"

@@ -11,6 +11,7 @@ import {
   Loader2,
   ArrowRight,
   ShieldCheck,
+  Wallet,
   X,
   Check,
   Flame,
@@ -71,6 +72,7 @@ export default function BuyNowPage() {
   const { toast } = useToast();
   const [packages, setPackages] = useState<DataPackage[]>([]);
   const [loading, setLoading] = useState(true);
+  const [walletBalance, setWalletBalance] = useState<number>(0);
   const [submissionEnabled, setSubmissionEnabled] = useState(true);
   const [networkAvailability, setNetworkAvailability] = useState<Record<string, boolean>>({});
 
@@ -81,9 +83,16 @@ export default function BuyNowPage() {
   const [selectedPkg, setSelectedPkg] = useState<DataPackage | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
   const [phone, setPhone] = useState("");
+  const [paymentMethod, setPaymentMethod] = useState<"PAYSTACK" | "WALLET">("PAYSTACK");
   const [formError, setFormError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const phoneInputRef = useRef<HTMLInputElement>(null);
+  const [walletSuccess, setWalletSuccess] = useState<{
+    phone: string;
+    gbAmount: number;
+    network: string;
+    price: number;
+  } | null>(null);
 
   // Return status banner after Paystack redirect
   const [paystackReturn, setPaystackReturn] = useState<{
@@ -98,6 +107,7 @@ export default function BuyNowPage() {
       if (res.ok) {
         const data = await res.json();
         setPackages(data.packages || []);
+        if (typeof data.userBalance === "number") setWalletBalance(data.userBalance);
         if (data.submissionEnabled === false) setSubmissionEnabled(false);
         if (data.networkAvailability && typeof data.networkAvailability === "object") {
           setNetworkAvailability(data.networkAvailability);
@@ -191,7 +201,11 @@ export default function BuyNowPage() {
   const basePesewas = Math.round(selectedPrice * 100);
   const feePesewas = Math.round(basePesewas * 0.02);
   const paystackFee = feePesewas / 100;
-  const totalPayable = (basePesewas + feePesewas) / 100;
+  const totalPaystackPayable = (basePesewas + feePesewas) / 100;
+  const activeFee = paymentMethod === "PAYSTACK" ? paystackFee : 0;
+  const totalPayable = paymentMethod === "PAYSTACK" ? totalPaystackPayable : selectedPrice;
+  const insufficientWallet = paymentMethod === "WALLET" && walletBalance < selectedPrice;
+  const walletAfter = Math.max(0, walletBalance - selectedPrice);
 
   const handlePay = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -200,6 +214,64 @@ export default function BuyNowPage() {
 
     if (!phoneValid) {
       setFormError("Enter a valid 10-digit Ghana phone number (e.g. 0241234567).");
+      return;
+    }
+
+    if (paymentMethod === "WALLET") {
+      if (walletBalance < selectedPrice) {
+        setFormError(
+          `Insufficient wallet balance. Requires ${formatGHS(selectedPrice)}, available ${formatGHS(walletBalance)}.`
+        );
+        return;
+      }
+
+      setSubmitting(true);
+      try {
+        const res = await fetch("/api/orders", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            orders: [
+              {
+                phoneNumber: cleanPhone,
+                network: selectedPkg.network,
+                gbAmount: selectedPkg.gbAmount,
+                packageId: selectedPkg.id,
+              },
+            ],
+          }),
+        });
+
+        const data = await res.json();
+        if (!res.ok) {
+          setFormError(data.error || "Wallet order dispatch failed.");
+          setSubmitting(false);
+          return;
+        }
+
+        toast(`Order dispatched for ${cleanPhone}!`, "success");
+        setWalletSuccess({
+          phone: cleanPhone,
+          gbAmount: selectedPkg.gbAmount,
+          network: selectedPkg.network,
+          price: selectedPrice,
+        });
+        if (typeof data.newBalance === "number") {
+          setWalletBalance(data.newBalance);
+          window.dispatchEvent(
+            new CustomEvent("balance-update", { detail: { balance: data.newBalance } })
+          );
+        } else {
+          window.dispatchEvent(new Event("balance-update"));
+        }
+        setModalOpen(false);
+        setPhone("");
+        loadPackages();
+      } catch {
+        setFormError("Network connection error. Please try again.");
+      } finally {
+        setSubmitting(false);
+      }
       return;
     }
 
@@ -266,6 +338,32 @@ export default function BuyNowPage() {
         <div className="flex items-center gap-3 rounded-md border border-[#B3261E]/30 bg-[#B3261E]/10 px-4 py-3 text-xs font-medium text-[#B3261E] dark:text-[#E05A4F]">
           <WifiOff className="h-4 w-4 shrink-0" strokeWidth={1.75} />
           <span>Order placement is currently paused by administrator. Please check back shortly.</span>
+        </div>
+      )}
+
+      {/* Wallet Success Banner */}
+      {walletSuccess && (
+        <div className="flex items-center justify-between gap-3 rounded-md border border-[#1F5C45]/30 bg-[#1F5C45]/10 px-4 py-3 text-xs text-[#1F5C45] dark:border-[#52B788]/30 dark:bg-[#1F5C45]/20 dark:text-[#52B788]">
+          <div className="flex items-center gap-2.5 flex-wrap">
+            <CheckCircle2 className="h-4 w-4 shrink-0" strokeWidth={1.75} />
+            <span>
+              Dispatched <strong className="font-mono tabular-nums">{walletSuccess.gbAmount}GB</strong>{" "}
+              ({getCarrierLabel(walletSuccess.network)}) to{" "}
+              <strong className="font-mono tabular-nums">{walletSuccess.phone}</strong> from wallet for{" "}
+              <strong className="font-mono tabular-nums">{formatGHS(walletSuccess.price)}</strong> (no fee).
+            </span>
+            <Link href="/dashboard/orders" className="underline font-semibold underline-offset-2">
+              View Orders →
+            </Link>
+          </div>
+          <button
+            type="button"
+            onClick={() => setWalletSuccess(null)}
+            className="rounded-sm p-1 hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer"
+            aria-label="Dismiss"
+          >
+            <X className="h-3.5 w-3.5" strokeWidth={1.75} />
+          </button>
         </div>
       )}
 
@@ -633,7 +731,102 @@ export default function BuyNowPage() {
                 )}
               </div>
 
-              {/* Payment Breakdown (2% Paystack Fee) */}
+              {/* 03 / Payment Method Selector (Paystack on top, Wallet below) */}
+              <div className="space-y-2">
+                <span className="block font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#5C5A54] dark:text-[#9A968C]">
+                  03 / Payment Method
+                </span>
+
+                <div className="space-y-2">
+                  {/* Paystack Option (top) */}
+                  <button
+                    type="button"
+                    disabled={submitting}
+                    onClick={() => {
+                      setPaymentMethod("PAYSTACK");
+                      setFormError(null);
+                    }}
+                    className={cn(
+                      "flex w-full items-center justify-between rounded-md border p-3 text-left transition-colors cursor-pointer",
+                      paymentMethod === "PAYSTACK"
+                        ? "border-[#C84B2A] bg-[#C84B2A]/5 dark:border-[#E2603C] dark:bg-[#E2603C]/10"
+                        : "border-[#DFDBD2] bg-[#F6F4EF] hover:border-[#141413]/30 dark:border-[#2E2D28] dark:bg-[#10100E]"
+                    )}
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <CreditCard
+                        className="h-4 w-4 text-[#C84B2A] dark:text-[#E2603C]"
+                        strokeWidth={1.75}
+                      />
+                      <div>
+                        <p className="text-xs font-semibold text-[#141413] dark:text-[#F2EFE9]">
+                          Paystack (MoMo / Card)
+                        </p>
+                        <p className="font-mono text-[10px] text-[#5C5A54] dark:text-[#9A968C]">
+                          Direct checkout · 2% processing fee
+                        </p>
+                      </div>
+                    </div>
+                    <span
+                      className={cn(
+                        "h-4 w-4 rounded-full border flex items-center justify-center",
+                        paymentMethod === "PAYSTACK"
+                          ? "border-[#C84B2A] bg-[#C84B2A] dark:border-[#E2603C] dark:bg-[#E2603C]"
+                          : "border-[#DFDBD2] dark:border-[#2E2D28]"
+                      )}
+                    >
+                      {paymentMethod === "PAYSTACK" && (
+                        <span className="h-1.5 w-1.5 rounded-full bg-white" />
+                      )}
+                    </span>
+                  </button>
+
+                  {/* Wallet Option (below) */}
+                  <button
+                    type="button"
+                    disabled={submitting}
+                    onClick={() => {
+                      setPaymentMethod("WALLET");
+                      setFormError(null);
+                    }}
+                    className={cn(
+                      "flex w-full items-center justify-between rounded-md border p-3 text-left transition-colors cursor-pointer",
+                      paymentMethod === "WALLET"
+                        ? "border-[#1F5C45] bg-[#1F5C45]/5 dark:border-[#52B788] dark:bg-[#1F5C45]/15"
+                        : "border-[#DFDBD2] bg-[#F6F4EF] hover:border-[#141413]/30 dark:border-[#2E2D28] dark:bg-[#10100E]"
+                    )}
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <Wallet
+                        className="h-4 w-4 text-[#1F5C45] dark:text-[#52B788]"
+                        strokeWidth={1.75}
+                      />
+                      <div>
+                        <p className="text-xs font-semibold text-[#141413] dark:text-[#F2EFE9]">
+                          Wallet Balance
+                        </p>
+                        <p className="font-mono text-[10px] tabular-nums text-[#5C5A54] dark:text-[#9A968C]">
+                          Available: {formatGHS(walletBalance)} · 0% fee
+                        </p>
+                      </div>
+                    </div>
+                    <span
+                      className={cn(
+                        "h-4 w-4 rounded-full border flex items-center justify-center",
+                        paymentMethod === "WALLET"
+                          ? "border-[#1F5C45] bg-[#1F5C45] dark:border-[#52B788] dark:bg-[#52B788]"
+                          : "border-[#DFDBD2] dark:border-[#2E2D28]"
+                      )}
+                    >
+                      {paymentMethod === "WALLET" && (
+                        <span className="h-1.5 w-1.5 rounded-full bg-white" />
+                      )}
+                    </span>
+                  </button>
+                </div>
+              </div>
+
+              {/* Payment Breakdown */}
               <div className="space-y-1.5 rounded-md border border-dashed border-[#DFDBD2] bg-[#F6F4EF]/60 p-4 text-xs dark:border-[#2E2D28] dark:bg-[#10100E]/60">
                 <div className="flex items-center justify-between">
                   <span className="text-[#5C5A54] dark:text-[#9A968C]">Bundle Price</span>
@@ -642,11 +835,35 @@ export default function BuyNowPage() {
                   </span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-[#5C5A54] dark:text-[#9A968C]">Paystack Fee (2%)</span>
-                  <span className="font-mono tabular-nums text-[#5C5A54] dark:text-[#9A968C]">
-                    +{formatGHS(paystackFee)}
+                  <span className="text-[#5C5A54] dark:text-[#9A968C]">
+                    {paymentMethod === "PAYSTACK" ? "Paystack Fee (2%)" : "Wallet Fee"}
+                  </span>
+                  <span
+                    className={cn(
+                      "font-mono tabular-nums",
+                      paymentMethod === "WALLET"
+                        ? "text-[#1F5C45] dark:text-[#52B788] font-semibold"
+                        : "text-[#5C5A54] dark:text-[#9A968C]"
+                    )}
+                  >
+                    {paymentMethod === "PAYSTACK" ? `+${formatGHS(activeFee)}` : "GHS 0.00 (Free)"}
                   </span>
                 </div>
+                {paymentMethod === "WALLET" && (
+                  <div className="flex items-center justify-between">
+                    <span className="text-[#5C5A54] dark:text-[#9A968C]">After Purchase</span>
+                    <span
+                      className={cn(
+                        "font-mono tabular-nums font-medium",
+                        insufficientWallet
+                          ? "text-[#B3261E] dark:text-[#E05A4F]"
+                          : "text-[#1F5C45] dark:text-[#52B788]"
+                      )}
+                    >
+                      {insufficientWallet ? "Insufficient" : formatGHS(walletAfter)}
+                    </span>
+                  </div>
+                )}
                 <div className="flex items-center justify-between border-t border-dashed border-[#DFDBD2] pt-2 font-semibold dark:border-[#2E2D28]">
                   <span className="text-[#141413] dark:text-[#F2EFE9]">Total Payable</span>
                   <span className="font-mono text-base tabular-nums text-[#141413] dark:text-[#F2EFE9]">
@@ -664,28 +881,55 @@ export default function BuyNowPage() {
               )}
 
               {/* Pay Button */}
-              <button
-                type="submit"
-                disabled={submitting || !phoneValid}
-                className="flex h-11 w-full items-center justify-center gap-2 rounded-md bg-[#C84B2A] hover:bg-[#A93A1E] dark:bg-[#E2603C] dark:hover:bg-[#C84B2A] font-mono text-xs font-semibold uppercase tracking-wider text-white transition-colors disabled:opacity-50 cursor-pointer"
-              >
-                {submitting ? (
-                  <>
-                    <Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.75} />
-                    <span>Redirecting to Paystack…</span>
-                  </>
-                ) : (
-                  <>
-                    <CreditCard className="h-3.5 w-3.5" strokeWidth={1.75} />
-                    <span className="tabular-nums">Pay {formatGHS(totalPayable)} via Paystack</span>
-                    <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
-                  </>
-                )}
-              </button>
+              {insufficientWallet ? (
+                <Link
+                  href="/dashboard/billing"
+                  className="flex h-11 w-full items-center justify-center gap-2 rounded-md bg-[#B8860B] hover:bg-[#9A6E08] font-mono text-xs font-semibold uppercase tracking-wider text-white transition-colors"
+                >
+                  <Wallet className="h-3.5 w-3.5" strokeWidth={1.75} />
+                  <span>Top Up Wallet</span>
+                </Link>
+              ) : (
+                <button
+                  type="submit"
+                  disabled={submitting || !phoneValid}
+                  className={cn(
+                    "flex h-11 w-full items-center justify-center gap-2 rounded-md font-mono text-xs font-semibold uppercase tracking-wider text-white transition-colors disabled:opacity-50 cursor-pointer",
+                    paymentMethod === "WALLET"
+                      ? "bg-[#1F5C45] hover:bg-[#184836]"
+                      : "bg-[#C84B2A] hover:bg-[#A93A1E] dark:bg-[#E2603C] dark:hover:bg-[#C84B2A]"
+                  )}
+                >
+                  {submitting ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.75} />
+                      <span>
+                        {paymentMethod === "WALLET"
+                          ? "Dispatching…"
+                          : "Redirecting to Paystack…"}
+                      </span>
+                    </>
+                  ) : paymentMethod === "WALLET" ? (
+                    <>
+                      <Wallet className="h-3.5 w-3.5" strokeWidth={1.75} />
+                      <span className="tabular-nums">Pay {formatGHS(totalPayable)} from Wallet</span>
+                      <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+                    </>
+                  ) : (
+                    <>
+                      <CreditCard className="h-3.5 w-3.5" strokeWidth={1.75} />
+                      <span className="tabular-nums">Pay {formatGHS(totalPayable)} via Paystack</span>
+                      <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+                    </>
+                  )}
+                </button>
+              )}
 
               <p className="flex items-center justify-center gap-1.5 font-mono text-[9px] uppercase tracking-widest text-[#5C5A54] dark:text-[#9A968C]">
                 <ShieldCheck className="h-3 w-3 text-[#1F5C45] dark:text-[#52B788]" strokeWidth={1.75} />
-                Direct Paystack · Does not deduct from wallet
+                {paymentMethod === "PAYSTACK"
+                  ? "Direct Paystack · Does not deduct from wallet"
+                  : "Instant Wallet Settlement · Zero Processing Fee"}
               </p>
             </form>
           </div>
