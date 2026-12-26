@@ -79,8 +79,8 @@ const SECTIONS: PortalNavItem["section"][] = ["Dispatch", "Ledger", "Tools", "Ad
 
 const BOTTOM_NAV_ITEMS = [
   { href: "/dashboard", label: "Home", icon: LayoutGrid },
-  { href: "/dashboard/buy-now", label: "Shop", icon: Store },
-  { href: "/dashboard/send", label: "Bulk", icon: Send },
+  { href: "/dashboard/storefront", label: "Shop", icon: Store },
+  { href: "/dashboard/buy-now", label: "Buy", icon: Zap },
   { href: "/dashboard/orders", label: "Orders", icon: ListOrdered },
   { href: "/dashboard/billing", label: "Ledger", icon: Wallet2 },
 ];

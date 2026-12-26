@@ -442,10 +442,10 @@ export default function BuyNowPage() {
             const isMtn = netUpper === "MTN";
             const isTelecel = netUpper === "TELECEL";
             const cardColorClass = isMtn
-              ? "border-[#EAB308]/60 border-t-2 border-t-[#EAB308] shadow-[0_0_20px_-6px_rgba(250,204,21,0.45)] hover:border-[#FACC15] hover:shadow-[0_0_24px_-4px_rgba(250,204,21,0.65)] dark:border-[#FACC15]/50 dark:border-t-[#FACC15]"
+              ? "border-[#EAB308]/80 border-t-2 border-t-[#FACC15] bg-[#FEF9C3]/25 shadow-[0_0_0_1px_rgba(234,179,8,0.22),0_0_24px_-6px_rgba(250,204,21,0.55)] hover:border-[#FACC15] hover:shadow-[0_0_0_1px_rgba(250,204,21,0.45),0_0_28px_-4px_rgba(250,204,21,0.75)] dark:bg-[#FACC15]/[0.05] dark:border-[#FACC15]/70 dark:border-t-[#FACC15]"
               : isTelecel
-              ? "border-[#DC2626]/60 border-t-2 border-t-[#DC2626] shadow-[0_0_20px_-6px_rgba(239,68,68,0.45)] hover:border-[#EF4444] hover:shadow-[0_0_24px_-4px_rgba(239,68,68,0.65)] dark:border-[#EF4444]/50 dark:border-t-[#EF4444]"
-              : "border-[#2563EB]/60 border-t-2 border-t-[#2563EB] shadow-[0_0_20px_-6px_rgba(59,130,246,0.45)] hover:border-[#3B82F6] hover:shadow-[0_0_24px_-4px_rgba(59,130,246,0.65)] dark:border-[#3B82F6]/50 dark:border-t-[#3B82F6]";
+              ? "border-[#DC2626]/80 border-t-2 border-t-[#EF4444] bg-[#FEE2E2]/25 shadow-[0_0_0_1px_rgba(220,38,38,0.22),0_0_24px_-6px_rgba(239,68,68,0.55)] hover:border-[#EF4444] hover:shadow-[0_0_0_1px_rgba(239,68,68,0.45),0_0_28px_-4px_rgba(239,68,68,0.75)] dark:bg-[#EF4444]/[0.05] dark:border-[#EF4444]/70 dark:border-t-[#EF4444]"
+              : "border-[#2563EB]/80 border-t-2 border-t-[#3B82F6] bg-[#DBEAFE]/25 shadow-[0_0_0_1px_rgba(37,99,235,0.22),0_0_24px_-6px_rgba(59,130,246,0.55)] hover:border-[#3B82F6] hover:shadow-[0_0_0_1px_rgba(59,130,246,0.45),0_0_28px_-4px_rgba(59,130,246,0.75)] dark:bg-[#3B82F6]/[0.05] dark:border-[#3B82F6]/70 dark:border-t-[#3B82F6]";
 
             return (
               <div
@@ -460,7 +460,7 @@ export default function BuyNowPage() {
                   }
                 }}
                 className={cn(
-                  "group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-md border bg-[#FFFFFF] transition-all hover:bg-[#EDEAE2]/30 active:translate-y-px dark:bg-[#181815] dark:hover:bg-[#22221E]",
+                  "group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-md border transition-all active:translate-y-px",
                   (!submissionEnabled || !activeNetworkEnabled) && "opacity-50 cursor-not-allowed",
                   cardColorClass
                 )}

@@ -625,10 +625,10 @@ export function AppShell({
 
           {!admin && (
             <Link
-              href="/dashboard/buy-now"
+              href="/dashboard/storefront"
               className={cn(
                 "flex flex-col items-center gap-1 px-2 py-1 text-[#5C5A54] dark:text-[#9A968C]",
-                isActive(pathname, "/dashboard/buy-now") &&
+                isActive(pathname, "/dashboard/storefront") &&
                   "text-[#C84B2A] dark:text-[#E2603C] font-semibold"
               )}
             >
