@@ -1,3 +1,4 @@
+import { headers } from "next/headers";
 import { requireUser } from "@/lib/auth";
 import { requireActiveStorefront, fromPesewas } from "@/lib/storefront";
 import { getAfaSettings } from "@/lib/afa";
@@ -11,7 +12,16 @@ export default async function StorefrontSettingsPage() {
     requireActiveStorefront(user.id),
     getAfaSettings(),
   ]);
-  const storefrontDomain = cleanDomain(process.env.NEXT_PUBLIC_STOREFRONT_DOMAIN, "localhost:3000");
+  const hdrs = await headers();
+  const reqHost = hdrs.get("x-forwarded-host") || hdrs.get("host");
+  const storefrontDomain = cleanDomain(
+    process.env.NEXT_PUBLIC_STOREFRONT_DOMAIN ||
+      process.env.STOREFRONT_DOMAIN ||
+      reqHost ||
+      process.env.VERCEL_PROJECT_PRODUCTION_URL ||
+      process.env.VERCEL_URL,
+    "localhost:3000"
+  );
 
   return (
     <div className="space-y-6">

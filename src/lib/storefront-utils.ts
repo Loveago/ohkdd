@@ -67,35 +67,36 @@ export function cleanDomain(domain?: string | null, fallback: string = "localhos
 export function buildStorefrontUrl(slug?: string | null, domain?: string | null, subpath: string = ""): string {
   let effectiveDomain = domain;
 
-  // If in browser and on localhost, prioritize window host so testing always works
   if (typeof window !== "undefined") {
     const browserHost = window.location.host;
-    if (browserHost.startsWith("localhost") || browserHost.startsWith("127.0.0.1")) {
+    if (
+      !effectiveDomain ||
+      effectiveDomain.includes("localhost") ||
+      effectiveDomain.includes("127.0.0.1") ||
+      browserHost.startsWith("localhost") ||
+      browserHost.startsWith("127.0.0.1")
+    ) {
       effectiveDomain = browserHost;
     }
   } else if (!effectiveDomain) {
-    if (
-      process.env.NODE_ENV !== "production" ||
-      process.env.STOREFRONT_DOMAIN?.includes("localhost") ||
-      process.env.NEXT_PUBLIC_STOREFRONT_DOMAIN?.includes("localhost") ||
-      process.env.MAIN_DOMAIN?.includes("localhost")
-    ) {
-      effectiveDomain =
-        process.env.NEXT_PUBLIC_STOREFRONT_DOMAIN ||
-        process.env.STOREFRONT_DOMAIN ||
-        process.env.MAIN_DOMAIN ||
-        "localhost:3000";
-    }
+    effectiveDomain =
+      process.env.NEXT_PUBLIC_STOREFRONT_DOMAIN ||
+      process.env.STOREFRONT_DOMAIN ||
+      process.env.VERCEL_PROJECT_PRODUCTION_URL ||
+      process.env.VERCEL_URL ||
+      process.env.MAIN_DOMAIN ||
+      "localhost:3000";
   }
 
   const host = cleanDomain(effectiveDomain, "localhost:3000");
   const cleanSub = subpath ? (subpath.startsWith("/") ? subpath : `/${subpath}`) : "";
   const isLocal = host.startsWith("localhost") || host.startsWith("127.0.0.1");
+  const isAppHost = isLocal || host.endsWith(".vercel.app");
   const protocol = isLocal ? "http" : "https";
 
-  // In local dev, storefront is routed under /store/:slug
-  const prefix = isLocal ? "/store" : "";
-  const slugPart = slug ? `${prefix}/${slug.replace(/^\/+/, "")}` : (isLocal ? "/store" : "");
+  // When running on localhost or a shared *.vercel.app host, storefronts live under /store/:slug
+  const prefix = isAppHost ? "/store" : "";
+  const slugPart = slug ? `${prefix}/${slug.replace(/^\/+/, "")}` : (isAppHost ? "/store" : "");
   return `${protocol}://${host}${slugPart}${cleanSub}`;
 }
 

@@ -61,7 +61,14 @@ export function AdminStorefrontPanel({
   initialStorefrontEnabled?: boolean;
 }) {
   const router = useRouter();
-  const storefrontDomain = cleanDomain(process.env.NEXT_PUBLIC_STOREFRONT_DOMAIN, "localhost:3000");
+  const [storefrontDomain, setStorefrontDomain] = React.useState(() =>
+    cleanDomain(process.env.NEXT_PUBLIC_STOREFRONT_DOMAIN, "")
+  );
+  React.useEffect(() => {
+    if (!process.env.NEXT_PUBLIC_STOREFRONT_DOMAIN && typeof window !== "undefined") {
+      setStorefrontDomain(cleanDomain(window.location.host, "localhost:3000"));
+    }
+  }, []);
   const [storefrontsActive, setStorefrontsActive] = React.useState(initialStorefrontEnabled);
   const [togglingMaster, setTogglingMaster] = React.useState(false);
   const [userId, setUserId] = React.useState(candidates[0]?.id ?? "");

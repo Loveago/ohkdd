@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { headers } from "next/headers";
 import {
   Wallet,
   Package,
@@ -54,7 +55,16 @@ export default async function StorefrontOverviewPage({
       }),
     ]);
 
-  const storefrontDomain = cleanDomain(process.env.NEXT_PUBLIC_STOREFRONT_DOMAIN, "localhost:3000");
+  const hdrs = await headers();
+  const reqHost = hdrs.get("x-forwarded-host") || hdrs.get("host");
+  const storefrontDomain = cleanDomain(
+    process.env.NEXT_PUBLIC_STOREFRONT_DOMAIN ||
+      process.env.STOREFRONT_DOMAIN ||
+      reqHost ||
+      process.env.VERCEL_PROJECT_PRODUCTION_URL ||
+      process.env.VERCEL_URL,
+    "localhost:3000"
+  );
   const storeUrl = buildStorefrontUrl(storefront.slug, storefrontDomain);
 
   const isLive = storefront.status === "ENABLED" && storefront.isActive;

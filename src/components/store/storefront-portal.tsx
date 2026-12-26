@@ -411,8 +411,8 @@ export function StorefrontPortal({
       {/* ── 1. RETAIL CARRIER KIOSK MASTHEAD ──────────────────────────────── */}
       <header className="border-b border-[#DFDBD2] border-t-2 border-t-[#C84B2A] bg-[#FFFFFF] dark:border-[#2E2D28] dark:border-t-[#E2603C] dark:bg-[#181815]">
         <div className="mx-auto max-w-2xl px-4 py-6">
-          <div className="flex flex-col items-center gap-4 text-center sm:flex-row sm:items-start sm:justify-between sm:text-left">
-            <div className="flex flex-col items-center gap-3 sm:flex-row sm:items-start">
+          <div className="flex flex-col items-center gap-3 text-center">
+            <div className="flex flex-col items-center gap-3">
               {/* Architectural Square Store Mark */}
               <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-md border border-[#DFDBD2] bg-[#EDEAE2] dark:border-[#2E2D28] dark:bg-[#22221E]">
                 {storefront.logoUrl ? (
@@ -432,8 +432,8 @@ export function StorefrontPortal({
                 )}
               </div>
 
-              <div className="space-y-1">
-                <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
+              <div className="space-y-1 text-center">
+                <div className="flex flex-wrap items-center justify-center gap-2">
                   <span className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-[#5C5A54] dark:text-[#9A968C]">
                     okdata<span className="text-[#C84B2A] dark:text-[#E2603C]">.</span> / Carrier Kiosk
                   </span>
@@ -448,7 +448,7 @@ export function StorefrontPortal({
                 </h1>
 
                 {storefront.description && (
-                  <p className="max-w-md text-xs leading-relaxed text-[#5C5A54] dark:text-[#9A968C]">
+                  <p className="mx-auto max-w-md text-xs leading-relaxed text-[#5C5A54] dark:text-[#9A968C]">
                     {storefront.description}
                   </p>
                 )}
@@ -457,7 +457,7 @@ export function StorefrontPortal({
           </div>
 
           {/* Hairline Contact Strip */}
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-2 border-t border-dashed border-[#DFDBD2] pt-4 dark:border-[#2E2D28] sm:justify-start">
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-2 border-t border-dashed border-[#DFDBD2] pt-4 dark:border-[#2E2D28]">
             <a
               href={`tel:${displayPhone.replace(/\s+/g, "")}`}
               className="inline-flex items-center gap-1.5 rounded-md border border-[#DFDBD2] bg-[#F6F4EF] px-2.5 py-1.5 font-mono text-[11px] font-medium tabular-nums text-[#141413] transition-colors hover:bg-[#EDEAE2] dark:border-[#2E2D28] dark:bg-[#10100E] dark:text-[#F2EFE9] dark:hover:bg-[#22221E]"
@@ -730,14 +730,14 @@ export function StorefrontPortal({
       {activeTab === "track" && (
         <section className="mx-auto max-w-2xl px-4 pt-5">
           <div className="rounded-md border border-[#DFDBD2] border-t-2 border-t-[#141413] bg-[#FFFFFF] p-5 dark:border-[#2E2D28] dark:border-t-[#E2603C] dark:bg-[#181815] space-y-5">
-            <div className="space-y-1 border-b border-dashed border-[#DFDBD2] pb-4 dark:border-[#2E2D28]">
+            <div className="space-y-1 border-b border-dashed border-[#DFDBD2] pb-4 text-center dark:border-[#2E2D28]">
               <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#C84B2A] dark:text-[#E2603C]">
                 Dispatch Lookup
               </span>
               <h2 className="font-display text-xl font-bold tracking-tight text-[#141413] dark:text-[#F2EFE9]">
                 Track Order Status
               </h2>
-              <p className="text-xs text-[#5C5A54] dark:text-[#9A968C]">
+              <p className="mx-auto max-w-md text-xs text-[#5C5A54] dark:text-[#9A968C]">
                 Enter your phone number, email address, or order reference to inspect live SIM dispatch status.
               </p>
             </div>
