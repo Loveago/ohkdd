@@ -3,7 +3,8 @@
 import * as React from "react";
 import { useRouter } from "next/navigation";
 import { cleanDomain, buildStorefrontUrl } from "@/lib/storefront-utils";
-import { Wallet, Search, X, ExternalLink, Pause, Play } from "lucide-react";
+import { Wallet, Search, X, ExternalLink, Pause, Play, Pencil, Trash2 } from "lucide-react";
+import { EditStorefrontModal } from "./edit-storefront-modal";
 
 interface StorefrontRow {
   id: string;
@@ -78,9 +79,11 @@ export function AdminStorefrontPanel({
   const [msg, setMsg] = React.useState<{ kind: "ok" | "err"; text: string } | null>(null);
   const [busy, setBusy] = React.useState(false);
 
-  // Search / filter + Wallet adjustment modal state
+  // Search / filter + Bulk selection + Wallet/Edit modal state
   const [search, setSearch] = React.useState("");
   const [statusFilter, setStatusFilter] = React.useState<string>("ALL");
+  const [selectedIds, setSelectedIds] = React.useState<string[]>([]);
+  const [editTargetId, setEditTargetId] = React.useState<string | null>(null);
   const [adjustTarget, setAdjustTarget] = React.useState<StorefrontRow | null>(null);
   const [adjustDir, setAdjustDir] = React.useState<"CREDIT" | "DEBIT">("CREDIT");
   const [adjustAmount, setAdjustAmount] = React.useState("");
@@ -104,10 +107,37 @@ export function AdminStorefrontPanel({
     [storefronts]
   );
 
+  const statusCounts = React.useMemo(() => {
+    const counts = {
+      ALL: storefronts.length,
+      ENABLED: 0,
+      PAUSED: 0,
+      SUSPENDED: 0,
+      PENDING: 0,
+      REJECTED: 0,
+      NOT_ENABLED: 0,
+    };
+    for (const s of storefronts) {
+      if (s.status === "ENABLED" && s.isActive === false) counts.PAUSED++;
+      if (s.status === "ENABLED" && s.isActive !== false) counts.ENABLED++;
+      else if (s.status === "SUSPENDED") counts.SUSPENDED++;
+      else if (s.status === "PENDING") counts.PENDING++;
+      else if (s.status === "REJECTED") counts.REJECTED++;
+      else if (s.status === "NOT_ENABLED") counts.NOT_ENABLED++;
+    }
+    return counts;
+  }, [storefronts]);
+
   const filteredStorefronts = React.useMemo(() => {
     const q = search.trim().toLowerCase();
     return storefronts.filter((s) => {
-      if (statusFilter !== "ALL" && s.status !== statusFilter) return false;
+      if (statusFilter === "PAUSED") {
+        if (!(s.status === "ENABLED" && s.isActive === false)) return false;
+      } else if (statusFilter === "ENABLED") {
+        if (!(s.status === "ENABLED" && s.isActive !== false)) return false;
+      } else if (statusFilter !== "ALL" && s.status !== statusFilter) {
+        return false;
+      }
       if (!q) return true;
       return (
         s.name.toLowerCase().includes(q) ||
@@ -116,6 +146,49 @@ export function AdminStorefrontPanel({
       );
     });
   }, [storefronts, search, statusFilter]);
+
+  const allVisibleSelected =
+    filteredStorefronts.length > 0 &&
+    filteredStorefronts.every((s) => selectedIds.includes(s.id));
+
+  function toggleSelectAllVisible() {
+    if (allVisibleSelected) {
+      const visibleSet = new Set(filteredStorefronts.map((s) => s.id));
+      setSelectedIds((prev) => prev.filter((id) => !visibleSet.has(id)));
+    } else {
+      setSelectedIds((prev) =>
+        Array.from(new Set([...prev, ...filteredStorefronts.map((s) => s.id)]))
+      );
+    }
+  }
+
+  function toggleSelectOne(id: string) {
+    setSelectedIds((prev) =>
+      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
+    );
+  }
+
+  async function runBulkAction(action: "SUSPEND" | "REACTIVATE" | "REMOVE") {
+    if (selectedIds.length === 0) return;
+    if (action === "REMOVE") {
+      const confirmed = window.confirm(
+        `Permanently remove ${selectedIds.length} selected storefront${selectedIds.length === 1 ? "" : "s"}? This also removes their storefront products, orders, and reviews.`
+      );
+      if (!confirmed) return;
+    }
+    const ok = await call(
+      "/api/admin/storefronts/bulk",
+      { storefrontIds: selectedIds, action },
+      `Bulk ${
+        action === "SUSPEND"
+          ? "suspend"
+          : action === "REACTIVATE"
+          ? "re-enable"
+          : "remove"
+      } completed for ${selectedIds.length} storefront${selectedIds.length === 1 ? "" : "s"}.`
+    );
+    if (ok) setSelectedIds([]);
+  }
 
   async function toggleActive(sf: StorefrontRow) {
     const next = sf.isActive === false;
@@ -455,37 +528,110 @@ export function AdminStorefrontPanel({
         </button>
       </form>
 
-      {/* Search & Status Filter Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-2.5">
-        <div className="relative flex-1 min-w-[220px] max-w-sm">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#5C5A54] dark:text-[#9A968C]" />
-          <input
-            type="text"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search store name, slug, or owner…"
-            className="h-9 w-full rounded-md border border-[#DFDBD2] bg-white pl-9 pr-3 text-xs text-[#141413] placeholder:text-[#5C5A54]/70 focus:border-[#C84B2A] focus:outline-none dark:border-[#2E2D28] dark:bg-[#181815] dark:text-[#F2EFE9]"
-          />
+      {/* Search & Status Filter Pills Toolbar */}
+      <div className="space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2.5">
+          <div className="relative flex-1 min-w-[220px] max-w-sm">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#5C5A54] dark:text-[#9A968C]" />
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search store name, slug, or owner…"
+              className="h-9 w-full rounded-md border border-[#DFDBD2] bg-white pl-9 pr-3 text-xs text-[#141413] placeholder:text-[#5C5A54]/70 focus:border-[#C84B2A] focus:outline-none dark:border-[#2E2D28] dark:bg-[#181815] dark:text-[#F2EFE9]"
+            />
+          </div>
+          <div className="flex flex-wrap items-center gap-1.5">
+            {(
+              [
+                { id: "ALL", label: "All", count: statusCounts.ALL },
+                { id: "ENABLED", label: "Live", count: statusCounts.ENABLED },
+                { id: "PAUSED", label: "Paused", count: statusCounts.PAUSED },
+                { id: "SUSPENDED", label: "Suspended", count: statusCounts.SUSPENDED },
+                { id: "PENDING", label: "Pending", count: statusCounts.PENDING },
+                { id: "REJECTED", label: "Rejected", count: statusCounts.REJECTED },
+                { id: "NOT_ENABLED", label: "Revoked", count: statusCounts.NOT_ENABLED },
+              ] as const
+            ).map((f) => {
+              const active = statusFilter === f.id;
+              return (
+                <button
+                  key={f.id}
+                  type="button"
+                  onClick={() => setStatusFilter(f.id)}
+                  className={`rounded-sm border px-2.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider transition-colors cursor-pointer whitespace-nowrap ${
+                    active
+                      ? "border-[#141413] bg-[#141413] text-[#F2EFE9] dark:border-[#E2603C] dark:bg-[#E2603C] dark:text-white"
+                      : "border-[#DFDBD2] bg-white text-[#5C5A54] hover:border-[#C84B2A] dark:border-[#2E2D28] dark:bg-[#181815] dark:text-[#9A968C] dark:hover:text-[#F2EFE9]"
+                  }`}
+                >
+                  {f.label} ({f.count})
+                </button>
+              );
+            })}
+          </div>
         </div>
-        <select
-          value={statusFilter}
-          onChange={(e) => setStatusFilter(e.target.value)}
-          className="h-9 rounded-md border border-[#DFDBD2] bg-white px-3 font-mono text-xs text-[#141413] dark:border-[#2E2D28] dark:bg-[#181815] dark:text-[#F2EFE9]"
-        >
-          <option value="ALL">All statuses ({storefronts.length})</option>
-          <option value="ENABLED">Enabled</option>
-          <option value="SUSPENDED">Suspended</option>
-          <option value="PENDING">Pending</option>
-          <option value="NOT_ENABLED">Revoked</option>
-          <option value="REJECTED">Rejected</option>
-        </select>
+
+        {/* Bulk Action Bar */}
+        {selectedIds.length > 0 && (
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-[#C84B2A]/40 bg-[#C84B2A]/10 px-4 py-2.5 dark:border-[#E2603C]/40 dark:bg-[#E2603C]/15">
+            <div className="flex items-center gap-3">
+              <span className="font-mono text-xs font-bold text-[#141413] dark:text-[#F2EFE9]">
+                {selectedIds.length} selected
+              </span>
+              <button
+                type="button"
+                onClick={() => setSelectedIds([])}
+                className="font-mono text-[10px] uppercase tracking-wider text-[#5C5A54] hover:text-[#141413] dark:text-[#9A968C] underline cursor-pointer"
+              >
+                Clear
+              </button>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => runBulkAction("SUSPEND")}
+                className="rounded-md bg-[#B8860B] px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-white hover:bg-[#9A6E08] disabled:opacity-50 cursor-pointer"
+              >
+                Bulk Suspend
+              </button>
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => runBulkAction("REACTIVATE")}
+                className="rounded-md bg-[#1F5C45] px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-white hover:bg-[#184836] disabled:opacity-50 cursor-pointer"
+              >
+                Bulk Re-enable
+              </button>
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => runBulkAction("REMOVE")}
+                className="inline-flex items-center gap-1 rounded-md bg-[#B3261E] px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-white hover:bg-[#8E1E18] disabled:opacity-50 cursor-pointer"
+              >
+                <Trash2 className="h-3 w-3" />
+                Bulk Remove
+              </button>
+            </div>
+          </div>
+        )}
       </div>
 
-      {/* Storefront list with Wallet Balances & Admin Controls */}
+      {/* Storefront list with Wallet Balances, Bulk Select & Edit Controls */}
       <div className="overflow-x-auto rounded-lg border border-[#DFDBD2] bg-white dark:border-[#2E2D28] dark:bg-[#181815]">
         <table className="w-full text-left text-sm">
           <thead className="border-b border-[#DFDBD2] bg-[#F6F4EF] font-mono text-[10px] font-semibold uppercase tracking-wider text-[#5C5A54] dark:border-[#2E2D28] dark:bg-[#22221E] dark:text-[#9A968C]">
             <tr>
+              <th className="pl-4 pr-2 py-2.5 w-8">
+                <input
+                  type="checkbox"
+                  checked={allVisibleSelected}
+                  onChange={toggleSelectAllVisible}
+                  aria-label="Select all visible storefronts"
+                  className="rounded-sm accent-[#C84B2A] cursor-pointer"
+                />
+              </th>
               <th className="px-4 py-2.5">Owner &amp; Store</th>
               <th className="px-4 py-2.5 text-right">Available Bal</th>
               <th className="px-4 py-2.5 text-right">Pending Bal</th>
@@ -496,10 +642,26 @@ export function AdminStorefrontPanel({
           </thead>
           <tbody className="divide-y divide-[#DFDBD2] dark:divide-[#2E2D28]">
             {filteredStorefronts.length === 0 && (
-              <tr><td colSpan={6} className="px-4 py-8 text-center text-xs text-[#5C5A54]">No storefronts match your filter.</td></tr>
+              <tr><td colSpan={7} className="px-4 py-8 text-center text-xs text-[#5C5A54]">No storefronts match your filter.</td></tr>
             )}
             {filteredStorefronts.map((s) => (
-              <tr key={s.id} className="hover:bg-[#F6F4EF]/60 dark:hover:bg-[#22221E]/40 transition-colors">
+              <tr
+                key={s.id}
+                className={`transition-colors ${
+                  selectedIds.includes(s.id)
+                    ? "bg-[#C84B2A]/5 dark:bg-[#E2603C]/10"
+                    : "hover:bg-[#F6F4EF]/60 dark:hover:bg-[#22221E]/40"
+                }`}
+              >
+                <td className="pl-4 pr-2 py-3">
+                  <input
+                    type="checkbox"
+                    checked={selectedIds.includes(s.id)}
+                    onChange={() => toggleSelectOne(s.id)}
+                    aria-label={`Select ${s.name}`}
+                    className="rounded-sm accent-[#C84B2A] cursor-pointer"
+                  />
+                </td>
                 <td className="px-4 py-3">
                   <div className="flex items-center gap-1.5">
                     <span className="font-semibold text-[#141413] dark:text-[#F2EFE9]">{s.name}</span>
@@ -545,6 +707,17 @@ export function AdminStorefrontPanel({
                 </td>
                 <td className="px-4 py-3">
                   <div className="flex items-center justify-end gap-1.5 flex-wrap">
+                    <button
+                      type="button"
+                      onClick={() => setEditTargetId(s.id)}
+                      disabled={busy}
+                      className="inline-flex items-center gap-1 rounded-md border border-[#DFDBD2] bg-white px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#141413] hover:border-[#C84B2A] dark:border-[#2E2D28] dark:bg-[#181815] dark:text-[#F2EFE9] cursor-pointer disabled:opacity-50"
+                      title="Edit store slug, name, WhatsApp link & packages"
+                    >
+                      <Pencil className="h-3 w-3 text-[#C84B2A] dark:text-[#E2603C]" />
+                      Edit
+                    </button>
+
                     <button
                       type="button"
                       onClick={() => {
@@ -610,6 +783,19 @@ export function AdminStorefrontPanel({
           </tbody>
         </table>
       </div>
+
+      {/* Edit Storefront Modal (identity, slug, WhatsApp, payout, packages) */}
+      {editTargetId && (
+        <EditStorefrontModal
+          storefrontId={editTargetId}
+          onClose={() => setEditTargetId(null)}
+          onSaved={(message) => {
+            setEditTargetId(null);
+            setMsg({ kind: "ok", text: message });
+            router.refresh();
+          }}
+        />
+      )}
 
       {/* Wallet Adjustment Modal */}
       {adjustTarget && (
