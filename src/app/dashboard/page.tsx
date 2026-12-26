@@ -137,7 +137,7 @@ export default async function DashboardPage() {
               className="inline-flex h-9 items-center gap-1.5 rounded-md bg-[#C84B2A] hover:bg-[#A93A1E] dark:bg-[#E2603C] dark:hover:bg-[#C84B2A] px-3.5 text-xs font-semibold text-white transition-colors"
             >
               <Zap className="h-3.5 w-3.5" strokeWidth={1.75} />
-              <span>New Order</span>
+              <span>Buy Now</span>
             </Link>
             <Link
               href="/dashboard/send"
@@ -242,11 +242,74 @@ export default async function DashboardPage() {
 
       {/* ── BENTO 12-COL DISPATCH GRID ──────────────────────────────────── */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        {/* LEFT COLUMN (8 COLS): CHART + MANIFEST TABLE + POPULAR BUNDLES */}
+        {/* LEFT COLUMN (8 COLS): POPULAR BUNDLES + MANIFEST TABLE + CHART */}
         <div className="lg:col-span-8 space-y-4">
-          {/* Dispatch Volume Chart Panel */}
-          <div className="rounded-md border border-[#DFDBD2] dark:border-[#2E2D28] bg-[#FFFFFF] dark:bg-[#181815] p-5">
-            <DashboardSalesChart />
+          {/* Popular MTN Bundles Strip */}
+          <div className="rounded-md border border-[#DFDBD2] dark:border-[#2E2D28] bg-[#FFFFFF] dark:bg-[#181815] p-5 space-y-3.5">
+            <div className="flex items-center justify-between border-b border-[#DFDBD2] dark:border-[#2E2D28] pb-3">
+              <div>
+                <h3 className="font-display text-sm font-semibold text-[#141413] dark:text-[#F2EFE9]">
+                  Popular MTN Bundles
+                </h3>
+                <p className="font-mono text-[10px] uppercase tracking-wider text-[#5C5A54] dark:text-[#9A968C] mt-0.5">
+                  Fastest-moving non-expiry packages
+                </p>
+              </div>
+              <Link
+                href="/dashboard/packages"
+                className="font-mono text-[11px] font-medium uppercase tracking-wider text-[#C84B2A] dark:text-[#E2603C] hover:underline flex items-center gap-1"
+              >
+                <span>Catalog</span>
+                <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              {popularPackages.length > 0 ? (
+                popularPackages.map((pkg) => (
+                  <Link
+                    key={pkg.id}
+                    href={`/dashboard/buy-now?packageId=${pkg.id}&network=${pkg.network}`}
+                    className="group rounded-md border border-[#DFDBD2] dark:border-[#2E2D28] bg-[#F6F4EF] dark:bg-[#22221E] p-3 flex items-center justify-between hover:border-[#C84B2A] dark:hover:border-[#E2603C] transition-colors"
+                  >
+                    <div>
+                      <div className="inline-flex items-center rounded-sm border border-[#B8860B]/30 bg-[#B8860B]/10 text-[#8F6700] dark:text-[#E5B842] px-1.5 py-0.5 text-[10px] font-mono font-semibold tabular-nums">
+                        {pkg.gbAmount}GB
+                      </div>
+                      <div className="text-xs font-mono font-semibold tabular-nums text-[#141413] dark:text-[#F2EFE9] mt-2">
+                        {formatGHS(pkg.retailPriceGHS ?? 10)}
+                      </div>
+                    </div>
+                    <ChevronRight className="h-4 w-4 text-[#5C5A54] dark:text-[#9A968C] group-hover:text-[#C84B2A] dark:group-hover:text-[#E2603C] transition-colors" strokeWidth={1.75} />
+                  </Link>
+                ))
+              ) : (
+                <>
+                  {[
+                    { gb: 1, price: "GHS 10.00" },
+                    { gb: 2, price: "GHS 20.00" },
+                    { gb: 5, price: "GHS 50.00" },
+                    { gb: 10, price: "GHS 80.00" },
+                  ].map((item) => (
+                    <Link
+                      key={item.gb}
+                      href="/dashboard/buy-now?network=MTN"
+                      className="group rounded-md border border-[#DFDBD2] dark:border-[#2E2D28] bg-[#F6F4EF] dark:bg-[#22221E] p-3 flex items-center justify-between hover:border-[#C84B2A] dark:hover:border-[#E2603C] transition-colors"
+                    >
+                      <div>
+                        <div className="inline-flex items-center rounded-sm border border-[#B8860B]/30 bg-[#B8860B]/10 text-[#8F6700] dark:text-[#E5B842] px-1.5 py-0.5 text-[10px] font-mono font-semibold tabular-nums">
+                          {item.gb}GB
+                        </div>
+                        <div className="text-xs font-mono font-semibold tabular-nums text-[#141413] dark:text-[#F2EFE9] mt-2">
+                          {item.price}
+                        </div>
+                      </div>
+                      <ChevronRight className="h-4 w-4 text-[#5C5A54] dark:text-[#9A968C] group-hover:text-[#C84B2A] dark:group-hover:text-[#E2603C]" strokeWidth={1.75} />
+                    </Link>
+                  ))}
+                </>
+              )}
+            </div>
           </div>
 
           {/* Dispatch Manifest Table */}
@@ -332,72 +395,9 @@ export default async function DashboardPage() {
             )}
           </div>
 
-          {/* Popular MTN Bundles Strip */}
-          <div className="rounded-md border border-[#DFDBD2] dark:border-[#2E2D28] bg-[#FFFFFF] dark:bg-[#181815] p-5 space-y-3.5">
-            <div className="flex items-center justify-between border-b border-[#DFDBD2] dark:border-[#2E2D28] pb-3">
-              <div>
-                <h3 className="font-display text-sm font-semibold text-[#141413] dark:text-[#F2EFE9]">
-                  Popular MTN Bundles
-                </h3>
-                <p className="font-mono text-[10px] uppercase tracking-wider text-[#5C5A54] dark:text-[#9A968C] mt-0.5">
-                  Fastest-moving non-expiry packages
-                </p>
-              </div>
-              <Link
-                href="/dashboard/packages"
-                className="font-mono text-[11px] font-medium uppercase tracking-wider text-[#C84B2A] dark:text-[#E2603C] hover:underline flex items-center gap-1"
-              >
-                <span>Catalog</span>
-                <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
-              </Link>
-            </div>
-
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              {popularPackages.length > 0 ? (
-                popularPackages.map((pkg) => (
-                  <Link
-                    key={pkg.id}
-                    href={`/dashboard/buy-now?packageId=${pkg.id}&network=${pkg.network}`}
-                    className="group rounded-md border border-[#DFDBD2] dark:border-[#2E2D28] bg-[#F6F4EF] dark:bg-[#22221E] p-3 flex items-center justify-between hover:border-[#C84B2A] dark:hover:border-[#E2603C] transition-colors"
-                  >
-                    <div>
-                      <div className="inline-flex items-center rounded-sm border border-[#B8860B]/30 bg-[#B8860B]/10 text-[#8F6700] dark:text-[#E5B842] px-1.5 py-0.5 text-[10px] font-mono font-semibold tabular-nums">
-                        {pkg.gbAmount}GB
-                      </div>
-                      <div className="text-xs font-mono font-semibold tabular-nums text-[#141413] dark:text-[#F2EFE9] mt-2">
-                        {formatGHS(pkg.retailPriceGHS ?? 10)}
-                      </div>
-                    </div>
-                    <ChevronRight className="h-4 w-4 text-[#5C5A54] dark:text-[#9A968C] group-hover:text-[#C84B2A] dark:group-hover:text-[#E2603C] transition-colors" strokeWidth={1.75} />
-                  </Link>
-                ))
-              ) : (
-                <>
-                  {[
-                    { gb: 1, price: "GHS 10.00" },
-                    { gb: 2, price: "GHS 20.00" },
-                    { gb: 5, price: "GHS 50.00" },
-                    { gb: 10, price: "GHS 80.00" },
-                  ].map((item) => (
-                    <Link
-                      key={item.gb}
-                      href="/dashboard/buy-now?network=MTN"
-                      className="group rounded-md border border-[#DFDBD2] dark:border-[#2E2D28] bg-[#F6F4EF] dark:bg-[#22221E] p-3 flex items-center justify-between hover:border-[#C84B2A] dark:hover:border-[#E2603C] transition-colors"
-                    >
-                      <div>
-                        <div className="inline-flex items-center rounded-sm border border-[#B8860B]/30 bg-[#B8860B]/10 text-[#8F6700] dark:text-[#E5B842] px-1.5 py-0.5 text-[10px] font-mono font-semibold tabular-nums">
-                          {item.gb}GB
-                        </div>
-                        <div className="text-xs font-mono font-semibold tabular-nums text-[#141413] dark:text-[#F2EFE9] mt-2">
-                          {item.price}
-                        </div>
-                      </div>
-                      <ChevronRight className="h-4 w-4 text-[#5C5A54] dark:text-[#9A968C] group-hover:text-[#C84B2A] dark:group-hover:text-[#E2603C]" strokeWidth={1.75} />
-                    </Link>
-                  ))}
-                </>
-              )}
-            </div>
+          {/* Dispatch Volume Chart Panel (moved below GB & manifest) */}
+          <div className="rounded-md border border-[#DFDBD2] dark:border-[#2E2D28] bg-[#FFFFFF] dark:bg-[#181815] p-5">
+            <DashboardSalesChart />
           </div>
         </div>
 

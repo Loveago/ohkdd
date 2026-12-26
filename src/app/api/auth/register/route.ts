@@ -80,6 +80,19 @@ export async function POST(request: NextRequest) {
       return apiError(409, "An account with this email already exists");
     }
 
+    const normalizedUsername = input.username?.trim().toLowerCase() || null;
+    const normalizedPhone = input.phone?.trim() || null;
+
+    if (normalizedUsername) {
+      const takenUsername = await prisma.user.findUnique({
+        where: { username: normalizedUsername },
+        select: { id: true },
+      });
+      if (takenUsername && takenUsername.id !== existing?.id) {
+        return apiError(409, "That username is already taken. Choose another.");
+      }
+    }
+
     const passwordHash = await bcrypt.hash(input.password, 10);
     const defaultProfileId = await getDefaultProfileId();
 
@@ -113,6 +126,8 @@ export async function POST(request: NextRequest) {
             where: { id: existing.id },
             data: {
               name: input.name,
+              username: normalizedUsername,
+              phone: normalizedPhone,
               passwordHash,
               pricingProfileId: defaultProfileId,
               role: assignedRole,
@@ -123,6 +138,8 @@ export async function POST(request: NextRequest) {
           userRecord = await tx.user.create({
             data: {
               name: input.name,
+              username: normalizedUsername,
+              phone: normalizedPhone,
               email: input.email.toLowerCase(),
               passwordHash,
               role: assignedRole,
@@ -209,6 +226,8 @@ export async function POST(request: NextRequest) {
       const newUser = await tx.user.create({
         data: {
           name: input.name,
+          username: normalizedUsername,
+          phone: normalizedPhone,
           email: input.email.toLowerCase(),
           passwordHash,
           role: assignedRole,

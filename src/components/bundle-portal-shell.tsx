@@ -70,7 +70,7 @@ const NAV_ITEMS: PortalNavItem[] = [
   { href: "/dashboard/afa", label: "AFA Registration", icon: ShieldCheck, section: "Tools" },
   { href: "/dashboard/api", label: "Developer API", icon: Terminal, section: "Tools" },
   { href: "/dashboard/storefront", label: "Storefront", icon: Store, section: "Tools" },
-  { href: "/dashboard/affiliate", label: "Affiliate Network", icon: GitBranch, section: "Tools" },
+  { href: "/dashboard/affiliate", label: "Subagent", icon: GitBranch, section: "Tools" },
 
   { href: "/admin", label: "Admin Console", icon: ShieldAlert, section: "Admin", adminOnly: true },
 ];
@@ -79,8 +79,8 @@ const SECTIONS: PortalNavItem["section"][] = ["Dispatch", "Ledger", "Tools", "Ad
 
 const BOTTOM_NAV_ITEMS = [
   { href: "/dashboard", label: "Home", icon: LayoutGrid },
+  { href: "/dashboard/buy-now", label: "Shop", icon: Store },
   { href: "/dashboard/send", label: "Bulk", icon: Send },
-  { href: "/dashboard/buy-now", label: "Buy", icon: Zap },
   { href: "/dashboard/orders", label: "Orders", icon: ListOrdered },
   { href: "/dashboard/billing", label: "Ledger", icon: Wallet2 },
 ];

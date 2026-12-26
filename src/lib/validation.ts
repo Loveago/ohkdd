@@ -2,16 +2,38 @@ import { z } from "zod";
 import { ORDER_STATUSES, NETWORKS, ROLES } from "./types";
 
 // ---------- Auth ----------
-export const registerSchema = z.object({
-  name: z.string().min(2, "Name must be at least 2 characters").max(80),
-  email: z.string().email("Enter a valid email"),
-  password: z
-    .string()
-    .min(8, "Password must be at least 8 characters")
-    .max(72, "Password is too long"),
-  signupCode: z.string().trim().max(60).optional().or(z.literal("")),
-  ref: z.string().trim().max(60).optional().or(z.literal("")),
-});
+export const registerSchema = z
+  .object({
+    name: z.string().min(2, "Name must be at least 2 characters").max(80),
+    username: z
+      .string()
+      .trim()
+      .toLowerCase()
+      .regex(/^[a-z0-9][a-z0-9_-]{2,23}$/, "Username must be 3–24 lowercase letters, numbers, _ or -")
+      .optional()
+      .or(z.literal("")),
+    phone: z
+      .string()
+      .trim()
+      .regex(/^0\d{9}$/, "Enter a valid 10-digit Ghana phone number (e.g. 0241234567)")
+      .optional()
+      .or(z.literal("")),
+    email: z.string().email("Enter a valid email"),
+    password: z
+      .string()
+      .min(8, "Password must be at least 8 characters")
+      .max(72, "Password is too long"),
+    confirmPassword: z.string().optional().or(z.literal("")),
+    signupCode: z.string().trim().max(60).optional().or(z.literal("")),
+    ref: z.string().trim().max(60).optional().or(z.literal("")),
+  })
+  .refine(
+    (data) => !data.confirmPassword || data.password === data.confirmPassword,
+    {
+      message: "Passwords do not match",
+      path: ["confirmPassword"],
+    }
+  );
 
 export const loginSchema = z.object({
   email: z.string().email("Enter a valid email"),

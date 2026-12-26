@@ -107,7 +107,7 @@ const NAV_GROUPS: NavGroup[] = [
     title: "MERCHANTS & USERS",
     items: [
       { href: "/admin/users", label: "User Management", icon: Users },
-      { href: "/admin/affiliates", label: "Affiliate Network", icon: Share2 },
+      { href: "/admin/affiliates", label: "Subagent", icon: Share2 },
       { href: "/admin/users/signup-codes", label: "Invitation Codes", icon: Ticket },
       { href: "/admin/storefronts", label: "Storefront Directory", icon: Store },
       { href: "/admin/afa", label: "AFA Registrations", icon: ShieldCheck },

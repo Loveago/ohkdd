@@ -11,6 +11,8 @@ import { useToast } from "@/components/toast";
 import { Spinner } from "@/components/shared";
 import {
   User,
+  AtSign,
+  Phone,
   Mail,
   Lock,
   Ticket,
@@ -45,6 +47,7 @@ function RegisterForm() {
 
   const [serverError, setServerError] = useState<string | null>(null);
   const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [signupCodeMode, setSignupCodeMode] = useState<"DISABLED" | "OPTIONAL" | "REQUIRED">("OPTIONAL");
   const [codeStatus, setCodeStatus] = useState<{ checked: boolean; valid: boolean; message?: string } | null>(null);
   const [validatingCode, setValidatingCode] = useState(false);
@@ -72,8 +75,11 @@ function RegisterForm() {
     resolver: zodResolver(registerSchema),
     defaultValues: {
       name: "",
+      username: "",
+      phone: "",
       email: "",
       password: "",
+      confirmPassword: "",
       signupCode: refParam,
       ref: refParam,
     },
@@ -88,6 +94,11 @@ function RegisterForm() {
   }, [refParam, setValue]);
 
   const enteredCode = watch("signupCode");
+  const enteredPassword = watch("password") || "";
+  const enteredConfirm = watch("confirmPassword") || "";
+  const hasMinLen = enteredPassword.length >= 8;
+  const hasNumber = /\d/.test(enteredPassword);
+  const passwordsMatch = enteredConfirm.length > 0 && enteredPassword === enteredConfirm;
 
   // Load registration settings
   useEffect(() => {
@@ -310,6 +321,58 @@ function RegisterForm() {
             )}
           </div>
 
+          {/* Username & Phone Row */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="space-y-1.5">
+              <label htmlFor="username" className={LABEL_CLASS}>
+                Username{" "}
+                <span className="normal-case tracking-normal opacity-75">(Optional)</span>
+              </label>
+              <div className="relative">
+                <AtSign
+                  className="h-4 w-4 text-[#5C5A54] dark:text-[#9A968C] absolute left-3 top-1/2 -translate-y-1/2"
+                  strokeWidth={1.75}
+                />
+                <input
+                  id="username"
+                  {...register("username")}
+                  type="text"
+                  autoComplete="username"
+                  placeholder="kwame_gh"
+                  className={`${INPUT_CLASS} font-mono text-xs lowercase`}
+                />
+              </div>
+              {errors.username && (
+                <p className="text-xs text-[#A93A1E] dark:text-[#EC987C]">{errors.username.message}</p>
+              )}
+            </div>
+
+            <div className="space-y-1.5">
+              <label htmlFor="phone" className={LABEL_CLASS}>
+                Phone number
+              </label>
+              <div className="relative">
+                <Phone
+                  className="h-4 w-4 text-[#5C5A54] dark:text-[#9A968C] absolute left-3 top-1/2 -translate-y-1/2"
+                  strokeWidth={1.75}
+                />
+                <input
+                  id="phone"
+                  {...register("phone")}
+                  type="tel"
+                  inputMode="numeric"
+                  autoComplete="tel"
+                  maxLength={10}
+                  placeholder="0241234567"
+                  className={`${INPUT_CLASS} font-mono text-xs tabular-nums`}
+                />
+              </div>
+              {errors.phone && (
+                <p className="text-xs text-[#A93A1E] dark:text-[#EC987C]">{errors.phone.message}</p>
+              )}
+            </div>
+          </div>
+
           {/* Email Address Input */}
           <div className="space-y-1.5">
             <label htmlFor="email" className={LABEL_CLASS}>
@@ -367,6 +430,81 @@ function RegisterForm() {
             </div>
             {errors.password && (
               <p className="text-xs text-[#A93A1E] dark:text-[#EC987C]">{errors.password.message}</p>
+            )}
+          </div>
+
+          {/* Confirm Password Input */}
+          <div className="space-y-1.5">
+            <label htmlFor="confirmPassword" className={LABEL_CLASS}>
+              Confirm password
+            </label>
+            <div className="relative">
+              <Lock
+                className="h-4 w-4 text-[#5C5A54] dark:text-[#9A968C] absolute left-3 top-1/2 -translate-y-1/2"
+                strokeWidth={1.75}
+              />
+              <input
+                id="confirmPassword"
+                {...register("confirmPassword")}
+                type={showConfirmPassword ? "text" : "password"}
+                autoComplete="new-password"
+                placeholder="Re-enter password"
+                required
+                className={`${INPUT_CLASS} pr-10`}
+              />
+              <button
+                type="button"
+                onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                aria-label={showConfirmPassword ? "Hide confirm password" : "Show confirm password"}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#5C5A54] hover:text-[#141413] dark:text-[#9A968C] dark:hover:text-[#F2EFE9]"
+              >
+                {showConfirmPassword ? (
+                  <EyeOff className="h-4 w-4" strokeWidth={1.75} />
+                ) : (
+                  <Eye className="h-4 w-4" strokeWidth={1.75} />
+                )}
+              </button>
+            </div>
+            {errors.confirmPassword && (
+              <p className="text-xs text-[#A93A1E] dark:text-[#EC987C]">
+                {errors.confirmPassword.message}
+              </p>
+            )}
+
+            {/* Compact Live Password Checklist */}
+            {(enteredPassword.length > 0 || enteredConfirm.length > 0) && (
+              <div className="flex flex-wrap items-center gap-3 pt-1 font-mono text-[10px]">
+                <span
+                  className={`inline-flex items-center gap-1 ${
+                    hasMinLen
+                      ? "text-[#1F5C45] dark:text-[#52B788]"
+                      : "text-[#5C5A54] dark:text-[#9A968C]"
+                  }`}
+                >
+                  <CheckCircle2 className="h-3 w-3" strokeWidth={1.75} />
+                  8+ chars
+                </span>
+                <span
+                  className={`inline-flex items-center gap-1 ${
+                    hasNumber
+                      ? "text-[#1F5C45] dark:text-[#52B788]"
+                      : "text-[#5C5A54] dark:text-[#9A968C]"
+                  }`}
+                >
+                  <CheckCircle2 className="h-3 w-3" strokeWidth={1.75} />
+                  1+ number
+                </span>
+                <span
+                  className={`inline-flex items-center gap-1 ${
+                    passwordsMatch
+                      ? "text-[#1F5C45] dark:text-[#52B788]"
+                      : "text-[#5C5A54] dark:text-[#9A968C]"
+                  }`}
+                >
+                  <CheckCircle2 className="h-3 w-3" strokeWidth={1.75} />
+                  Match
+                </span>
+              </div>
             )}
           </div>
 

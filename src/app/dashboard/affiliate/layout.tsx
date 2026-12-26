@@ -26,7 +26,7 @@ export default async function AffiliateDashboardLayout({
           </span>
 
           <h2 className="mt-4 font-display text-2xl font-bold tracking-tight text-[#141413] dark:text-[#F2EFE9]">
-            Affiliate Network Unavailable
+            Subagent Unavailable
           </h2>
           <p className="mt-2 text-xs leading-relaxed text-[#5C5A54] dark:text-[#9A968C]">
             As a sub-agent registered under a partner wholesale account, you do not have permission to manage an affiliate network or create sub-affiliate accounts.

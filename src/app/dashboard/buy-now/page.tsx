@@ -247,9 +247,18 @@ export default function BuyNowPage() {
             Buy Data Bundle
           </h1>
         </div>
-        <span className="inline-flex items-center gap-1.5 self-start sm:self-auto font-mono text-[10px] uppercase tracking-wider text-[#1F5C45] dark:text-[#4BB089]">
-          <Zap className="h-3.5 w-3.5" strokeWidth={1.75} /> Pay Directly via Paystack
-        </span>
+        <div className="flex items-center gap-2 self-start sm:self-auto">
+          <Link
+            href="/dashboard/send"
+            className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[#DFDBD2] dark:border-[#2E2D28] bg-white dark:bg-[#181815] px-3 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#141413] dark:text-[#F2EFE9] hover:border-[#C84B2A] dark:hover:border-[#E2603C] transition-colors"
+          >
+            <span>Bulk Order</span>
+            <ArrowRight className="h-3 w-3" strokeWidth={1.75} />
+          </Link>
+          <span className="hidden sm:inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-[#1F5C45] dark:text-[#4BB089]">
+            <Zap className="h-3.5 w-3.5" strokeWidth={1.75} /> Pay Directly via Paystack
+          </span>
+        </div>
       </div>
 
       {/* Submission Disabled Banner */}
@@ -429,6 +438,14 @@ export default function BuyNowPage() {
           {filteredPackages.map((p) => {
             const isPopular = [5, 10, 20].includes(p.gbAmount);
             const price = p.price ?? p.retailPriceGHS ?? 0;
+            const netUpper = p.network.toUpperCase();
+            const isMtn = netUpper === "MTN";
+            const isTelecel = netUpper === "TELECEL";
+            const cardColorClass = isMtn
+              ? "border-[#EAB308]/60 border-t-2 border-t-[#EAB308] shadow-[0_0_20px_-6px_rgba(250,204,21,0.45)] hover:border-[#FACC15] hover:shadow-[0_0_24px_-4px_rgba(250,204,21,0.65)] dark:border-[#FACC15]/50 dark:border-t-[#FACC15]"
+              : isTelecel
+              ? "border-[#DC2626]/60 border-t-2 border-t-[#DC2626] shadow-[0_0_20px_-6px_rgba(239,68,68,0.45)] hover:border-[#EF4444] hover:shadow-[0_0_24px_-4px_rgba(239,68,68,0.65)] dark:border-[#EF4444]/50 dark:border-t-[#EF4444]"
+              : "border-[#2563EB]/60 border-t-2 border-t-[#2563EB] shadow-[0_0_20px_-6px_rgba(59,130,246,0.45)] hover:border-[#3B82F6] hover:shadow-[0_0_24px_-4px_rgba(59,130,246,0.65)] dark:border-[#3B82F6]/50 dark:border-t-[#3B82F6]";
 
             return (
               <div
@@ -443,11 +460,9 @@ export default function BuyNowPage() {
                   }
                 }}
                 className={cn(
-                  "group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-md border bg-[#FFFFFF] transition-colors hover:border-[#C84B2A] hover:bg-[#EDEAE2]/30 active:translate-y-px dark:bg-[#181815] dark:hover:border-[#E2603C] dark:hover:bg-[#22221E]",
+                  "group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-md border bg-[#FFFFFF] transition-all hover:bg-[#EDEAE2]/30 active:translate-y-px dark:bg-[#181815] dark:hover:bg-[#22221E]",
                   (!submissionEnabled || !activeNetworkEnabled) && "opacity-50 cursor-not-allowed",
-                  isPopular
-                    ? "border-[#C84B2A]/50 border-t-2 border-t-[#C84B2A] dark:border-[#E2603C]/50 dark:border-t-[#E2603C]"
-                    : "border-[#DFDBD2] dark:border-[#2E2D28]"
+                  cardColorClass
                 )}
               >
                 <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">

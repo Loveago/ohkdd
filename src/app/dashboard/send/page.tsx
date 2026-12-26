@@ -833,11 +833,6 @@ export default function SendOrderPage() {
               >
                 <span className={cn("h-2 w-2 rounded-full", dotCls)} />
                 <span>{NETWORK_LABELS[n] ?? n}</span>
-                {minPrice !== null && (
-                  <span className="font-mono text-[10px] tabular-nums text-[#5C5A54] dark:text-[#9A968C]">
-                    from {formatGHS(minPrice)}
-                  </span>
-                )}
                 <span className="font-mono text-[10px] tabular-nums text-[#5C5A54] dark:text-[#9A968C]">
                   ({netPackages.length})
                 </span>

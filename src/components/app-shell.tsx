@@ -16,6 +16,7 @@ import {
   LayoutGrid,
   ArrowUpRight,
   Zap,
+  Store,
 } from "lucide-react";
 import { BrandLogo } from "@/components/brand-logo";
 import { useToast } from "@/components/toast";
@@ -624,15 +625,15 @@ export function AppShell({
 
           {!admin && (
             <Link
-              href="/dashboard/send"
+              href="/dashboard/buy-now"
               className={cn(
                 "flex flex-col items-center gap-1 px-2 py-1 text-[#5C5A54] dark:text-[#9A968C]",
-                isActive(pathname, "/dashboard/send") &&
+                isActive(pathname, "/dashboard/buy-now") &&
                   "text-[#C84B2A] dark:text-[#E2603C] font-semibold"
               )}
             >
-              <Send className="h-4 w-4" strokeWidth={1.75} />
-              <span className="font-mono text-[10px] uppercase tracking-wide">Bulk</span>
+              <Store className="h-4 w-4" strokeWidth={1.75} />
+              <span className="font-mono text-[10px] uppercase tracking-wide">Shop</span>
             </Link>
           )}
 

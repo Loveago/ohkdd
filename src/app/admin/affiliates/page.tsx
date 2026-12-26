@@ -281,7 +281,7 @@ export default function AdminAffiliatesPage() {
             </div>
             <div>
               <h1 className="text-xl sm:text-2xl font-black text-[#141413] dark:text-white tracking-tight">
-                Affiliate Network Management
+                Subagent Management
               </h1>
               <p className="text-xs text-[#5C5A54] dark:text-[#9A968C]">
                 Track top referring agents, inspect sub-agent downlines, review wholesale pricing sheets, and process payouts.
