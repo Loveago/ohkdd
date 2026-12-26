@@ -22,7 +22,7 @@ const QUICK_RANGES = [
 ];
 
 const selectCls =
-  "h-9 rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-900 outline-none transition focus:border-brand-500 placeholder:text-slate-400 dark:border-white/10 dark:bg-[#181815] dark:text-slate-100 dark:placeholder:text-slate-500 caret-brand-600 dark:caret-brand-400 [&>option]:bg-white dark:[&>option]:bg-[#181815]";
+  "h-9 rounded-lg border border-[#DFDBD2] bg-white px-3 text-sm text-[#141413] outline-none transition focus:border-brand-500 placeholder:text-[#5C5A54]/70 dark:border-[#2E2D28] dark:bg-[#181815] dark:text-[#F2EFE9] dark:placeholder:text-[#9A968C]/60 caret-brand-600 dark:caret-brand-400 [&>option]:bg-white dark:[&>option]:bg-[#181815]";
 
 interface NetworkStat {
   network: string;
@@ -176,12 +176,12 @@ export default function AdminExportsPage() {
         {stats.map((s) => (
           <div
             key={s.network}
-            className="rounded-lg border border-slate-200/70 bg-white p-5 shadow-sm dark:border-white/5 dark:bg-[#181815]"
+            className="rounded-lg border border-[#DFDBD2] bg-white p-5 shadow-sm dark:border-[#2E2D28] dark:bg-[#181815]"
           >
             <div className="flex items-start justify-between">
               <div>
                 <p className="text-sm font-bold tracking-wide">{s.network}</p>
-                <p className="mt-1 text-xs text-slate-400">
+                <p className="mt-1 text-xs text-[#5C5A54]">
                   {s.activeBatches} active batch{s.activeBatches === 1 ? "" : "es"}
                 </p>
               </div>
@@ -195,20 +195,20 @@ export default function AdminExportsPage() {
               </Button>
             </div>
             <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
-              <div className="rounded-xl bg-amber-50 p-3 dark:bg-amber-500/10">
-                <p className="text-xs text-amber-700 dark:text-amber-400">Pending queue</p>
-                <p className="mt-0.5 text-xl font-bold text-amber-700 dark:text-amber-400">{s.pending}</p>
-                <p className="text-xs text-amber-600/70 dark:text-amber-400/70">
+              <div className="rounded-lg bg-[#B8860B]/10 p-3 dark:bg-[#B8860B]/15">
+                <p className="text-xs text-[#7A5900] dark:text-[#E5B842]">Pending queue</p>
+                <p className="mt-0.5 text-xl font-bold text-[#7A5900] dark:text-[#E5B842]">{s.pending}</p>
+                <p className="text-xs text-[#8F6700]/70 dark:text-[#E5B842]/70">
                   {s.pendingGb} GB · {formatGHS(s.pendingAmount)}
                 </p>
               </div>
-              <div className="space-y-1.5 text-xs text-slate-500 dark:text-slate-400">
+              <div className="space-y-1.5 text-xs text-[#5C5A54] dark:text-[#9A968C]">
                 <p><span className="font-semibold text-brand-600 dark:text-brand-400">{s.processing}</span> processing</p>
-                <p><span className="font-semibold text-red-600 dark:text-red-400">{s.failed}</span> failed</p>
+                <p><span className="font-semibold text-[#B3261E] dark:text-[#E05A4F]">{s.failed}</span> failed</p>
                 <p><span className="font-semibold text-forest-500 dark:text-[#34966F]">{s.successToday}</span> completed today</p>
               </div>
             </div>
-            <p className="mt-3 truncate text-xs text-slate-400">
+            <p className="mt-3 truncate text-xs text-[#5C5A54]">
               {s.lastExport
                 ? `Last export ${s.lastExport.exportCode} · ${formatDateTime(s.lastExport.createdAt)}`
                 : "No exports yet"}
@@ -279,7 +279,7 @@ export default function AdminExportsPage() {
 
       {/* Bulk Action Bar */}
       {selectedIds.size > 0 && (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-brand-500/20 bg-brand-50/70 p-3 text-xs font-semibold text-brand-900 dark:bg-brand-500/10 dark:text-brand-200">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-brand-500/20 bg-brand-50/70 p-3 text-xs font-semibold text-brand-900 dark:bg-brand-500/10 dark:text-brand-200">
           <span>{selectedIds.size} export(s) selected</span>
           <div className="flex flex-wrap items-center gap-1.5">
             <Button size="sm" variant="outline" onClick={() => handleBulkStatus("MARK_PROCESSING")}>
@@ -297,7 +297,7 @@ export default function AdminExportsPage() {
             <button
               type="button"
               onClick={() => setSelectedIds(new Set())}
-              className="ml-2 text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
+              className="ml-2 text-[#5C5A54] hover:text-[#141413] dark:text-[#9A968C] dark:hover:text-[#F2EFE9]"
             >
               Clear
             </button>
@@ -306,8 +306,8 @@ export default function AdminExportsPage() {
       )}
 
       {/* Export history */}
-      <div className="rounded-lg border border-slate-100 bg-white dark:border-slate-800 dark:bg-slate-900">
-        <div className="border-b border-slate-100 px-5 py-3.5 dark:border-white/5">
+      <div className="rounded-lg border border-[#DFDBD2] bg-white dark:border-[#2E2D28] dark:bg-[#181815]">
+        <div className="border-b border-[#DFDBD2] px-5 py-3.5 dark:border-[#2E2D28]">
           <h3 className="text-sm font-semibold">Export history</h3>
         </div>
         {loading ? (
@@ -324,13 +324,13 @@ export default function AdminExportsPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-slate-100 text-left text-xs text-slate-500 dark:border-slate-800">
+                <tr className="border-b border-[#DFDBD2] text-left text-xs text-[#5C5A54] dark:border-[#2E2D28]">
                   <th className="px-3 py-3 w-8">
                     <input
                       type="checkbox"
                       checked={selectedIds.size === rows.length && rows.length > 0}
                       onChange={toggleSelectAll}
-                      className="rounded border-slate-300 dark:border-white/20"
+                      className="rounded border-[#DFDBD2] dark:border-[#3A3832]"
                     />
                   </th>
                   <th className="px-4 py-3 font-medium">Export</th>
@@ -343,11 +343,11 @@ export default function AdminExportsPage() {
                   <th className="px-4 py-3 text-right font-medium">File</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              <tbody className="divide-y divide-[#DFDBD2] dark:divide-[#2E2D28]">
                 {rows.map((e) => (
                   <tr
                     key={e.id}
-                    className="cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/60"
+                    className="cursor-pointer hover:bg-[#F6F4EF] dark:hover:bg-[#22221E]"
                     onClick={() => {
                       setDetailId(e.id);
                       setSheetOpen(true);
@@ -358,12 +358,12 @@ export default function AdminExportsPage() {
                         type="checkbox"
                         checked={selectedIds.has(e.id)}
                         onChange={() => toggleSelectRow(e.id)}
-                        className="rounded border-slate-300 dark:border-white/20"
+                        className="rounded border-[#DFDBD2] dark:border-[#3A3832]"
                       />
                     </td>
                     <td className="px-4 py-3">
                       <p className="font-mono text-xs font-bold text-brand-600 dark:text-brand-400">{e.exportCode}</p>
-                      <p className="text-xs text-slate-400">
+                      <p className="text-xs text-[#5C5A54]">
                         {formatDateTime(e.createdAt)}
                         {e.isReexport ? " · re-export" : ""}
                       </p>
@@ -372,7 +372,7 @@ export default function AdminExportsPage() {
                     <td className="px-4 py-3">{e._count?.orders ?? e.totalRecipients}</td>
                     <td className="px-4 py-3">
                       <p className="font-medium">{e.totalGb} GB</p>
-                      <p className="text-xs text-slate-500">{formatGHS(e.totalAmount)}</p>
+                      <p className="text-xs text-[#5C5A54]">{formatGHS(e.totalAmount)}</p>
                     </td>
                     <td className="px-4 py-3"><BatchStatusBadge status={e.status} /></td>
                     <td className="px-4 py-3" onClick={(ev) => ev.stopPropagation()}>
@@ -384,7 +384,7 @@ export default function AdminExportsPage() {
                             ev.target.value = "";
                           }
                         }}
-                        className="h-8 rounded-lg border border-slate-200 bg-slate-50 px-2 text-xs font-semibold text-slate-900 outline-none transition hover:border-brand-500 dark:border-white/10 dark:bg-[#181815] dark:text-slate-100 cursor-pointer [&>option]:bg-white dark:[&>option]:bg-[#181815]"
+                        className="h-8 rounded-lg border border-[#DFDBD2] bg-[#F6F4EF] px-2 text-xs font-semibold text-[#141413] outline-none transition hover:border-brand-500 dark:border-[#2E2D28] dark:bg-[#181815] dark:text-[#F2EFE9] cursor-pointer [&>option]:bg-white dark:[&>option]:bg-[#181815]"
                       >
                         <option value="" disabled>Change Status ▾</option>
                         <option value="MARK_PENDING">→ Pending</option>
@@ -394,17 +394,17 @@ export default function AdminExportsPage() {
                         <option value="CANCEL">Cancel</option>
                       </select>
                     </td>
-                    <td className="hidden px-4 py-3 text-xs text-slate-500 lg:table-cell">{e.adminLabel}</td>
+                    <td className="hidden px-4 py-3 text-xs text-[#5C5A54] lg:table-cell">{e.adminLabel}</td>
                     <td className="px-4 py-3 text-right">
                       <div className="flex items-center justify-end gap-1.5">
                         <a
                           href={`/api/admin/exports/${e.id}/download`}
                           onClick={(ev) => ev.stopPropagation()}
-                          className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-300 px-3 text-xs font-semibold transition hover:bg-slate-50 dark:border-white/10 dark:hover:bg-white/5"
+                          className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#DFDBD2] px-3 text-xs font-semibold transition hover:bg-[#F6F4EF] dark:border-[#2E2D28] dark:hover:bg-[#22221E]"
                         >
                           <Download className="h-3.5 w-3.5" /> Download
                         </a>
-                        <ChevronRight className="h-4 w-4 text-slate-300" />
+                        <ChevronRight className="h-4 w-4 text-[#9A968C]" />
                       </div>
                     </td>
                   </tr>

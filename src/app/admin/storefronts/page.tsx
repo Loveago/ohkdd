@@ -37,14 +37,14 @@ export default async function AdminStorefrontsPage() {
     <div className="space-y-6 p-4 sm:p-6">
       <header className="space-y-4">
         <div>
-          <h1 className="text-xl font-bold text-slate-900 dark:text-white">Storefronts</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
+          <h1 className="text-xl font-bold text-[#141413] dark:text-white">Storefronts</h1>
+          <p className="text-sm text-[#5C5A54] dark:text-[#9A968C]">
             Enable reseller storefronts, set their public address, and review withdrawal requests.
           </p>
         </div>
 
         {/* Navigation Tabs */}
-        <div className="flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 overflow-x-auto whitespace-nowrap">
+        <div className="flex items-center gap-2 border-b border-[#DFDBD2] dark:border-[#2E2D28] overflow-x-auto whitespace-nowrap">
           <Link
             href="/admin/storefronts"
             className="flex items-center gap-2 border-b-2 border-brand-600 px-3 py-2 text-sm font-semibold text-brand-600 dark:border-brand-400 dark:text-brand-400"
@@ -54,12 +54,12 @@ export default async function AdminStorefrontsPage() {
           </Link>
           <Link
             href="/admin/storefronts/withdrawals"
-            className="flex items-center gap-2 border-b-2 border-transparent px-3 py-2 text-sm font-medium text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
+            className="flex items-center gap-2 border-b-2 border-transparent px-3 py-2 text-sm font-medium text-[#5C5A54] hover:text-[#141413] dark:text-[#9A968C] dark:hover:text-[#F2EFE9]"
           >
             <Banknote className="h-4 w-4" />
             <span>Withdrawals</span>
             {withdrawals.length > 0 && (
-              <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-800 dark:bg-amber-500/20 dark:text-amber-300">
+              <span className="rounded-full bg-[#B8860B]/10 px-2 py-0.5 text-xs font-bold text-[#7A5900] dark:bg-[#B8860B]/15 dark:text-[#E5B842]">
                 {withdrawals.length}
               </span>
             )}
@@ -69,23 +69,23 @@ export default async function AdminStorefrontsPage() {
 
       {/* Alert Banner for pending withdrawals */}
       {withdrawals.length > 0 && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-amber-300 bg-amber-50 p-4 shadow-sm dark:border-amber-500/30 dark:bg-amber-500/10">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#B8860B]/30 bg-[#B8860B]/10 p-4 shadow-sm dark:border-[#E5B842]/30 dark:bg-[#B8860B]/15">
           <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-200 text-amber-900 dark:bg-amber-500/20 dark:text-amber-300">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#B8860B]/20 text-[#7A5900] dark:bg-[#B8860B]/15 dark:text-[#E5B842]">
               <AlertCircle className="h-5 w-5 animate-pulse" />
             </span>
             <div>
-              <p className="text-sm font-bold text-amber-900 dark:text-amber-200">
+              <p className="text-sm font-bold text-[#7A5900] dark:text-[#E5B842]">
                 {withdrawals.length} Pending Storefront Withdrawal{withdrawals.length === 1 ? "" : "s"} Awaiting Payout
               </p>
-              <p className="text-xs text-amber-800/80 dark:text-amber-300/80">
+              <p className="text-xs text-[#7A5900]/80 dark:text-[#E5B842]/80">
                 Resellers have requested MoMo payouts. Review and disburse on the dedicated Withdrawals page.
               </p>
             </div>
           </div>
           <Link
             href="/admin/storefronts/withdrawals"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-amber-600 px-4 py-2 text-xs font-bold text-white shadow hover:bg-amber-500 transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#B8860B] px-4 py-2 text-xs font-bold text-white shadow hover:bg-[#B8860B] transition-colors"
           >
             Review Withdrawals ({withdrawals.length}) →
           </Link>

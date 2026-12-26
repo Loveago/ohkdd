@@ -8,7 +8,7 @@ async function main() {
 
   // Password hashes
   const adminPassword = process.env.ADMIN_PASSWORD || "ChooseAStrongPassword123!";
-  const adminEmail = process.env.ADMIN_EMAIL || "admin@commontech.net";
+  const adminEmail = process.env.ADMIN_EMAIL || "admin@ohkdata.com";
   const adminName = process.env.ADMIN_NAME || "Super Admin";
   const adminPasswordHash = await bcrypt.hash(adminPassword, 10);
   const userPasswordHash = await bcrypt.hash("UserPass123!", 10);

@@ -37,21 +37,21 @@ export function AdminOrdersTable({
 }) {
   if (loading) {
     return (
-      <div className="flex justify-center py-12 rounded-lg border border-slate-100 bg-white dark:border-slate-800 dark:bg-slate-900">
+      <div className="flex justify-center py-12 rounded-lg border border-[#DFDBD2] bg-white dark:border-[#2E2D28] dark:bg-[#181815]">
         <Spinner className="h-6 w-6 text-brand-600" />
       </div>
     );
   }
 
   return (
-    <div className="rounded-lg border border-slate-100 bg-white dark:border-slate-800 dark:bg-slate-900">
+    <div className="rounded-lg border border-[#DFDBD2] bg-white dark:border-[#2E2D28] dark:bg-[#181815]">
       {data.length === 0 ? (
         <EmptyState icon={ClipboardList} title="No orders found" description="Adjust the filters." />
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b border-slate-100 text-left text-xs text-slate-500 dark:border-slate-800">
+              <tr className="border-b border-[#DFDBD2] text-left text-xs text-[#5C5A54] dark:border-[#2E2D28]">
                 <th className="px-3 py-3">
                   <input
                     type="checkbox"
@@ -68,9 +68,9 @@ export function AdminOrdersTable({
                 <th className="hidden px-4 py-3 font-medium lg:table-cell">Date</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+            <tbody className="divide-y divide-[#DFDBD2] dark:divide-[#2E2D28]">
               {data.map((o) => (
-                <tr key={o.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/60">
+                <tr key={o.id} className="hover:bg-[#F6F4EF] dark:hover:bg-[#22221E]">
                   <td className="px-3 py-3">
                     <input type="checkbox" checked={selected.has(o.id)} onChange={() => onToggleOne(o.id)} />
                   </td>
@@ -79,13 +79,13 @@ export function AdminOrdersTable({
                   </td>
                   <td className="px-4 py-3">
                     <p className="font-medium">{o.user.name}</p>
-                    <p className="text-xs text-slate-500">{o.user.email}</p>
+                    <p className="text-xs text-[#5C5A54]">{o.user.email}</p>
                   </td>
                   <td className="px-4 py-3">{o.phoneNumber}</td>
                   <td className="px-4 py-3">{o.gbAmount}GB {o.network}</td>
                   <td className="px-4 py-3">{formatGHS(o.amount)}</td>
                   <td className="px-4 py-3"><StatusBadge status={o.status} /></td>
-                  <td className="hidden px-4 py-3 text-slate-500 lg:table-cell">
+                  <td className="hidden px-4 py-3 text-[#5C5A54] lg:table-cell">
                     {formatDateTime(o.createdAt)}
                   </td>
                 </tr>

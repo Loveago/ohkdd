@@ -365,7 +365,7 @@ export default function AdminWalletsPage() {
                   className="text-xs h-9 cursor-pointer"
                   title="Export wallet statement as CSV"
                 >
-                  <Download className="h-3.5 w-3.5 mr-1 text-slate-500" /> Export CSV
+                  <Download className="h-3.5 w-3.5 mr-1 text-[#5C5A54]" /> Export CSV
                 </Button>
                 <Button
                   onClick={() => openAdjustDialog("CREDIT")}
@@ -375,7 +375,7 @@ export default function AdminWalletsPage() {
                 </Button>
                 <Button
                   onClick={() => openAdjustDialog("DEBIT")}
-                  className="bg-rose-600 hover:bg-rose-700 text-white text-xs h-9 shadow-xs cursor-pointer"
+                  className="bg-[#B3261E] hover:bg-[#B3261E] text-white text-xs h-9 shadow-xs cursor-pointer"
                 >
                   <MinusCircle className="h-3.5 w-3.5 mr-1" /> Debit User
                 </Button>
@@ -389,7 +389,7 @@ export default function AdminWalletsPage() {
       <div className="relative z-20 rounded-lg border border-[#DFDBD2] bg-white p-4 dark:border-[#2E2D28] dark:bg-[#181815]">
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
           <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#5C5A54]" />
             <Input
               type="text"
               placeholder="Search user by name, email, or phone number to track wallet..."
@@ -399,7 +399,7 @@ export default function AdminWalletsPage() {
                 setShowSuggestions(true);
               }}
               onFocus={() => setShowSuggestions(true)}
-              className="pl-9 pr-9 h-11 text-sm bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 rounded-xl"
+              className="pl-9 pr-9 h-11 text-sm bg-white dark:bg-[#181815] border-[#DFDBD2] dark:border-[#2E2D28] rounded-lg"
             />
             {searchLoading ? (
               <div className="absolute right-3 top-1/2 -translate-y-1/2">
@@ -412,7 +412,7 @@ export default function AdminWalletsPage() {
                   setSearchQuery("");
                   setSuggestions([]);
                 }}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#5C5A54] hover:text-[#5C5A54] dark:hover:text-[#F2EFE9]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -420,7 +420,7 @@ export default function AdminWalletsPage() {
 
             {/* Suggestions Dropdown */}
             {showSuggestions && suggestions.length > 0 && (
-              <div className="absolute left-0 right-0 top-full mt-1.5 max-h-72 overflow-y-auto rounded-xl border border-slate-200 bg-white p-1.5 shadow-xl dark:border-slate-800 dark:bg-slate-900 z-50 divide-y divide-slate-100 dark:divide-slate-800">
+              <div className="absolute left-0 right-0 top-full mt-1.5 max-h-72 overflow-y-auto rounded-lg border border-[#DFDBD2] bg-white p-1.5 shadow-xs dark:border-[#2E2D28] dark:bg-[#181815] z-50 divide-y divide-[#DFDBD2] dark:divide-[#2E2D28]">
                 {suggestions.map((u) => (
                   <button
                     key={u.id}
@@ -434,14 +434,14 @@ export default function AdminWalletsPage() {
                       </div>
                       <div className="min-w-0">
                         <div className="flex items-center gap-2">
-                          <p className="truncate text-sm font-semibold text-slate-900 dark:text-white">
+                          <p className="truncate text-sm font-semibold text-[#141413] dark:text-white">
                             {u.name}
                           </p>
-                          <span className="rounded-full bg-slate-100 px-1.5 py-0.2 text-[10px] font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                          <span className="rounded-full bg-[#EDEAE2] px-1.5 py-0.2 text-[10px] font-medium text-[#5C5A54] dark:bg-[#22221E] dark:text-[#D4CFC5]">
                             {u.role}
                           </span>
                         </div>
-                        <p className="truncate text-xs text-slate-500">
+                        <p className="truncate text-xs text-[#5C5A54]">
                           {u.email} {u.phone ? `· ${u.phone}` : ""}
                         </p>
                       </div>
@@ -450,7 +450,7 @@ export default function AdminWalletsPage() {
                       <p className="text-xs font-semibold text-forest-500 dark:text-[#34966F]">
                         {formatGHS(u.balance)}
                       </p>
-                      <span className="text-[10px] text-slate-400 flex items-center justify-end gap-1">
+                      <span className="text-[10px] text-[#5C5A54] flex items-center justify-end gap-1">
                         Inspect <ChevronRight className="h-3 w-3" />
                       </span>
                     </div>
@@ -465,7 +465,7 @@ export default function AdminWalletsPage() {
               if (suggestions.length > 0) selectUser(suggestions[0].id);
             }}
             disabled={suggestions.length === 0}
-            className="bg-brand-600 hover:bg-brand-700 text-white h-11 px-5 rounded-xl text-sm shrink-0 cursor-pointer"
+            className="bg-brand-600 hover:bg-brand-700 text-white h-11 px-5 rounded-lg text-sm shrink-0 cursor-pointer"
           >
             <UserIcon className="h-4 w-4 mr-1.5" />
             Track User
@@ -490,7 +490,7 @@ export default function AdminWalletsPage() {
         ) : (
           <div className="space-y-6">
             {/* User Hero & Current Balance Card */}
-            <div className="rounded-lg border border-slate-200/80 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 shadow-xs">
+            <div className="rounded-lg border border-[#DFDBD2] bg-white p-6 dark:border-[#2E2D28] dark:bg-[#181815] shadow-xs">
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
                 {/* User identity info */}
                 <div className="flex items-start gap-4">
@@ -499,7 +499,7 @@ export default function AdminWalletsPage() {
                   </div>
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+                      <h2 className="text-xl font-bold text-[#141413] dark:text-white">
                         {userProfile.name}
                       </h2>
                       <span className="rounded-full bg-brand-50 px-2.5 py-0.5 text-xs font-semibold text-brand-700 dark:bg-brand-500/10 dark:text-brand-300">
@@ -507,24 +507,24 @@ export default function AdminWalletsPage() {
                       </span>
                       <StatusBadge status={userProfile.status} />
                       {userProfile.pricingProfile && (
-                        <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                        <span className="rounded-full bg-[#EDEAE2] px-2 py-0.5 text-xs font-medium text-[#5C5A54] dark:bg-[#22221E] dark:text-[#D4CFC5]">
                           {userProfile.pricingProfile.name}
                         </span>
                       )}
                     </div>
-                    <div className="flex flex-wrap items-center gap-4 text-xs text-slate-500">
+                    <div className="flex flex-wrap items-center gap-4 text-xs text-[#5C5A54]">
                       <span className="flex items-center gap-1.5">
-                        <Mail className="h-3.5 w-3.5 text-slate-400" />
+                        <Mail className="h-3.5 w-3.5 text-[#5C5A54]" />
                         {userProfile.email}
                       </span>
                       {userProfile.phone && (
                         <span className="flex items-center gap-1.5">
-                          <Phone className="h-3.5 w-3.5 text-slate-400" />
+                          <Phone className="h-3.5 w-3.5 text-[#5C5A54]" />
                           {userProfile.phone}
                         </span>
                       )}
                       <span className="flex items-center gap-1.5">
-                        <Clock className="h-3.5 w-3.5 text-slate-400" />
+                        <Clock className="h-3.5 w-3.5 text-[#5C5A54]" />
                         Joined {new Date(userProfile.createdAt).toLocaleDateString()}
                       </span>
                     </div>
@@ -534,7 +534,7 @@ export default function AdminWalletsPage() {
                 {/* Big Wallet Balance Banner */}
                 <div className="flex flex-col sm:flex-row sm:items-center gap-4 rounded-md border border-forest-500/30 bg-forest-500/10 px-5 py-3 dark:border-[#34966F]/30">
                   <div className="flex items-center gap-4">
-                    <div className="rounded-xl bg-forest-500/10 p-3 text-forest-500 dark:bg-[#34966F]/10 dark:text-[#34966F]">
+                    <div className="rounded-lg bg-forest-500/10 p-3 text-forest-500 dark:bg-[#34966F]/10 dark:text-[#34966F]">
                       <Wallet className="h-6 w-6" />
                     </div>
                     <div>
@@ -547,14 +547,14 @@ export default function AdminWalletsPage() {
                             className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
                               stats.isReconciled
                                 ? "bg-forest-500/10 text-forest-500 dark:bg-forest-500/20 dark:text-[#34966F]"
-                                : "bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300"
+                                : "bg-[#B8860B]/10 text-[#7A5900] dark:bg-[#B8860B]/15 dark:text-[#E5B842]"
                             }`}
                           >
                             {stats.isReconciled ? "✓ Reconciled" : "Discrepancy"}
                           </span>
                         )}
                       </div>
-                      <p className="text-2xl font-black text-slate-900 dark:text-white">
+                      <p className="text-2xl font-black text-[#141413] dark:text-white">
                         {formatGHS(userProfile.balance)}
                       </p>
                     </div>
@@ -562,7 +562,7 @@ export default function AdminWalletsPage() {
                   <Link
                     href={`/dashboard/transactions?userId=${userProfile.id}`}
                     target="_blank"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-forest-500/80 bg-white/80 px-3 py-1.5 text-xs font-semibold text-forest-500 shadow-2xs hover:bg-forest-500/10 dark:border-forest-500/30 dark:bg-slate-800 dark:text-[#34966F] dark:hover:bg-slate-700 sm:ml-auto"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-forest-500/80 bg-white/80 px-3 py-1.5 text-xs font-semibold text-forest-500 shadow-2xs hover:bg-forest-500/10 dark:border-forest-500/30 dark:bg-[#22221E] dark:text-[#34966F] dark:hover:bg-[#2E2D28] sm:ml-auto"
                     title="Open full customer transaction view for this user"
                   >
                     <span>Inspect Customer Ledger</span>
@@ -603,8 +603,8 @@ export default function AdminWalletsPage() {
             )}
 
             {/* Tabs for Wallet Transactions vs Orders */}
-            <div className="rounded-lg border border-slate-200/80 bg-white p-5 dark:border-slate-800 dark:bg-slate-900 shadow-xs space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3 dark:border-slate-800">
+            <div className="rounded-lg border border-[#DFDBD2] bg-white p-5 dark:border-[#2E2D28] dark:bg-[#181815] shadow-xs space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#DFDBD2] pb-3 dark:border-[#2E2D28]">
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
@@ -612,7 +612,7 @@ export default function AdminWalletsPage() {
                     className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-semibold transition cursor-pointer ${
                       activeTab === "transactions"
                         ? "bg-brand-50 text-brand-700 dark:bg-brand-500/10 dark:text-brand-300"
-                        : "text-slate-500 hover:text-slate-800 dark:hover:text-slate-200"
+                        : "text-[#5C5A54] hover:text-[#141413] dark:hover:text-[#F2EFE9]"
                     }`}
                   >
                     <CreditCard className="h-4 w-4" />
@@ -624,7 +624,7 @@ export default function AdminWalletsPage() {
                     className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-semibold transition cursor-pointer ${
                       activeTab === "orders"
                         ? "bg-brand-50 text-brand-700 dark:bg-brand-500/10 dark:text-brand-300"
-                        : "text-slate-500 hover:text-slate-800 dark:hover:text-slate-200"
+                        : "text-[#5C5A54] hover:text-[#141413] dark:hover:text-[#F2EFE9]"
                     }`}
                   >
                     <ShoppingBag className="h-4 w-4" />
@@ -678,7 +678,7 @@ export default function AdminWalletsPage() {
                       />
                     </div>
                   ) : (
-                    <div className="divide-y divide-slate-100 dark:divide-slate-800">
+                    <div className="divide-y divide-[#DFDBD2] dark:divide-[#2E2D28]">
                       {txItems.map((tx) => {
                         const isCredit =
                           tx.type === "TOPUP" ||
@@ -691,10 +691,10 @@ export default function AdminWalletsPage() {
                           >
                             <div className="flex items-start gap-3 min-w-0">
                               <div
-                                className={`rounded-xl p-2 shrink-0 ${
+                                className={`rounded-lg p-2 shrink-0 ${
                                   isCredit
                                     ? "bg-forest-500/10 text-forest-500 dark:bg-forest-500/10 dark:text-[#34966F]"
-                                    : "bg-rose-50 text-rose-600 dark:bg-rose-500/10 dark:text-rose-400"
+                                    : "bg-[#B3261E]/10 text-[#B3261E] dark:bg-[#B3261E]/20 dark:text-[#E05A4F]"
                                 }`}
                               >
                                 {isCredit ? (
@@ -709,18 +709,18 @@ export default function AdminWalletsPage() {
                                     className={`font-bold ${
                                       isCredit
                                         ? "text-forest-500 dark:text-[#34966F]"
-                                        : "text-slate-900 dark:text-white"
+                                        : "text-[#141413] dark:text-white"
                                     }`}
                                   >
                                     {isCredit ? "+" : "-"}
                                     {formatGHS(Math.abs(tx.amount))}
                                   </span>
-                                  <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                                  <span className="rounded-full bg-[#EDEAE2] px-2 py-0.5 text-[11px] font-medium text-[#5C5A54] dark:bg-[#22221E] dark:text-[#D4CFC5]">
                                     {tx.type}
                                   </span>
                                   <StatusBadge status={tx.status} />
                                 </div>
-                                <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                                <div className="flex flex-wrap items-center gap-2 text-xs text-[#5C5A54]">
                                   {tx.reference && <span>Ref: {tx.reference}</span>}
                                   {tx.note && <span>· Note: {tx.note}</span>}
                                   <span>· {formatDateTime(tx.createdAt)}</span>
@@ -755,7 +755,7 @@ export default function AdminWalletsPage() {
                                   variant="outline"
                                   disabled={busyActionId === tx.id}
                                   onClick={() => handleTxDecision(tx.id, "REJECTED")}
-                                  className="h-8 text-xs text-rose-600 border-rose-200 hover:bg-rose-50 cursor-pointer"
+                                  className="h-8 text-xs text-[#B3261E] border-[#B3261E]/30 hover:bg-[#B3261E]/10 cursor-pointer"
                                 >
                                   <XCircle className="h-3 w-3 mr-1" /> Reject
                                 </Button>
@@ -769,7 +769,7 @@ export default function AdminWalletsPage() {
 
                   {/* Transactions Pagination */}
                   {txPages > 1 && (
-                    <div className="flex items-center justify-between border-t border-slate-100 pt-3 text-xs text-slate-500 dark:border-slate-800">
+                    <div className="flex items-center justify-between border-t border-[#DFDBD2] pt-3 text-xs text-[#5C5A54] dark:border-[#2E2D28]">
                       <span>
                         Page {txPage} of {txPages} ({txTotal} total transactions)
                       </span>
@@ -812,7 +812,7 @@ export default function AdminWalletsPage() {
                   ) : (
                     <div className="overflow-x-auto">
                       <table className="w-full text-left text-sm">
-                        <thead className="border-b border-slate-100 text-xs text-slate-400 dark:border-slate-800">
+                        <thead className="border-b border-[#DFDBD2] text-xs text-[#5C5A54] dark:border-[#2E2D28]">
                           <tr>
                             <th className="py-2.5 font-medium">Order ID</th>
                             <th className="py-2.5 font-medium">Network &amp; GB</th>
@@ -822,23 +822,23 @@ export default function AdminWalletsPage() {
                             <th className="py-2.5 font-medium">Date Placed</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                        <tbody className="divide-y divide-[#DFDBD2] dark:divide-[#2E2D28]">
                           {orders.map((o) => (
-                            <tr key={o.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40">
-                              <td className="py-3 font-mono text-xs font-semibold text-slate-600 dark:text-slate-300">
+                            <tr key={o.id} className="hover:bg-[#F6F4EF] dark:hover:bg-[#22221E]">
+                              <td className="py-3 font-mono text-xs font-semibold text-[#5C5A54] dark:text-[#D4CFC5]">
                                 #{o.id} {o.batch?.batchCode ? `(${o.batch.batchCode})` : ""}
                               </td>
                               <td className="py-3 font-semibold">
                                 {o.network} {o.gbAmount} GB
                               </td>
                               <td className="py-3 font-mono text-xs">{o.phoneNumber}</td>
-                              <td className="py-3 font-semibold text-slate-900 dark:text-white">
+                              <td className="py-3 font-semibold text-[#141413] dark:text-white">
                                 {formatGHS(o.amount)}
                               </td>
                               <td className="py-3">
                                 <StatusBadge status={o.status} />
                               </td>
-                              <td className="py-3 text-xs text-slate-500">
+                              <td className="py-3 text-xs text-[#5C5A54]">
                                 {formatDateTime(o.createdAt)}
                               </td>
                             </tr>
@@ -850,7 +850,7 @@ export default function AdminWalletsPage() {
 
                   {/* Orders Pagination */}
                   {orderPages > 1 && (
-                    <div className="flex items-center justify-between border-t border-slate-100 pt-3 text-xs text-slate-500 dark:border-slate-800">
+                    <div className="flex items-center justify-between border-t border-[#DFDBD2] pt-3 text-xs text-[#5C5A54] dark:border-[#2E2D28]">
                       <span>
                         Page {orderPage} of {orderPages} ({orderTotal} total orders)
                       </span>
@@ -919,7 +919,7 @@ export default function AdminWalletsPage() {
           )}
 
           {/* Directory Filter Bar */}
-          <div className="flex flex-wrap items-end gap-3 rounded-lg border border-slate-200/80 bg-white p-4 dark:border-slate-800 dark:bg-slate-900 shadow-xs">
+          <div className="flex flex-wrap items-end gap-3 rounded-lg border border-[#DFDBD2] bg-white p-4 dark:border-[#2E2D28] dark:bg-[#181815] shadow-xs">
             <div className="w-64 space-y-1.5">
               <Label className="text-xs">Search name, email, phone</Label>
               <Input
@@ -976,7 +976,7 @@ export default function AdminWalletsPage() {
                   setDirFilterRole("");
                   setDirPage(1);
                 }}
-                className="h-9 text-xs text-slate-500"
+                className="h-9 text-xs text-[#5C5A54]"
               >
                 Reset Filters
               </Button>
@@ -984,7 +984,7 @@ export default function AdminWalletsPage() {
           </div>
 
           {/* Directory Users Table */}
-          <div className="rounded-lg border border-slate-200/80 bg-white dark:border-slate-800 dark:bg-slate-900 shadow-xs overflow-hidden">
+          <div className="rounded-lg border border-[#DFDBD2] bg-white dark:border-[#2E2D28] dark:bg-[#181815] shadow-xs overflow-hidden">
             {overviewLoading ? (
               <div className="flex justify-center py-16">
                 <Spinner className="h-7 w-7 text-brand-600" />
@@ -1001,7 +1001,7 @@ export default function AdminWalletsPage() {
               <div>
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-sm">
-                    <thead className="bg-slate-50/80 border-b border-slate-100 text-xs font-semibold text-slate-500 dark:bg-slate-800/50 dark:border-slate-800 dark:text-slate-400">
+                    <thead className="bg-[#F6F4EF] border-b border-[#DFDBD2] text-xs font-semibold text-[#5C5A54] dark:bg-[#22221E] dark:border-[#2E2D28] dark:text-[#9A968C]">
                       <tr>
                         <th className="px-5 py-3">User</th>
                         <th className="px-4 py-3">Role &amp; Status</th>
@@ -1011,11 +1011,11 @@ export default function AdminWalletsPage() {
                         <th className="px-4 py-3 text-right">Action</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                    <tbody className="divide-y divide-[#DFDBD2] dark:divide-[#2E2D28]">
                       {directoryUsers.map((u) => (
                         <tr
                           key={u.id}
-                          className="hover:bg-slate-50/60 dark:hover:bg-slate-800/40 transition"
+                          className="hover:bg-[#F6F4EF] dark:hover:bg-[#22221E] transition"
                         >
                           <td className="px-5 py-3.5">
                             <div className="flex items-center gap-3">
@@ -1023,10 +1023,10 @@ export default function AdminWalletsPage() {
                                 {u.name.slice(0, 2).toUpperCase()}
                               </div>
                               <div className="min-w-0">
-                                <p className="font-semibold text-slate-900 dark:text-white truncate">
+                                <p className="font-semibold text-[#141413] dark:text-white truncate">
                                   {u.name}
                                 </p>
-                                <p className="text-xs text-slate-500 truncate">
+                                <p className="text-xs text-[#5C5A54] truncate">
                                   {u.email} {u.phone ? `· ${u.phone}` : ""}
                                 </p>
                               </div>
@@ -1034,7 +1034,7 @@ export default function AdminWalletsPage() {
                           </td>
                           <td className="px-4 py-3.5">
                             <div className="flex items-center gap-1.5">
-                              <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                              <span className="rounded-full bg-[#EDEAE2] px-2 py-0.5 text-[11px] font-medium text-[#5C5A54] dark:bg-[#22221E] dark:text-[#D4CFC5]">
                                 {u.role}
                               </span>
                               <StatusBadge status={u.status} />
@@ -1043,10 +1043,10 @@ export default function AdminWalletsPage() {
                           <td className="px-4 py-3.5 font-bold text-forest-500 dark:text-[#34966F] text-base">
                             {formatGHS(u.balance)}
                           </td>
-                          <td className="px-4 py-3.5 text-xs text-slate-600 dark:text-slate-300">
+                          <td className="px-4 py-3.5 text-xs text-[#5C5A54] dark:text-[#D4CFC5]">
                             {u._count.orders} orders
                           </td>
-                          <td className="px-4 py-3.5 text-xs text-slate-600 dark:text-slate-300">
+                          <td className="px-4 py-3.5 text-xs text-[#5C5A54] dark:text-[#D4CFC5]">
                             {u._count.walletTransactions} entries
                           </td>
                           <td className="px-4 py-3.5 text-right">
@@ -1066,7 +1066,7 @@ export default function AdminWalletsPage() {
 
                 {/* Directory Pagination */}
                 {dirPages > 1 && (
-                  <div className="flex items-center justify-between border-t border-slate-100 px-5 py-3 text-xs text-slate-500 dark:border-slate-800">
+                  <div className="flex items-center justify-between border-t border-[#DFDBD2] px-5 py-3 text-xs text-[#5C5A54] dark:border-[#2E2D28]">
                     <span>
                       Page {dirPage} of {dirPages} ({dirTotal} total users)
                     </span>

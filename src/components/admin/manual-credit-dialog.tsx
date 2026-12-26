@@ -205,7 +205,7 @@ export function ManualCreditDialog({
           <div className="space-y-1.5">
             <Label htmlFor="userSearchInput">Search User by Name or Email</Label>
             <div className="relative">
-              <Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+              <Search className="absolute left-3 top-2.5 h-4 w-4 text-[#5C5A54]" />
               <Input
                 id="userSearchInput"
                 type="text"
@@ -219,31 +219,31 @@ export function ManualCreditDialog({
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
-                  className="absolute right-2.5 top-2.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                  className="absolute right-2.5 top-2.5 text-[#5C5A54] hover:text-[#5C5A54] dark:hover:text-[#F2EFE9]"
                 >
                   <X className="h-4 w-4" />
                 </button>
               )}
             </div>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400">
+            <p className="text-[11px] text-[#5C5A54] dark:text-[#9A968C]">
               Select a user below to view their balance and credit or debit their wallet.
             </p>
           </div>
 
           {/* Results List */}
           <div className="space-y-2">
-            <div className="flex items-center justify-between text-xs font-semibold text-slate-500 uppercase tracking-wider px-1">
+            <div className="flex items-center justify-between text-xs font-semibold text-[#5C5A54] uppercase tracking-wider px-1">
               <span>{searchHasSearched ? "Search Results" : "Recent / Suggested Users"}</span>
               {searchLoading && <Spinner className="h-3.5 w-3.5 text-brand-600" />}
             </div>
 
-            <div className="max-h-72 overflow-y-auto divide-y divide-slate-100 rounded-xl border border-slate-200 bg-slate-50/50 dark:divide-white/5 dark:border-white/10 dark:bg-white/5">
+            <div className="max-h-72 overflow-y-auto divide-y divide-[#DFDBD2] rounded-lg border border-[#DFDBD2] bg-[#F6F4EF] dark:divide-[#2E2D28] dark:border-[#2E2D28] dark:bg-[#22221E]">
               {searchLoading && searchResults.length === 0 ? (
-                <div className="flex items-center justify-center py-8 text-xs text-slate-500">
+                <div className="flex items-center justify-center py-8 text-xs text-[#5C5A54]">
                   <Spinner className="mr-2 h-4 w-4 text-brand-600" /> Loading users...
                 </div>
               ) : searchResults.length === 0 ? (
-                <div className="py-8 text-center text-xs text-slate-500">
+                <div className="py-8 text-center text-xs text-[#5C5A54]">
                   {searchHasSearched
                     ? `No users found matching "${searchQuery}".`
                     : "No users available."}
@@ -268,26 +268,26 @@ export function ManualCreditDialog({
                       </div>
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5">
-                          <p className="font-semibold text-xs text-slate-900 dark:text-white truncate group-hover:text-brand-600 dark:group-hover:text-brand-400">
+                          <p className="font-semibold text-xs text-[#141413] dark:text-white truncate group-hover:text-brand-600 dark:group-hover:text-brand-400">
                             {u.name}
                           </p>
                           {u.role && u.role !== "USER" && (
-                            <span className="rounded bg-slate-200 px-1 py-0.2 text-[10px] font-medium text-slate-700 dark:bg-slate-700 dark:text-slate-300">
+                            <span className="rounded bg-[#DFDBD2] px-1 py-0.2 text-[10px] font-medium text-[#141413] dark:bg-[#2E2D28] dark:text-[#D4CFC5]">
                               {u.role}
                             </span>
                           )}
                         </div>
-                        <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                        <p className="text-[11px] text-[#5C5A54] dark:text-[#9A968C] truncate">
                           {u.email}
                           {u.phone ? ` · ${u.phone}` : ""}
                         </p>
                       </div>
                     </div>
                     <div className="text-right shrink-0">
-                      <span className="text-[10px] uppercase tracking-wider text-slate-400 block font-medium">
+                      <span className="text-[10px] uppercase tracking-wider text-[#5C5A54] block font-medium">
                         Balance
                       </span>
-                      <span className="font-bold text-xs text-slate-900 dark:text-white">
+                      <span className="font-bold text-xs text-[#141413] dark:text-white">
                         {formatGHS(u.balance)}
                       </span>
                     </div>
@@ -307,31 +307,31 @@ export function ManualCreditDialog({
         /* Step 2: Selected User Adjustment Form */
         <form onSubmit={handleProceed} className="space-y-4 text-sm">
           {/* Selected User Header Card with Change User option */}
-          <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 dark:border-white/10 dark:bg-white/5">
+          <div className="rounded-lg border border-[#DFDBD2] bg-[#F6F4EF] p-3.5 dark:border-[#2E2D28] dark:bg-[#22221E]">
             <div className="flex justify-between items-start text-xs gap-2">
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-1.5">
-                  <UserIcon className="h-3.5 w-3.5 text-slate-400" />
-                  <p className="font-semibold text-slate-900 dark:text-slate-100 truncate">
+                  <UserIcon className="h-3.5 w-3.5 text-[#5C5A54]" />
+                  <p className="font-semibold text-[#141413] dark:text-[#F2EFE9] truncate">
                     {selectedUser.name}
                   </p>
                 </div>
-                <div className="flex items-center gap-1.5 text-slate-500 mt-0.5">
+                <div className="flex items-center gap-1.5 text-[#5C5A54] mt-0.5">
                   <Mail className="h-3 w-3" />
                   <span className="truncate">{selectedUser.email}</span>
                 </div>
                 {selectedUser.phone && (
-                  <div className="flex items-center gap-1.5 text-slate-500 mt-0.5">
+                  <div className="flex items-center gap-1.5 text-[#5C5A54] mt-0.5">
                     <Phone className="h-3 w-3" />
                     <span>{selectedUser.phone}</span>
                   </div>
                 )}
               </div>
               <div className="text-right shrink-0">
-                <span className="text-[10px] uppercase tracking-wider text-slate-400 block font-medium">
+                <span className="text-[10px] uppercase tracking-wider text-[#5C5A54] block font-medium">
                   Current Balance
                 </span>
-                <p className="font-bold text-sm text-slate-900 dark:text-white">
+                <p className="font-bold text-sm text-[#141413] dark:text-white">
                   {formatGHS(currentBalance)}
                 </p>
                 {!confirmed && (
@@ -352,7 +352,7 @@ export function ManualCreditDialog({
 
           {/* Credit / Debit Segmented Selector */}
           {!confirmed && (
-            <div className="grid grid-cols-2 gap-2 rounded-xl bg-slate-100 p-1 dark:bg-white/5">
+            <div className="grid grid-cols-2 gap-2 rounded-lg bg-[#EDEAE2] p-1 dark:bg-[#22221E]">
               <button
                 type="button"
                 onClick={() => {
@@ -361,8 +361,8 @@ export function ManualCreditDialog({
                 }}
                 className={`flex items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-semibold transition cursor-pointer ${
                   mode === "CREDIT"
-                    ? "bg-white text-forest-500 shadow-xs dark:bg-slate-800 dark:text-[#34966F]"
-                    : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+                    ? "bg-white text-forest-500 shadow-xs dark:bg-[#22221E] dark:text-[#34966F]"
+                    : "text-[#5C5A54] hover:text-[#141413] dark:text-[#9A968C] dark:hover:text-white"
                 }`}
               >
                 <PlusCircle className="h-4 w-4 text-forest-500 dark:text-[#34966F]" />
@@ -376,11 +376,11 @@ export function ManualCreditDialog({
                 }}
                 className={`flex items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-semibold transition cursor-pointer ${
                   mode === "DEBIT"
-                    ? "bg-white text-rose-700 shadow-xs dark:bg-slate-800 dark:text-rose-400"
-                    : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+                    ? "bg-white text-[#B3261E] shadow-xs dark:bg-[#22221E] dark:text-[#E05A4F]"
+                    : "text-[#5C5A54] hover:text-[#141413] dark:text-[#9A968C] dark:hover:text-white"
                 }`}
               >
-                <MinusCircle className="h-4 w-4 text-rose-600 dark:text-rose-400" />
+                <MinusCircle className="h-4 w-4 text-[#B3261E] dark:text-[#E05A4F]" />
                 Debit Account (-)
               </button>
             </div>
@@ -397,8 +397,8 @@ export function ManualCreditDialog({
                     <span
                       className={`text-xs font-medium ${
                         isInsufficient
-                          ? "text-rose-600 dark:text-rose-400 font-bold"
-                          : "text-slate-600 dark:text-slate-300"
+                          ? "text-[#B3261E] dark:text-[#E05A4F] font-bold"
+                          : "text-[#5C5A54] dark:text-[#D4CFC5]"
                       }`}
                     >
                       Est. New Balance: {formatGHS(projectedBalance)}
@@ -416,7 +416,7 @@ export function ManualCreditDialog({
                   required
                 />
                 {isInsufficient && (
-                  <p className="text-[11px] font-medium text-rose-600 dark:text-rose-400">
+                  <p className="text-[11px] font-medium text-[#B3261E] dark:text-[#E05A4F]">
                     Debit amount exceeds current user balance ({formatGHS(currentBalance)}).
                   </p>
                 )}
@@ -461,7 +461,7 @@ export function ManualCreditDialog({
                   disabled={isInsufficient || !amount || Number(amount) <= 0 || !reason.trim()}
                   className={`flex-1 text-white cursor-pointer ${
                     isDebit
-                      ? "bg-rose-600 hover:bg-rose-700"
+                      ? "bg-[#B3261E] hover:bg-[#B3261E]"
                       : "bg-forest-500 hover:bg-forest-500"
                   }`}
                 >
@@ -472,16 +472,16 @@ export function ManualCreditDialog({
           ) : (
             <div className="space-y-4">
               <div
-                className={`rounded-xl border p-4 ${
+                className={`rounded-lg border p-4 ${
                   isDebit
-                    ? "border-rose-200 bg-rose-50 text-rose-900 dark:border-rose-500/20 dark:bg-rose-500/10 dark:text-rose-200"
+                    ? "border-[#B3261E]/30 bg-[#B3261E]/10 text-[#B3261E] dark:border-[#E05A4F]/30 dark:bg-[#B3261E]/20 dark:text-[#E05A4F]"
                     : "border-forest-500/30 bg-forest-500/10 text-forest-500 dark:border-forest-500/20 dark:bg-forest-500/10 dark:text-[#34966F]"
                 }`}
               >
                 <div className="flex items-start gap-2.5">
                   <AlertTriangle
                     className={`h-5 w-5 shrink-0 mt-0.5 ${
-                      isDebit ? "text-rose-600 dark:text-rose-400" : "text-forest-500 dark:text-[#34966F]"
+                      isDebit ? "text-[#B3261E] dark:text-[#E05A4F]" : "text-forest-500 dark:text-[#34966F]"
                     }`}
                   />
                   <div>
@@ -497,7 +497,7 @@ export function ManualCreditDialog({
                       <p
                         className={
                           isDebit
-                            ? "text-rose-700 dark:text-rose-300 font-bold"
+                            ? "text-[#B3261E] dark:text-[#E05A4F] font-bold"
                             : "text-forest-500 dark:text-[#34966F] font-bold"
                         }
                       >
@@ -522,7 +522,7 @@ export function ManualCreditDialog({
                   type="submit"
                   className={`flex-1 text-white cursor-pointer ${
                     isDebit
-                      ? "bg-rose-600 hover:bg-rose-700"
+                      ? "bg-[#B3261E] hover:bg-[#B3261E]"
                       : "bg-forest-500 hover:bg-forest-500"
                   }`}
                   disabled={saving}

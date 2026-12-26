@@ -45,7 +45,7 @@ export function SingleOrdersTable({
 }) {
   if (loading) {
     return (
-      <div className="flex justify-center rounded-lg border border-slate-100 bg-white py-12 dark:border-slate-800 dark:bg-slate-900">
+      <div className="flex justify-center rounded-lg border border-[#DFDBD2] bg-white py-12 dark:border-[#2E2D28] dark:bg-[#181815]">
         <Spinner className="h-6 w-6 text-brand-600" />
       </div>
     );
@@ -54,7 +54,7 @@ export function SingleOrdersTable({
   const allSelected = selectedIds && selectedIds.size === orders.length && orders.length > 0;
 
   return (
-    <div className="rounded-lg border border-slate-100 bg-white dark:border-slate-800 dark:bg-slate-900">
+    <div className="rounded-lg border border-[#DFDBD2] bg-white dark:border-[#2E2D28] dark:bg-[#181815]">
       {orders.length === 0 ? (
         <EmptyState
           icon={ClipboardList}
@@ -65,14 +65,14 @@ export function SingleOrdersTable({
         <div className="overflow-x-auto">
           <table className="w-full min-w-[950px] text-sm text-left">
             <thead>
-              <tr className="border-b border-slate-100 text-xs text-slate-500 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30">
+              <tr className="border-b border-[#DFDBD2] text-xs text-[#5C5A54] dark:border-[#2E2D28] bg-[#F6F4EF] dark:bg-[#22221E]">
                 {onToggleSelectRow && (
                   <th className="px-3 py-3 w-8 whitespace-nowrap">
                     <input
                       type="checkbox"
                       checked={allSelected}
                       onChange={onToggleSelectAll}
-                      className="rounded border-slate-300 dark:border-white/20"
+                      className="rounded border-[#DFDBD2] dark:border-[#3A3832]"
                     />
                   </th>
                 )}
@@ -88,16 +88,16 @@ export function SingleOrdersTable({
                 {onChangeStatus && <th className="px-4 py-3 font-semibold whitespace-nowrap">Quick Status</th>}
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+            <tbody className="divide-y divide-[#DFDBD2] dark:divide-[#2E2D28]">
               {orders.map((o) => (
-                <tr key={o.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/60">
+                <tr key={o.id} className="hover:bg-[#F6F4EF] dark:hover:bg-[#22221E]">
                   {onToggleSelectRow && (
                     <td className="px-3 py-3">
                       <input
                         type="checkbox"
                         checked={selectedIds?.has(o.id)}
                         onChange={() => onToggleSelectRow(o.id)}
-                        className="rounded border-slate-300 dark:border-white/20"
+                        className="rounded border-[#DFDBD2] dark:border-[#3A3832]"
                       />
                     </td>
                   )}
@@ -105,18 +105,18 @@ export function SingleOrdersTable({
                     <p className="font-mono text-xs font-bold text-brand-600 dark:text-brand-400">
                       {orderCode(o.id)}
                     </p>
-                    <p className="text-[11px] text-slate-400">{formatDateTime(o.createdAt)}</p>
+                    <p className="text-[11px] text-[#5C5A54]">{formatDateTime(o.createdAt)}</p>
                   </td>
-                  <td className="px-4 py-3 font-mono font-bold text-slate-900 dark:text-white">
+                  <td className="px-4 py-3 font-mono font-bold text-[#141413] dark:text-white">
                     {o.phoneNumber}
                   </td>
                   <td className="px-4 py-3">
                     <span
                       className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold ${
                         o.network === "MTN"
-                          ? "bg-amber-100 text-amber-900 border border-amber-300 dark:bg-amber-500/20 dark:text-amber-300"
+                          ? "bg-[#B8860B]/10 text-[#7A5900] border border-[#B8860B]/30 dark:bg-[#B8860B]/15 dark:text-[#E5B842]"
                           : o.network === "TELECEL"
-                          ? "bg-red-100 text-red-800 border border-red-300 dark:bg-red-500/20 dark:text-red-300"
+                          ? "bg-[#B3261E]/10 text-[#B3261E] border border-[#B3261E]/30 dark:bg-[#B3261E]/20 dark:text-[#E05A4F]"
                           : "bg-brand-100 text-brand-800 border border-brand-300 dark:bg-brand-500/20 dark:text-brand-300"
                       }`}
                     >
@@ -134,26 +134,26 @@ export function SingleOrdersTable({
                       <div className="flex items-start gap-1.5">
                         <Store className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-500" />
                         <div className="min-w-0">
-                          <p className="truncate max-w-[120px] text-xs font-semibold text-slate-800 dark:text-slate-200">
+                          <p className="truncate max-w-[120px] text-xs font-semibold text-[#141413] dark:text-[#F2EFE9]">
                             {o.storefrontOrder.storefront.name}
                           </p>
-                          <p className="font-mono text-[10px] text-slate-400">
+                          <p className="font-mono text-[10px] text-[#5C5A54]">
                             {o.storefrontOrder.paymentReference}
                           </p>
                         </div>
                       </div>
                     ) : (
-                      <span className="text-slate-300 dark:text-slate-600">—</span>
+                      <span className="text-[#9A968C] dark:text-[#78746B]">—</span>
                     )}
                   </td>
-                  <td className="px-4 py-3 font-mono text-xs text-slate-500">
+                  <td className="px-4 py-3 font-mono text-xs text-[#5C5A54]">
                     {o.batch?.batchCode ?? "—"}
                   </td>
                   <td className="px-4 py-3 text-xs">
                     {o.user ? (
                       <>
                         <p className="font-medium">{o.user.name}</p>
-                        <p className="text-slate-400 truncate max-w-[120px]">{o.user.email}</p>
+                        <p className="text-[#5C5A54] truncate max-w-[120px]">{o.user.email}</p>
                       </>
                     ) : (
                       "—"
@@ -169,7 +169,7 @@ export function SingleOrdersTable({
                             ev.target.value = "";
                           }
                         }}
-                        className="h-8 rounded-lg border border-slate-200 bg-slate-50 px-2 text-xs font-semibold text-slate-800 outline-none transition hover:border-brand-500 dark:border-white/10 dark:bg-[#181815] dark:text-slate-100 [&>option]:bg-white [&>option]:text-slate-900 dark:[&>option]:bg-[#181815] dark:[&>option]:text-slate-100 cursor-pointer"
+                        className="h-8 rounded-lg border border-[#DFDBD2] bg-[#F6F4EF] px-2 text-xs font-semibold text-[#141413] outline-none transition hover:border-brand-500 dark:border-[#2E2D28] dark:bg-[#181815] dark:text-[#F2EFE9] [&>option]:bg-white [&>option]:text-[#141413] dark:[&>option]:bg-[#181815] dark:[&>option]:text-[#F2EFE9] cursor-pointer"
                       >
                         <option value="" disabled>Change Status ▾</option>
                         <option value="Pending">Pending</option>

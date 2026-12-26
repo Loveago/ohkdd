@@ -45,7 +45,7 @@ export default function AdminAuditLogsPage() {
     <div className="space-y-6">
       <PageHeader title="Audit Logs" description={`${total} recorded actions`} />
 
-      <div className="rounded-lg border border-slate-100 bg-white dark:border-slate-800 dark:bg-slate-900">
+      <div className="rounded-lg border border-[#DFDBD2] bg-white dark:border-[#2E2D28] dark:bg-[#181815]">
         {loading ? (
           <div className="flex justify-center py-12">
             <Spinner className="h-6 w-6 text-brand-600" />
@@ -53,7 +53,7 @@ export default function AdminAuditLogsPage() {
         ) : data.length === 0 ? (
           <EmptyState icon={ScrollText} title="No audit entries yet" />
         ) : (
-          <ul className="divide-y divide-slate-100 text-sm dark:divide-slate-800">
+          <ul className="divide-y divide-[#DFDBD2] text-sm dark:divide-[#2E2D28]">
             {data.map((log) => (
               <li key={log.id} className="px-4 py-3 sm:px-5">
                 <div className="flex flex-wrap items-center gap-2">
@@ -61,14 +61,14 @@ export default function AdminAuditLogsPage() {
                     {log.action}
                   </span>
                   <span className="font-medium">{log.actorLabel}</span>
-                  <span className="text-slate-400">→</span>
-                  <span className="font-mono text-xs text-slate-500">{log.target}</span>
-                  <span className="ml-auto text-xs text-slate-400">
+                  <span className="text-[#5C5A54]">→</span>
+                  <span className="font-mono text-xs text-[#5C5A54]">{log.target}</span>
+                  <span className="ml-auto text-xs text-[#5C5A54]">
                     {formatDateTime(log.createdAt)}
                   </span>
                 </div>
                 {(log.previousValue || log.newValue) && (
-                  <p className="mt-1 truncate font-mono text-[11px] text-slate-400">
+                  <p className="mt-1 truncate font-mono text-[11px] text-[#5C5A54]">
                     {log.previousValue ? `${log.previousValue} → ` : ""}
                     {log.newValue ?? ""}
                   </p>
@@ -78,8 +78,8 @@ export default function AdminAuditLogsPage() {
           </ul>
         )}
         {pages > 1 && (
-          <div className="flex items-center justify-between border-t border-slate-100 px-4 py-3 text-sm dark:border-slate-800">
-            <span className="text-slate-500">Page {page} of {pages}</span>
+          <div className="flex items-center justify-between border-t border-[#DFDBD2] px-4 py-3 text-sm dark:border-[#2E2D28]">
+            <span className="text-[#5C5A54]">Page {page} of {pages}</span>
             <div className="flex gap-2">
               <Button variant="outline" size="sm" disabled={page <= 1} onClick={() => setPage((p) => p - 1)}>
                 Previous

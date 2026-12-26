@@ -28,14 +28,14 @@ const NETWORKS = [
   {
     id: "MTN",
     label: "MTN",
-    badge: "bg-yellow-100 text-yellow-800 dark:bg-yellow-500/20 dark:text-yellow-300",
-    tabActive: "border-yellow-500 text-yellow-700 dark:text-yellow-400 bg-yellow-50/50 dark:bg-yellow-500/10",
+    badge: "bg-[#B8860B]/10 text-[#7A5900] dark:bg-[#B8860B] dark:text-[#E5B842]",
+    tabActive: "border-[#B8860B]/30 text-[#7A5900] dark:text-[#E5B842] bg-[#B8860B]/10 dark:bg-[#B8860B]",
   },
   {
     id: "TELECEL",
     label: "Telecel",
-    badge: "bg-red-100 text-red-800 dark:bg-red-500/20 dark:text-red-300",
-    tabActive: "border-red-500 text-red-700 dark:text-red-400 bg-red-50/50 dark:bg-red-500/10",
+    badge: "bg-[#B3261E]/10 text-[#B3261E] dark:bg-[#B3261E]/20 dark:text-[#E05A4F]",
+    tabActive: "border-[#B3261E]/30 text-[#B3261E] dark:text-[#E05A4F] bg-[#B3261E]/10 dark:bg-[#B3261E]/20",
   },
   {
     id: "AIRTELTIGO",
@@ -264,7 +264,7 @@ export function PricingProfileDialog({
         </div>
 
         {/* Network guidance notice */}
-        <div className="flex items-start gap-2 rounded-xl border border-brand-200/60 bg-brand-50/60 p-3 text-xs text-brand-900 dark:border-brand-500/20 dark:bg-brand-500/10 dark:text-brand-200">
+        <div className="flex items-start gap-2 rounded-lg border border-brand-200/60 bg-brand-50/60 p-3 text-xs text-brand-900 dark:border-brand-500/20 dark:bg-brand-500/10 dark:text-brand-200">
           <Info className="h-4 w-4 shrink-0 text-brand-600 dark:text-brand-400 mt-0.5" />
           <p>
             Each of Ghana&apos;s 3 networks (<strong>MTN</strong>, <strong>Telecel</strong>,{" "}
@@ -275,7 +275,7 @@ export function PricingProfileDialog({
 
         {/* Network tabs */}
         <div className="space-y-3">
-          <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800">
+          <div className="flex items-center justify-between border-b border-[#DFDBD2] dark:border-[#2E2D28]">
             <div className="flex space-x-1">
               {NETWORKS.map((n) => {
                 const isCurrent = activeNetwork === n.id;
@@ -288,11 +288,11 @@ export function PricingProfileDialog({
                     className={`flex items-center gap-1.5 border-b-2 px-3 py-2 text-xs font-semibold transition-all ${
                       isCurrent
                         ? n.tabActive
-                        : "border-transparent text-slate-500 hover:border-slate-300 hover:text-slate-800 dark:hover:text-slate-200"
+                        : "border-transparent text-[#5C5A54] hover:border-[#DFDBD2] hover:text-[#141413] dark:hover:text-[#F2EFE9]"
                     }`}
                   >
                     <span>{n.label}</span>
-                    <span className="rounded-full bg-slate-200 px-1.5 py-0.2 text-[10px] dark:bg-slate-700">
+                    <span className="rounded-full bg-[#DFDBD2] px-1.5 py-0.2 text-[10px] dark:bg-[#2E2D28]">
                       {tierCount}
                     </span>
                   </button>
@@ -304,7 +304,7 @@ export function PricingProfileDialog({
               <button
                 type="button"
                 onClick={() => copyFromMtn(activeNetwork)}
-                className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-500 hover:text-brand-600 dark:text-slate-400 dark:hover:text-brand-400"
+                className="inline-flex items-center gap-1 text-[11px] font-medium text-[#5C5A54] hover:text-brand-600 dark:text-[#9A968C] dark:hover:text-brand-400"
                 title="Copy all MTN rates into this network tab as a quick baseline"
               >
                 <Copy className="h-3 w-3" /> Copy MTN rates
@@ -313,16 +313,16 @@ export function PricingProfileDialog({
           </div>
 
           {/* Active Network Tiers */}
-          <div className="space-y-2 rounded-xl bg-slate-50/70 p-3.5 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
+          <div className="space-y-2 rounded-lg bg-[#F6F4EF] p-3.5 dark:bg-[#22221E] border border-[#DFDBD2] dark:border-[#2E2D28]">
             <div className="flex items-center justify-between pb-1">
-              <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+              <span className="text-xs font-semibold text-[#141413] dark:text-[#D4CFC5]">
                 {activeNetwork} Rates (GB → GHS)
               </span>
-              <span className="text-[11px] text-slate-400">Specify price for each GB amount</span>
+              <span className="text-[11px] text-[#5C5A54]">Specify price for each GB amount</span>
             </div>
 
             {currentList.length === 0 ? (
-              <p className="py-4 text-center text-xs text-slate-400">
+              <p className="py-4 text-center text-xs text-[#5C5A54]">
                 No tiers added yet for {activeNetwork}. Click &quot;Add tier&quot; or copy from MTN.
               </p>
             ) : (
@@ -338,11 +338,11 @@ export function PricingProfileDialog({
                       onChange={(e) => updateTier(i, "gb", e.target.value)}
                       className="pr-8"
                     />
-                    <span className="pointer-events-none absolute right-2.5 top-2.5 text-xs text-slate-400">
+                    <span className="pointer-events-none absolute right-2.5 top-2.5 text-xs text-[#5C5A54]">
                       GB
                     </span>
                   </div>
-                  <span className="text-slate-400">→</span>
+                  <span className="text-[#5C5A54]">→</span>
                   <div className="relative flex-1">
                     <Input
                       type="number"
@@ -353,14 +353,14 @@ export function PricingProfileDialog({
                       onChange={(e) => updateTier(i, "price", e.target.value)}
                       className="pl-9"
                     />
-                    <span className="pointer-events-none absolute left-2.5 top-2.5 text-xs font-medium text-slate-400">
+                    <span className="pointer-events-none absolute left-2.5 top-2.5 text-xs font-medium text-[#5C5A54]">
                       GH₵
                     </span>
                   </div>
                   <button
                     type="button"
                     onClick={() => removeTier(i)}
-                    className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-200 hover:text-red-500 dark:hover:bg-slate-700"
+                    className="rounded-lg p-1.5 text-[#5C5A54] hover:bg-[#DFDBD2] hover:text-[#B3261E] dark:hover:bg-[#2E2D28]"
                     aria-label="Remove tier"
                   >
                     <X className="h-4 w-4" />
@@ -380,7 +380,7 @@ export function PricingProfileDialog({
             type="checkbox"
             checked={active}
             onChange={(e) => setActive(e.target.checked)}
-            className="rounded border-slate-300 text-brand-600 focus:ring-brand-500"
+            className="rounded border-[#DFDBD2] text-brand-600 focus:ring-brand-500"
           />
           <span className="text-xs font-medium">Profile is active (available for user assignment)</span>
         </label>

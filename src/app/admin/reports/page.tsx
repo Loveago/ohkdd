@@ -268,7 +268,7 @@ export default function AdminReportsPage() {
             type="button"
             onClick={() => loadData()}
             disabled={loading}
-            className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 disabled:opacity-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 cursor-pointer"
+            className="flex items-center gap-2 rounded-lg border border-[#DFDBD2] bg-white px-3.5 py-2 text-xs font-semibold text-[#141413] shadow-sm transition hover:bg-[#F6F4EF] disabled:opacity-50 dark:border-[#2E2D28] dark:bg-[#181815] dark:text-[#F2EFE9] dark:hover:bg-[#22221E] cursor-pointer"
           >
             <RefreshCw className={`h-3.5 w-3.5 text-brand-600 dark:text-brand-400 ${loading ? "animate-spin" : ""}`} />
             <span>Refresh</span>
@@ -277,17 +277,17 @@ export default function AdminReportsPage() {
       />
 
       {/* Filter Control Center */}
-      <div className="rounded-lg border border-slate-200/90 bg-white/95 p-4 sm:p-5 shadow-sm backdrop-blur-md dark:border-slate-800/80 dark:bg-[#181815]/90 space-y-4">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-100 pb-3 dark:border-slate-800/80">
+      <div className="rounded-lg border border-[#DFDBD2] bg-white/95 p-4 sm:p-5 shadow-sm backdrop-blur-[2px] dark:border-[#2E2D28] dark:bg-[#181815]/90 space-y-4">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-[#DFDBD2] pb-3 dark:border-[#2E2D28]">
           <div className="flex items-center gap-2">
             <SlidersHorizontal className="h-4 w-4 text-brand-600 dark:text-brand-400" />
-            <h2 className="text-sm font-bold text-slate-900 dark:text-white">Date &amp; Filter Options</h2>
+            <h2 className="text-sm font-bold text-[#141413] dark:text-white">Date &amp; Filter Options</h2>
           </div>
           {hasActiveFilters && (
             <button
               type="button"
               onClick={resetFilters}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-brand-600 dark:text-slate-400 dark:hover:text-brand-400 transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#5C5A54] hover:text-brand-600 dark:text-[#9A968C] dark:hover:text-brand-400 transition cursor-pointer"
             >
               <X className="h-3.5 w-3.5" />
               Reset all filters
@@ -297,7 +297,7 @@ export default function AdminReportsPage() {
 
         {/* Date Preset Buttons */}
         <div className="space-y-2">
-          <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">Date Range Preset</p>
+          <p className="text-xs font-semibold text-[#5C5A54] dark:text-[#9A968C]">Date Range Preset</p>
           <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
             {[
               { id: "today", label: "Today" },
@@ -315,10 +315,10 @@ export default function AdminReportsPage() {
                   key={p.id}
                   type="button"
                   onClick={() => setPreset(p.id as DatePreset)}
-                  className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition-all cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition-all cursor-pointer ${
                     active
                       ? "bg-brand-600 text-white shadow-sm dark:bg-brand-500"
-                      : "bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+                      : "bg-[#EDEAE2] text-[#5C5A54] hover:bg-[#DFDBD2] dark:bg-[#22221E] dark:text-[#D4CFC5] dark:hover:bg-[#2E2D28]"
                   }`}
                 >
                   {Icon && <Icon className="h-3 w-3" />}
@@ -333,7 +333,7 @@ export default function AdminReportsPage() {
         {preset === "specific_date" && (
           <div className="flex flex-wrap items-end gap-3 rounded-lg border border-brand-200/60 bg-brand-50/40 p-3.5 dark:border-brand-500/20 dark:bg-brand-500/5">
             <div className="space-y-1">
-              <label htmlFor="report-specific-date" className="text-xs font-bold text-slate-700 dark:text-slate-300">
+              <label htmlFor="report-specific-date" className="text-xs font-bold text-[#141413] dark:text-[#D4CFC5]">
                 Pick Exact Date
               </label>
               <input
@@ -342,17 +342,17 @@ export default function AdminReportsPage() {
                 value={specificDate}
                 onChange={(e) => setSpecificDate(e.target.value)}
                 max={formatDateInput(new Date())}
-                className="block rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-900 shadow-sm focus:border-brand-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                className="block rounded-lg border border-[#DFDBD2] bg-white px-3 py-1.5 text-xs font-semibold text-[#141413] shadow-sm focus:border-brand-500 focus:outline-none dark:border-[#2E2D28] dark:bg-[#22221E] dark:text-white"
               />
             </div>
             <button
               type="button"
               onClick={() => setSpecificDate(formatDateInput(new Date()))}
-              className="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 cursor-pointer"
+              className="rounded-lg border border-[#DFDBD2] bg-white px-3 py-1.5 text-xs font-bold text-[#5C5A54] hover:bg-[#F6F4EF] dark:border-[#2E2D28] dark:bg-[#22221E] dark:text-[#D4CFC5] cursor-pointer"
             >
               Set to Today
             </button>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400 self-center">
+            <p className="text-[11px] text-[#5C5A54] dark:text-[#9A968C] self-center">
               Viewing continuous 24-hour hourly distribution for this day.
             </p>
           </div>
@@ -361,7 +361,7 @@ export default function AdminReportsPage() {
         {preset === "custom" && (
           <div className="flex flex-wrap items-end gap-3 rounded-lg border border-brand-200/60 bg-brand-50/40 p-3.5 dark:border-brand-500/20 dark:bg-brand-500/5">
             <div className="space-y-1">
-              <label htmlFor="report-from-date" className="text-xs font-bold text-slate-700 dark:text-slate-300">
+              <label htmlFor="report-from-date" className="text-xs font-bold text-[#141413] dark:text-[#D4CFC5]">
                 From Date
               </label>
               <input
@@ -370,11 +370,11 @@ export default function AdminReportsPage() {
                 value={customFrom}
                 onChange={(e) => setCustomFrom(e.target.value)}
                 max={customTo || formatDateInput(new Date())}
-                className="block rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-900 shadow-sm focus:border-brand-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                className="block rounded-lg border border-[#DFDBD2] bg-white px-3 py-1.5 text-xs font-semibold text-[#141413] shadow-sm focus:border-brand-500 focus:outline-none dark:border-[#2E2D28] dark:bg-[#22221E] dark:text-white"
               />
             </div>
             <div className="space-y-1">
-              <label htmlFor="report-to-date" className="text-xs font-bold text-slate-700 dark:text-slate-300">
+              <label htmlFor="report-to-date" className="text-xs font-bold text-[#141413] dark:text-[#D4CFC5]">
                 To Date
               </label>
               <input
@@ -384,7 +384,7 @@ export default function AdminReportsPage() {
                 onChange={(e) => setCustomTo(e.target.value)}
                 min={customFrom}
                 max={formatDateInput(new Date())}
-                className="block rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-900 shadow-sm focus:border-brand-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                className="block rounded-lg border border-[#DFDBD2] bg-white px-3 py-1.5 text-xs font-semibold text-[#141413] shadow-sm focus:border-brand-500 focus:outline-none dark:border-[#2E2D28] dark:bg-[#22221E] dark:text-white"
               />
             </div>
             <button
@@ -393,7 +393,7 @@ export default function AdminReportsPage() {
                 setCustomFrom(formatDateInput(new Date()));
                 setCustomTo(formatDateInput(new Date()));
               }}
-              className="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 cursor-pointer"
+              className="rounded-lg border border-[#DFDBD2] bg-white px-3 py-1.5 text-xs font-bold text-[#5C5A54] hover:bg-[#F6F4EF] dark:border-[#2E2D28] dark:bg-[#22221E] dark:text-[#D4CFC5] cursor-pointer"
             >
               Today Only
             </button>
@@ -404,14 +404,14 @@ export default function AdminReportsPage() {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
           {/* Network Filter */}
           <div className="space-y-1">
-            <label htmlFor="filter-network" className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+            <label htmlFor="filter-network" className="text-xs font-semibold text-[#5C5A54] dark:text-[#9A968C]">
               Network
             </label>
             <select
               id="filter-network"
               value={network}
               onChange={(e) => setNetwork(e.target.value)}
-              className="w-full rounded-xl border border-slate-200 bg-slate-50/80 px-3 py-2 text-xs font-bold text-slate-900 focus:border-brand-500 focus:bg-white focus:outline-none dark:border-slate-800 dark:bg-slate-800/80 dark:text-slate-100"
+              className="w-full rounded-lg border border-[#DFDBD2] bg-[#F6F4EF] px-3 py-2 text-xs font-bold text-[#141413] focus:border-brand-500 focus:bg-white focus:outline-none dark:border-[#2E2D28] dark:bg-[#22221E] dark:text-[#F2EFE9]"
             >
               <option value="ALL">All Networks</option>
               <option value="MTN">MTN</option>
@@ -422,14 +422,14 @@ export default function AdminReportsPage() {
 
           {/* Status Filter */}
           <div className="space-y-1">
-            <label htmlFor="filter-status" className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+            <label htmlFor="filter-status" className="text-xs font-semibold text-[#5C5A54] dark:text-[#9A968C]">
               Order Status
             </label>
             <select
               id="filter-status"
               value={status}
               onChange={(e) => setStatus(e.target.value)}
-              className="w-full rounded-xl border border-slate-200 bg-slate-50/80 px-3 py-2 text-xs font-bold text-slate-900 focus:border-brand-500 focus:bg-white focus:outline-none dark:border-slate-800 dark:bg-slate-800/80 dark:text-slate-100"
+              className="w-full rounded-lg border border-[#DFDBD2] bg-[#F6F4EF] px-3 py-2 text-xs font-bold text-[#141413] focus:border-brand-500 focus:bg-white focus:outline-none dark:border-[#2E2D28] dark:bg-[#22221E] dark:text-[#F2EFE9]"
             >
               <option value="ALL">All Statuses</option>
               <option value="SUCCESS">Completed (Success)</option>
@@ -443,14 +443,14 @@ export default function AdminReportsPage() {
 
           {/* Source Filter */}
           <div className="space-y-1">
-            <label htmlFor="filter-source" className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+            <label htmlFor="filter-source" className="text-xs font-semibold text-[#5C5A54] dark:text-[#9A968C]">
               Order Source
             </label>
             <select
               id="filter-source"
               value={source}
               onChange={(e) => setSource(e.target.value)}
-              className="w-full rounded-xl border border-slate-200 bg-slate-50/80 px-3 py-2 text-xs font-bold text-slate-900 focus:border-brand-500 focus:bg-white focus:outline-none dark:border-slate-800 dark:bg-slate-800/80 dark:text-slate-100"
+              className="w-full rounded-lg border border-[#DFDBD2] bg-[#F6F4EF] px-3 py-2 text-xs font-bold text-[#141413] focus:border-brand-500 focus:bg-white focus:outline-none dark:border-[#2E2D28] dark:bg-[#22221E] dark:text-[#F2EFE9]"
             >
               <option value="ALL">All Sources</option>
               <option value="WEB">Web Dashboard</option>
@@ -462,13 +462,13 @@ export default function AdminReportsPage() {
 
         {/* Active Filter Chips */}
         {hasActiveFilters && (
-          <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-100 dark:border-slate-800/60">
-            <span className="text-[11px] font-medium text-slate-400">Active filters:</span>
+          <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-[#DFDBD2] dark:border-[#2E2D28]">
+            <span className="text-[11px] font-medium text-[#5C5A54]">Active filters:</span>
             {network !== "ALL" && (
               <span className="inline-flex items-center gap-1 rounded-full bg-brand-50 px-2.5 py-0.5 text-[11px] font-bold text-brand-700 dark:bg-brand-500/10 dark:text-brand-300">
                 Network: {network}
                 <button type="button" onClick={() => setNetwork("ALL")} className="cursor-pointer">
-                  <X className="h-3 w-3 hover:text-red-500" />
+                  <X className="h-3 w-3 hover:text-[#B3261E]" />
                 </button>
               </span>
             )}
@@ -476,7 +476,7 @@ export default function AdminReportsPage() {
               <span className="inline-flex items-center gap-1 rounded-full bg-brand-50 px-2.5 py-0.5 text-[11px] font-bold text-brand-700 dark:bg-brand-500/10 dark:text-brand-300">
                 Status: {status}
                 <button type="button" onClick={() => setStatus("ALL")} className="cursor-pointer">
-                  <X className="h-3 w-3 hover:text-red-500" />
+                  <X className="h-3 w-3 hover:text-[#B3261E]" />
                 </button>
               </span>
             )}
@@ -484,7 +484,7 @@ export default function AdminReportsPage() {
               <span className="inline-flex items-center gap-1 rounded-full bg-brand-50 px-2.5 py-0.5 text-[11px] font-bold text-brand-700 dark:bg-brand-500/10 dark:text-brand-300">
                 Source: {source}
                 <button type="button" onClick={() => setSource("ALL")} className="cursor-pointer">
-                  <X className="h-3 w-3 hover:text-red-500" />
+                  <X className="h-3 w-3 hover:text-[#B3261E]" />
                 </button>
               </span>
             )}
@@ -499,11 +499,11 @@ export default function AdminReportsPage() {
 
       {/* Error Banner */}
       {error && (
-        <div className="rounded-lg border border-red-200 bg-red-50 p-6 text-center text-sm text-red-600 dark:border-red-500/20 dark:bg-red-500/10 dark:text-red-400">
+        <div className="rounded-lg border border-[#B3261E]/30 bg-[#B3261E]/10 p-6 text-center text-sm text-[#B3261E] dark:border-[#E05A4F]/30 dark:bg-[#B3261E]/20 dark:text-[#E05A4F]">
           <p className="font-semibold">{error}</p>
           <button
             onClick={() => loadData()}
-            className="mt-3 inline-flex items-center rounded-xl bg-red-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-red-700 cursor-pointer"
+            className="mt-3 inline-flex items-center rounded-lg bg-[#B3261E] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#B3261E] cursor-pointer"
           >
             Try Again
           </button>
@@ -552,22 +552,22 @@ export default function AdminReportsPage() {
           </div>
 
           {/* Status Breakdown Bar & Interactive Chips */}
-          <div className="rounded-lg border border-slate-100 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 space-y-3">
+          <div className="rounded-lg border border-[#DFDBD2] bg-white p-5 shadow-sm dark:border-[#2E2D28] dark:bg-[#181815] space-y-3">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-sm font-bold text-slate-900 dark:text-white">Order Status Distribution</h3>
-                <p className="text-xs text-slate-400">
+                <h3 className="text-sm font-bold text-[#141413] dark:text-white">Order Status Distribution</h3>
+                <p className="text-xs text-[#5C5A54]">
                   Exact order volumes and financial allocations in active range
                 </p>
               </div>
-              <span className="text-xs font-semibold text-slate-500">
+              <span className="text-xs font-semibold text-[#5C5A54]">
                 {safeData.totalOrders.toLocaleString()} Total Placed
               </span>
             </div>
 
             {/* Visual Distribution Stacked Bar */}
             {safeData.totalOrders > 0 && (
-              <div className="h-3 w-full rounded-full bg-slate-100 dark:bg-slate-800 flex overflow-hidden">
+              <div className="h-3 w-full rounded-full bg-[#EDEAE2] dark:bg-[#22221E] flex overflow-hidden">
                 {(safeData.successfulOrders > 0) && (
                   <div
                     style={{ width: `${(safeData.successfulOrders / safeData.totalOrders) * 100}%` }}
@@ -585,21 +585,21 @@ export default function AdminReportsPage() {
                 {(safeData.pendingOrders > 0) && (
                   <div
                     style={{ width: `${(safeData.pendingOrders / safeData.totalOrders) * 100}%` }}
-                    className="bg-amber-500 transition-all"
+                    className="bg-[#B8860B] transition-all"
                     title={`Pending: ${safeData.pendingOrders}`}
                   />
                 )}
                 {(safeData.failedOrders > 0) && (
                   <div
                     style={{ width: `${(safeData.failedOrders / safeData.totalOrders) * 100}%` }}
-                    className="bg-red-500 transition-all"
+                    className="bg-[#B3261E] transition-all"
                     title={`Failed: ${safeData.failedOrders}`}
                   />
                 )}
                 {(safeData.cancelledOrders > 0) && (
                   <div
                     style={{ width: `${(safeData.cancelledOrders / safeData.totalOrders) * 100}%` }}
-                    className="bg-slate-400 transition-all"
+                    className="bg-[#5C5A54] transition-all"
                     title={`Cancelled: ${safeData.cancelledOrders}`}
                   />
                 )}
@@ -675,17 +675,17 @@ export default function AdminReportsPage() {
                     className={`rounded-lg p-2.5 text-left border transition cursor-pointer ${
                       isSelected
                         ? "border-brand-500 bg-brand-50/50 dark:bg-brand-500/10 shadow-sm"
-                        : "border-slate-100 bg-slate-50/50 hover:bg-slate-100/70 dark:border-slate-800 dark:bg-slate-800/40 dark:hover:bg-slate-800/80"
+                        : "border-[#DFDBD2] bg-[#F6F4EF] hover:bg-[#EDEAE2] dark:border-[#2E2D28] dark:bg-[#22221E] dark:hover:bg-[#22221E]"
                     }`}
                   >
-                    <div className="flex items-center justify-between text-xs font-semibold text-slate-600 dark:text-slate-300">
+                    <div className="flex items-center justify-between text-xs font-semibold text-[#5C5A54] dark:text-[#D4CFC5]">
                       <span className="flex items-center gap-1">
                         <Icon className="h-3 w-3" />
                         {s.label}
                       </span>
-                      <span className="font-bold text-slate-900 dark:text-white">{s.count}</span>
+                      <span className="font-bold text-[#141413] dark:text-white">{s.count}</span>
                     </div>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
+                    <p className="text-[11px] text-[#5C5A54] dark:text-[#9A968C] mt-1">
                       {formatGHS(s.amount)}
                     </p>
                   </button>
@@ -697,7 +697,7 @@ export default function AdminReportsPage() {
           {/* Network Performance Grid */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {(["MTN", "TELECEL", "AIRTELTIGO"] as NetworkProvider[]).map((net) => {
-              const meta = NETWORK_META[net] || { label: net, className: "", dot: "bg-slate-400" };
+              const meta = NETWORK_META[net] || { label: net, className: "", dot: "bg-[#5C5A54]" };
               const stat = safeData.networks.find((n) => n.network === net) || {
                 network: net,
                 totalOrders: 0,
@@ -716,7 +716,7 @@ export default function AdminReportsPage() {
                   className={`rounded-lg border p-4 sm:p-5 transition shadow-sm cursor-pointer ${
                     isSelected
                       ? "border-brand-500 bg-brand-50/30 dark:bg-brand-500/5 ring-1 ring-brand-500"
-                      : "border-slate-100 bg-white hover:border-slate-200 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700"
+                      : "border-[#DFDBD2] bg-white hover:border-[#DFDBD2] dark:border-[#2E2D28] dark:bg-[#181815] dark:hover:border-[#2E2D28]"
                   }`}
                 >
                   <div className="flex items-center justify-between mb-3">
@@ -724,29 +724,29 @@ export default function AdminReportsPage() {
                       <span className={`h-2 w-2 rounded-full ${meta.dot}`} />
                       {meta.label}
                     </span>
-                    <span className="text-xs font-bold text-slate-900 dark:text-white">
+                    <span className="text-xs font-bold text-[#141413] dark:text-white">
                       {stat.successRate}% Success
                     </span>
                   </div>
 
                   <div className="grid grid-cols-3 gap-2 pt-1 text-left">
                     <div>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Orders</span>
-                      <p className="text-sm font-bold text-slate-900 dark:text-white mt-0.5">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#5C5A54] block">Orders</span>
+                      <p className="text-sm font-bold text-[#141413] dark:text-white mt-0.5">
                         {stat.totalOrders.toLocaleString()}
                       </p>
-                      <span className="text-[10px] text-slate-400">
+                      <span className="text-[10px] text-[#5C5A54]">
                         {stat.successfulOrders} fulfilled
                       </span>
                     </div>
                     <div>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Delivered</span>
-                      <p className="text-sm font-bold text-slate-900 dark:text-white mt-0.5">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#5C5A54] block">Delivered</span>
+                      <p className="text-sm font-bold text-[#141413] dark:text-white mt-0.5">
                         {stat.gbAmount.toLocaleString()} GB
                       </p>
                     </div>
                     <div>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Revenue</span>
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#5C5A54] block">Revenue</span>
                       <p className="text-sm font-bold text-forest-500 dark:text-[#34966F] mt-0.5">
                         {formatGHS(stat.revenue)}
                       </p>
@@ -758,25 +758,25 @@ export default function AdminReportsPage() {
           </div>
 
           {/* Timeline Chart (Hourly or Daily) */}
-          <div className="rounded-lg border border-slate-100 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+          <div className="rounded-lg border border-[#DFDBD2] bg-white p-5 shadow-sm dark:border-[#2E2D28] dark:bg-[#181815]">
             <div className="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <h3 className="text-sm font-bold text-slate-900 dark:text-white">{timelineTitle}</h3>
-                <p className="text-xs text-slate-400">
+                <h3 className="text-sm font-bold text-[#141413] dark:text-white">{timelineTitle}</h3>
+                <p className="text-xs text-[#5C5A54]">
                   {isHourly
                     ? "Orders, revenue, and delivered volume per hour of the selected date"
                     : "Continuous timeline aggregated per calendar day"}
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-2">
-                <div className="flex rounded-xl bg-slate-100 p-0.5 dark:bg-slate-800">
+                <div className="flex rounded-lg bg-[#EDEAE2] p-0.5 dark:bg-[#22221E]">
                   <button
                     type="button"
                     onClick={() => setChartMetric("revenue")}
                     className={`rounded-lg px-2.5 py-1 text-xs font-bold transition cursor-pointer ${
                       chartMetric === "revenue"
-                        ? "bg-white text-brand-600 shadow-sm dark:bg-slate-900 dark:text-brand-400"
-                        : "text-slate-600 hover:text-slate-900 dark:text-slate-400"
+                        ? "bg-white text-brand-600 shadow-sm dark:bg-[#181815] dark:text-brand-400"
+                        : "text-[#5C5A54] hover:text-[#141413] dark:text-[#9A968C]"
                     }`}
                   >
                     Revenue &amp; Orders
@@ -786,14 +786,14 @@ export default function AdminReportsPage() {
                     onClick={() => setChartMetric("volume")}
                     className={`rounded-lg px-2.5 py-1 text-xs font-bold transition cursor-pointer ${
                       chartMetric === "volume"
-                        ? "bg-white text-brand-600 shadow-sm dark:bg-slate-900 dark:text-brand-400"
-                        : "text-slate-600 hover:text-slate-900 dark:text-slate-400"
+                        ? "bg-white text-brand-600 shadow-sm dark:bg-[#181815] dark:text-brand-400"
+                        : "text-[#5C5A54] hover:text-[#141413] dark:text-[#9A968C]"
                     }`}
                   >
                     Data Volume (GB)
                   </button>
                 </div>
-                <div className="flex items-center gap-2 pl-2 border-l border-slate-200 dark:border-slate-700">
+                <div className="flex items-center gap-2 pl-2 border-l border-[#DFDBD2] dark:border-[#2E2D28]">
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-2 py-0.5 text-[10px] font-bold text-brand-700 dark:bg-brand-500/10 dark:text-brand-300">
                     <span className="h-1.5 w-1.5 rounded-full bg-brand-600" />
                     Orders
@@ -808,7 +808,7 @@ export default function AdminReportsPage() {
 
             <div className="h-72">
               {daily.length === 0 ? (
-                <div className="flex h-full items-center justify-center text-xs text-slate-400">
+                <div className="flex h-full items-center justify-center text-xs text-[#5C5A54]">
                   No orders recorded for this filter criteria
                 </div>
               ) : (
@@ -868,11 +868,11 @@ export default function AdminReportsPage() {
           {/* Breakdown Section: By Package & Top Users */}
           <div className="grid gap-4 lg:grid-cols-2">
             {/* Orders by package */}
-            <div className="rounded-lg border border-slate-100 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-              <h3 className="mb-4 text-sm font-bold text-slate-900 dark:text-white">Popular Packages</h3>
+            <div className="rounded-lg border border-[#DFDBD2] bg-white p-5 shadow-sm dark:border-[#2E2D28] dark:bg-[#181815]">
+              <h3 className="mb-4 text-sm font-bold text-[#141413] dark:text-white">Popular Packages</h3>
               <div className="h-64">
                 {safeData.byPackage.length === 0 ? (
-                  <div className="flex h-full items-center justify-center text-xs text-slate-400">
+                  <div className="flex h-full items-center justify-center text-xs text-[#5C5A54]">
                     No package volume found in this range
                   </div>
                 ) : (
@@ -895,19 +895,19 @@ export default function AdminReportsPage() {
             </div>
 
             {/* Top users by spend */}
-            <div className="rounded-lg border border-slate-100 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <div className="rounded-lg border border-[#DFDBD2] bg-white p-5 shadow-sm dark:border-[#2E2D28] dark:bg-[#181815]">
               <div className="flex items-center justify-between gap-2 mb-4">
                 <div>
-                  <h3 className="text-sm font-bold text-slate-900 dark:text-white">Top Customers by Spend</h3>
-                  <p className="text-xs text-slate-400">Click any user to view comprehensive sales analysis &amp; live wallet</p>
+                  <h3 className="text-sm font-bold text-[#141413] dark:text-white">Top Customers by Spend</h3>
+                  <p className="text-xs text-[#5C5A54]">Click any user to view comprehensive sales analysis &amp; live wallet</p>
                 </div>
               </div>
               {safeData.topUsers.length === 0 ? (
-                <div className="flex h-52 items-center justify-center text-xs text-slate-400">
+                <div className="flex h-52 items-center justify-center text-xs text-[#5C5A54]">
                   No orders matching the active criteria
                 </div>
               ) : (
-                <ul className="divide-y divide-slate-100 text-sm dark:divide-slate-800">
+                <ul className="divide-y divide-[#DFDBD2] text-sm dark:divide-[#2E2D28]">
                   {safeData.topUsers.map((u, i) => (
                     <li key={u.id}>
                       <button
@@ -923,7 +923,7 @@ export default function AdminReportsPage() {
                             status: u.status,
                           })
                         }
-                        className="w-full flex items-center gap-3 py-2.5 px-2 -mx-2 rounded-xl text-left hover:bg-slate-50 dark:hover:bg-slate-800/60 transition group cursor-pointer"
+                        className="w-full flex items-center gap-3 py-2.5 px-2 -mx-2 rounded-lg text-left hover:bg-[#F6F4EF] dark:hover:bg-[#22221E] transition group cursor-pointer"
                         title={`View sales summary for ${u.name}`}
                       >
                         <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brand-50 text-xs font-bold text-brand-700 dark:bg-brand-500/10 dark:text-brand-300 shrink-0">
@@ -931,16 +931,16 @@ export default function AdminReportsPage() {
                         </span>
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center gap-2">
-                            <p className="truncate font-semibold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
+                            <p className="truncate font-semibold text-[#141413] dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
                               {u.name}
                             </p>
                             {u.role && (
-                              <span className="rounded bg-slate-100 dark:bg-slate-800 px-1.5 py-0.2 text-[10px] font-bold text-slate-600 dark:text-slate-300">
+                              <span className="rounded bg-[#EDEAE2] dark:bg-[#22221E] px-1.5 py-0.2 text-[10px] font-bold text-[#5C5A54] dark:text-[#D4CFC5]">
                                 {u.role}
                               </span>
                             )}
                           </div>
-                          <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-slate-500 mt-0.5">
+                          <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-[#5C5A54] mt-0.5">
                             <span className="truncate">{u.email}</span>
                             <span className="flex items-center gap-1 font-semibold text-forest-500 dark:text-[#34966F]">
                               <Wallet className="h-3 w-3" />
@@ -949,9 +949,9 @@ export default function AdminReportsPage() {
                           </div>
                         </div>
                         <div className="text-right shrink-0">
-                          <p className="font-bold text-slate-900 dark:text-white">{formatGHS(u.spend)}</p>
-                          <p className="text-xs text-slate-500">
-                            <span className="font-semibold text-slate-700 dark:text-slate-300">
+                          <p className="font-bold text-[#141413] dark:text-white">{formatGHS(u.spend)}</p>
+                          <p className="text-xs text-[#5C5A54]">
+                            <span className="font-semibold text-[#141413] dark:text-[#D4CFC5]">
                               {(u.totalOrders ?? u.orders).toLocaleString()} total orders
                             </span>
                             {u.totalOrders && u.totalOrders !== u.orders
@@ -960,7 +960,7 @@ export default function AdminReportsPage() {
                             {u.gbAmount ? ` • ${u.gbAmount} GB` : ""}
                           </p>
                         </div>
-                        <ChevronRight className="h-4 w-4 text-slate-400 group-hover:text-brand-600 transition-colors ml-1 shrink-0" />
+                        <ChevronRight className="h-4 w-4 text-[#5C5A54] group-hover:text-brand-600 transition-colors ml-1 shrink-0" />
                       </button>
                     </li>
                   ))}

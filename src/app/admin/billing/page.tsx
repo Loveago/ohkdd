@@ -165,14 +165,14 @@ export default function AdminBillingPage() {
       />
 
       {/* Tabs */}
-      <div className="flex border-b border-slate-200 dark:border-white/10 text-sm font-medium gap-2 overflow-x-auto">
+      <div className="flex border-b border-[#DFDBD2] dark:border-[#2E2D28] text-sm font-medium gap-2 overflow-x-auto">
         <button
           type="button"
           onClick={() => setTab("transactions")}
           className={`flex items-center gap-2 pb-3 px-3 transition-colors border-b-2 font-semibold whitespace-nowrap ${
             tab === "transactions"
               ? "border-brand-600 text-brand-600 dark:border-brand-400 dark:text-brand-400"
-              : "border-transparent text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
+              : "border-transparent text-[#5C5A54] hover:text-[#141413] dark:text-[#9A968C] dark:hover:text-[#F2EFE9]"
           }`}
         >
           <Receipt className="h-4 w-4" /> Transactions
@@ -183,7 +183,7 @@ export default function AdminBillingPage() {
           className={`flex items-center gap-2 pb-3 px-3 transition-colors border-b-2 font-semibold whitespace-nowrap ${
             tab === "incoming-momo"
               ? "border-brand-600 text-brand-600 dark:border-brand-400 dark:text-brand-400"
-              : "border-transparent text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
+              : "border-transparent text-[#5C5A54] hover:text-[#141413] dark:text-[#9A968C] dark:hover:text-[#F2EFE9]"
           }`}
         >
           <Smartphone className="h-4 w-4" /> Incoming MoMo
@@ -194,7 +194,7 @@ export default function AdminBillingPage() {
           className={`flex items-center gap-2 pb-3 px-3 transition-colors border-b-2 font-semibold whitespace-nowrap ${
             tab === "claims"
               ? "border-brand-600 text-brand-600 dark:border-brand-400 dark:text-brand-400"
-              : "border-transparent text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
+              : "border-transparent text-[#5C5A54] hover:text-[#141413] dark:text-[#9A968C] dark:hover:text-[#F2EFE9]"
           }`}
         >
           <Check className="h-4 w-4" /> User Claims
@@ -205,7 +205,7 @@ export default function AdminBillingPage() {
           className={`flex items-center gap-2 pb-3 px-3 transition-colors border-b-2 font-semibold whitespace-nowrap ${
             tab === "settings"
               ? "border-brand-600 text-brand-600 dark:border-brand-400 dark:text-brand-400"
-              : "border-transparent text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
+              : "border-transparent text-[#5C5A54] hover:text-[#141413] dark:text-[#9A968C] dark:hover:text-[#F2EFE9]"
           }`}
         >
           <Settings className="h-4 w-4" /> Send &amp; Claim Settings
@@ -218,14 +218,14 @@ export default function AdminBillingPage() {
           {/* Quick User Wallet Action Banner */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-lg border border-[#DFDBD2] bg-white p-4 dark:border-[#2E2D28] dark:bg-[#181815]">
             <div className="flex items-center gap-3">
-              <div className="rounded-xl bg-brand-600/10 p-2.5 text-brand-600 dark:bg-brand-400/10 dark:text-brand-400 shrink-0">
+              <div className="rounded-lg bg-brand-600/10 p-2.5 text-brand-600 dark:bg-brand-400/10 dark:text-brand-400 shrink-0">
                 <Wallet className="h-5 w-5" />
               </div>
               <div>
-                <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+                <h3 className="text-sm font-semibold text-[#141413] dark:text-white">
                   User Wallet Management
                 </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-[#5C5A54] dark:text-[#9A968C]">
                   Search any user by name or email to inspect balance, credit deposits, or deduct funds.
                 </p>
               </div>
@@ -233,7 +233,7 @@ export default function AdminBillingPage() {
             <div className="flex items-center gap-2 shrink-0">
               <Link
                 href="/admin/wallets"
-                className="inline-flex items-center rounded-xl border border-brand-200 bg-white px-3 py-2 text-xs font-semibold text-brand-700 shadow-xs hover:bg-brand-50 dark:border-brand-500/30 dark:bg-slate-800 dark:text-brand-300 dark:hover:bg-slate-700 transition"
+                className="inline-flex items-center rounded-lg border border-brand-200 bg-white px-3 py-2 text-xs font-semibold text-brand-700 shadow-xs hover:bg-brand-50 dark:border-brand-500/30 dark:bg-[#22221E] dark:text-brand-300 dark:hover:bg-[#2E2D28] transition"
               >
                 <Wallet className="h-3.5 w-3.5 mr-1.5 text-brand-600 dark:text-brand-400" />
                 Open User Wallets Hub
@@ -283,7 +283,7 @@ export default function AdminBillingPage() {
             </div>
           </div>
 
-          <div className="rounded-lg border border-slate-100 bg-white dark:border-slate-800 dark:bg-slate-900">
+          <div className="rounded-lg border border-[#DFDBD2] bg-white dark:border-[#2E2D28] dark:bg-[#181815]">
             {loading ? (
               <div className="flex justify-center py-12">
                 <Spinner className="h-6 w-6 text-brand-600" />
@@ -291,7 +291,7 @@ export default function AdminBillingPage() {
             ) : data.length === 0 ? (
               <EmptyState icon={Wallet} title="Nothing here" description="No transactions match this filter." />
             ) : (
-              <div className="divide-y divide-slate-100 dark:divide-slate-800">
+              <div className="divide-y divide-[#DFDBD2] dark:divide-[#2E2D28]">
                 {data.map((tx) => (
                   <div
                     key={tx.id}
@@ -300,15 +300,15 @@ export default function AdminBillingPage() {
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
                         <p className="font-semibold">{formatGHS(tx.amount)}</p>
-                        <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                        <span className="rounded-full bg-[#EDEAE2] px-2 py-0.5 text-[11px] font-medium text-[#5C5A54] dark:bg-[#22221E] dark:text-[#D4CFC5]">
                           {tx.type}
                         </span>
                         <StatusBadge status={tx.status} />
                       </div>
-                      <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                      <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-[#5C5A54]">
                         <span className="truncate">
                           {tx.user.name} · {tx.user.email} · balance{" "}
-                          <span className="font-semibold text-slate-700 dark:text-slate-200">
+                          <span className="font-semibold text-[#141413] dark:text-[#F2EFE9]">
                             {formatGHS(tx.user.balance)}
                           </span>
                         </span>
@@ -322,12 +322,12 @@ export default function AdminBillingPage() {
                         </button>
                       </div>
                       {tx.reference && (
-                        <p className="text-xs text-slate-400">Ref: {tx.reference}</p>
+                        <p className="text-xs text-[#5C5A54]">Ref: {tx.reference}</p>
                       )}
                       {tx.note && (
-                        <p className="text-xs text-slate-400">Note: {tx.note}</p>
+                        <p className="text-xs text-[#5C5A54]">Note: {tx.note}</p>
                       )}
-                      <p className="text-xs text-slate-400">{formatDateTime(tx.createdAt)}</p>
+                      <p className="text-xs text-[#5C5A54]">{formatDateTime(tx.createdAt)}</p>
                     </div>
                     {tx.status === "PENDING" && (
                       <div className="flex flex-wrap gap-2">
@@ -364,8 +364,8 @@ export default function AdminBillingPage() {
               </div>
             )}
             {pages > 1 && (
-              <div className="flex items-center justify-between border-t border-slate-100 px-4 py-3 text-sm dark:border-slate-800">
-                <span className="text-slate-500">Page {page} of {pages}</span>
+              <div className="flex items-center justify-between border-t border-[#DFDBD2] px-4 py-3 text-sm dark:border-[#2E2D28]">
+                <span className="text-[#5C5A54]">Page {page} of {pages}</span>
                 <div className="flex gap-2">
                   <Button variant="outline" size="sm" disabled={page <= 1} onClick={() => setPage((p) => p - 1)}>
                     Previous

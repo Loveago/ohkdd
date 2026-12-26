@@ -104,7 +104,7 @@ export default function AdminPackagesPage() {
                 setDialogOpen(true);
               }}
             >
-              <Plus className="h-4 w-4 mr-1 text-slate-950" /> Add Package
+              <Plus className="h-4 w-4 mr-1 text-[#141413]" /> Add Package
             </Button>
           </div>
         }

@@ -109,18 +109,18 @@ export default async function AdminStorefrontWithdrawalsPage() {
       <header className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h1 className="text-xl font-bold text-slate-900 dark:text-white">Storefront Withdrawals</h1>
-            <p className="text-sm text-slate-500 dark:text-slate-400">
+            <h1 className="text-xl font-bold text-[#141413] dark:text-white">Storefront Withdrawals</h1>
+            <p className="text-sm text-[#5C5A54] dark:text-[#9A968C]">
               Manage reseller commission payouts, verify MoMo numbers, and disburse funds with automatic GHS 1.00 fee deduction.
             </p>
           </div>
         </div>
 
         {/* Section Tabs */}
-        <div className="flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 overflow-x-auto whitespace-nowrap">
+        <div className="flex items-center gap-2 border-b border-[#DFDBD2] dark:border-[#2E2D28] overflow-x-auto whitespace-nowrap">
           <Link
             href="/admin/storefronts"
-            className="flex items-center gap-2 border-b-2 border-transparent px-3 py-2 text-sm font-medium text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
+            className="flex items-center gap-2 border-b-2 border-transparent px-3 py-2 text-sm font-medium text-[#5C5A54] hover:text-[#141413] dark:text-[#9A968C] dark:hover:text-[#F2EFE9]"
           >
             <Store className="h-4 w-4" />
             <span>Storefronts &amp; Resellers</span>
@@ -132,7 +132,7 @@ export default async function AdminStorefrontWithdrawalsPage() {
             <Banknote className="h-4 w-4" />
             <span>Withdrawals</span>
             {pendingCount > 0 && (
-              <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-800 dark:bg-amber-500/20 dark:text-amber-300">
+              <span className="rounded-full bg-[#B8860B]/10 px-2 py-0.5 text-xs font-bold text-[#7A5900] dark:bg-[#B8860B]/15 dark:text-[#E5B842]">
                 {pendingCount}
               </span>
             )}

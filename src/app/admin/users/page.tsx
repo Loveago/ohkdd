@@ -276,14 +276,14 @@ export default function AdminUsersPage() {
                 setDialogOpen(true);
               }}
             >
-              <Users className="h-4 w-4 text-slate-950" /> Add User
+              <Users className="h-4 w-4 text-[#141413]" /> Add User
             </Button>
           </div>
         }
       />
 
       {/* Quick Filter Status Tabs */}
-      <div className="flex items-center gap-2 border-b border-slate-200/80 pb-3 dark:border-slate-800 overflow-x-auto whitespace-nowrap">
+      <div className="flex items-center gap-2 border-b border-[#DFDBD2] pb-3 dark:border-[#2E2D28] overflow-x-auto whitespace-nowrap">
         <button
           type="button"
           onClick={() => {
@@ -291,14 +291,14 @@ export default function AdminUsersPage() {
             setBalance("");
             setPage(1);
           }}
-          className={`shrink-0 inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-semibold transition ${
+          className={`shrink-0 inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${
             !status && !balance
               ? "bg-[#C84B2A] dark:bg-[#E2603C] text-white font-bold"
-              : "bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+              : "bg-[#EDEAE2] text-[#5C5A54] hover:bg-[#DFDBD2] dark:bg-[#22221E] dark:text-[#D4CFC5] dark:hover:bg-[#2E2D28]"
           }`}
         >
           All Users
-          <span className="rounded-full bg-black/10 dark:bg-white/10 px-1.5 py-0.2 text-[10px]">
+          <span className="rounded-full bg-black/10 dark:bg-[#2E2D28] px-1.5 py-0.2 text-[10px]">
             {counts.total}
           </span>
         </button>
@@ -310,16 +310,16 @@ export default function AdminUsersPage() {
             setBalance("");
             setPage(1);
           }}
-          className={`shrink-0 inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-semibold transition ${
+          className={`shrink-0 inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${
             status === "PENDING_PAYMENT"
-              ? "bg-amber-500 text-white shadow-sm"
-              : "bg-amber-50 text-amber-800 border border-amber-200/80 hover:bg-amber-100 dark:bg-amber-950/30 dark:text-amber-400 dark:border-amber-800/40"
+              ? "bg-[#B8860B] text-white shadow-sm"
+              : "bg-[#B8860B]/10 text-[#7A5900] border border-[#B8860B]/30 hover:bg-[#B8860B]/10 dark:bg-[#B8860B]/15 dark:text-[#E5B842] dark:border-[#E5B842]/30"
           }`}
         >
           <Clock className="h-3.5 w-3.5" />
           Awaiting Payment
           {counts.awaitingPayment > 0 && (
-            <span className="rounded-full bg-amber-600/20 dark:bg-amber-400/20 px-1.5 py-0.2 text-[10px] font-bold">
+            <span className="rounded-full bg-[#B8860B] dark:bg-[#B8860B]/15 px-1.5 py-0.2 text-[10px] font-bold">
               {counts.awaitingPayment}
             </span>
           )}
@@ -332,7 +332,7 @@ export default function AdminUsersPage() {
             setStatus("");
             setPage(1);
           }}
-          className={`shrink-0 inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-semibold transition ${
+          className={`shrink-0 inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${
             balance === "zero"
               ? "bg-brand-600 text-white shadow-sm"
               : "bg-brand-50 text-brand-800 border border-brand-200/80 hover:bg-brand-100 dark:bg-brand-950/30 dark:text-brand-400 dark:border-brand-800/40"
@@ -351,7 +351,7 @@ export default function AdminUsersPage() {
             setBalance("");
             setPage(1);
           }}
-          className={`shrink-0 inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-semibold transition ${
+          className={`shrink-0 inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${
             status === "FROZEN"
               ? "bg-brand-600 text-white shadow-sm"
               : "bg-brand-50 text-brand-800 border border-brand-200/80 hover:bg-brand-100 dark:bg-brand-950/30 dark:text-brand-400 dark:border-brand-800/40"
@@ -373,7 +373,7 @@ export default function AdminUsersPage() {
             setBalance("");
             setPage(1);
           }}
-          className={`shrink-0 inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-semibold transition ${
+          className={`shrink-0 inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${
             status === "ACTIVE"
               ? "bg-forest-500 text-white shadow-sm"
               : "bg-forest-500/10 text-forest-500 border border-forest-500/80 hover:bg-forest-500/10 dark:bg-forest-500/30 dark:text-[#34966F] dark:border-forest-500/40"
@@ -394,7 +394,7 @@ export default function AdminUsersPage() {
             setBalance("");
             setPage(1);
           }}
-          className={`shrink-0 inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-semibold transition ${
+          className={`shrink-0 inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${
             registrationPayment === "paid"
               ? "bg-brand-600 text-white shadow-sm"
               : "bg-brand-50 text-brand-800 border border-brand-200/80 hover:bg-brand-100 dark:bg-brand-950/30 dark:text-brand-400 dark:border-brand-800/40"
@@ -537,7 +537,7 @@ export default function AdminUsersPage() {
             size="sm"
             variant="ghost"
             onClick={clearAllFilters}
-            className="h-9 px-2.5 text-xs text-rose-600 hover:text-rose-700 hover:bg-rose-50 dark:hover:bg-rose-950/20"
+            className="h-9 px-2.5 text-xs text-[#B3261E] hover:text-[#B3261E] hover:bg-[#B3261E]/10 dark:hover:bg-[#B3261E]/20"
           >
             <X className="h-3.5 w-3.5 mr-1" />
             Reset Filters
@@ -547,19 +547,19 @@ export default function AdminUsersPage() {
 
       {/* Floating Bulk Actions Bar */}
       {selectedIds.length > 0 && (
-        <div className="sticky top-4 z-20 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-brand-200 bg-white/95 p-3 shadow-xl backdrop-blur-md dark:border-brand-500/30 dark:bg-[#181815]/95 animate-in fade-in slide-in-from-top-2">
+        <div className="sticky top-4 z-20 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-brand-200 bg-white/95 p-3 shadow-xs backdrop-blur-[2px] dark:border-brand-500/30 dark:bg-[#181815]/95 animate-in fade-in slide-in-from-top-2">
           <div className="flex items-center gap-2">
             <span className="flex h-7 min-w-7 items-center justify-center rounded-full bg-brand-600 px-2 text-xs font-bold text-white">
               {selectedIds.length}
             </span>
-            <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
+            <span className="text-xs font-semibold text-[#141413] dark:text-[#F2EFE9]">
               user(s) selected
             </span>
             <Button
               size="sm"
               variant="ghost"
               onClick={() => setSelectedIds([])}
-              className="h-7 text-xs text-slate-500 hover:text-slate-700 dark:text-slate-400"
+              className="h-7 text-xs text-[#5C5A54] hover:text-[#141413] dark:text-[#9A968C]"
             >
               Deselect All
             </Button>
@@ -614,7 +614,7 @@ export default function AdminUsersPage() {
                   description: "This will restore the status of these user accounts to ACTIVE.",
                 })
               }
-              className="h-8 text-xs text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
+              className="h-8 text-xs text-[#141413] hover:bg-[#EDEAE2] dark:text-[#F2EFE9] dark:hover:bg-[#22221E]"
             >
               Bulk Unfreeze
             </Button>
@@ -632,7 +632,7 @@ export default function AdminUsersPage() {
                   isDestructive: true,
                 })
               }
-              className="h-8 text-xs text-rose-600 border-rose-300 hover:bg-rose-50 dark:text-rose-400 dark:border-rose-900/60 dark:hover:bg-rose-950/30"
+              className="h-8 text-xs text-[#B3261E] border-[#B3261E]/30 hover:bg-[#B3261E]/10 dark:text-[#E05A4F] dark:border-[#E05A4F]/30 dark:hover:bg-[#B3261E]/20"
             >
               <Trash2 className="h-3.5 w-3.5 mr-1" />
               Bulk Delete
@@ -672,7 +672,7 @@ export default function AdminUsersPage() {
       {/* Pagination */}
       {pages > 1 && (
         <div className="flex items-center justify-between text-sm">
-          <span className="text-slate-500">
+          <span className="text-[#5C5A54]">
             Page {page} of {pages} ({total} total)
           </span>
           <div className="flex gap-2">
@@ -703,18 +703,18 @@ export default function AdminUsersPage() {
         title="Delete User Account"
       >
         <div className="space-y-4 text-sm">
-          <div className="flex items-start gap-3 rounded-xl bg-rose-50 p-3 border border-rose-200 dark:bg-rose-950/40 dark:border-rose-900/60">
-            <AlertTriangle className="h-5 w-5 text-rose-600 shrink-0 mt-0.5" />
-            <div className="space-y-1 text-xs text-rose-700 dark:text-rose-300">
+          <div className="flex items-start gap-3 rounded-lg bg-[#B3261E]/10 p-3 border border-[#B3261E]/30 dark:bg-[#B3261E]/20 dark:border-[#E05A4F]/30">
+            <AlertTriangle className="h-5 w-5 text-[#B3261E] shrink-0 mt-0.5" />
+            <div className="space-y-1 text-xs text-[#B3261E] dark:text-[#E05A4F]">
               <p className="font-bold">Permanent Deletion Warning</p>
               <p>
                 Are you sure you want to permanently delete{" "}
-                <span className="font-semibold text-slate-900 dark:text-white">
+                <span className="font-semibold text-[#141413] dark:text-white">
                   {deleteConfirmUser?.name}
                 </span>{" "}
                 ({deleteConfirmUser?.email})?
               </p>
-              <p className="text-rose-600 dark:text-rose-400">
+              <p className="text-[#B3261E] dark:text-[#E05A4F]">
                 This will delete all associated orders, transactions, delivery reports, and chat logs.
                 This action cannot be undone.
               </p>
@@ -732,7 +732,7 @@ export default function AdminUsersPage() {
             <Button
               onClick={handleDeleteConfirm}
               disabled={deletingSingle}
-              className="bg-rose-600 text-white hover:bg-rose-700"
+              className="bg-[#B3261E] text-white hover:bg-[#B3261E]"
             >
               {deletingSingle ? "Deleting…" : "Yes, Delete User"}
             </Button>
@@ -747,13 +747,13 @@ export default function AdminUsersPage() {
         title={bulkActionConfirm?.title || "Confirm Bulk Action"}
       >
         <div className="space-y-4 text-sm">
-          <p className="text-slate-600 dark:text-slate-300 text-xs leading-relaxed">
+          <p className="text-[#5C5A54] dark:text-[#D4CFC5] text-xs leading-relaxed">
             {bulkActionConfirm?.description}
           </p>
 
           {bulkActionConfirm?.isDestructive && (
-            <div className="rounded-xl bg-rose-50 p-3 border border-rose-200 dark:bg-rose-950/40 dark:border-rose-900/60 text-xs text-rose-700 dark:text-rose-300 flex items-center gap-2">
-              <AlertTriangle className="h-4 w-4 shrink-0 text-rose-600" />
+            <div className="rounded-lg bg-[#B3261E]/10 p-3 border border-[#B3261E]/30 dark:bg-[#B3261E]/20 dark:border-[#E05A4F]/30 text-xs text-[#B3261E] dark:text-[#E05A4F] flex items-center gap-2">
+              <AlertTriangle className="h-4 w-4 shrink-0 text-[#B3261E]" />
               <span>This operation affects {selectedIds.length} accounts and cannot be reversed.</span>
             </div>
           )}
@@ -771,7 +771,7 @@ export default function AdminUsersPage() {
               disabled={bulkProcessing}
               className={
                 bulkActionConfirm?.isDestructive
-                  ? "bg-rose-600 text-white hover:bg-rose-700"
+                  ? "bg-[#B3261E] text-white hover:bg-[#B3261E]"
                   : "bg-brand-600 text-white hover:bg-brand-700"
               }
             >

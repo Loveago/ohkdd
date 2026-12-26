@@ -41,18 +41,18 @@ const NETWORKS = [
   {
     id: "MTN",
     label: "MTN",
-    badge: "bg-yellow-100 text-yellow-800 dark:bg-yellow-500/20 dark:text-yellow-300",
-    border: "border-yellow-400/40",
-    accent: "text-amber-600 dark:text-amber-400",
-    bgLight: "bg-yellow-50/50 dark:bg-yellow-500/5",
+    badge: "bg-[#B8860B]/10 text-[#7A5900] dark:bg-[#B8860B] dark:text-[#E5B842]",
+    border: "border-[#B8860B]/30",
+    accent: "text-[#8F6700] dark:text-[#E5B842]",
+    bgLight: "bg-[#B8860B]/10 dark:bg-[#B8860B]",
   },
   {
     id: "TELECEL",
     label: "Telecel",
-    badge: "bg-red-100 text-red-800 dark:bg-red-500/20 dark:text-red-300",
-    border: "border-red-400/40",
-    accent: "text-red-600 dark:text-red-400",
-    bgLight: "bg-red-50/50 dark:bg-red-500/5",
+    badge: "bg-[#B3261E]/10 text-[#B3261E] dark:bg-[#B3261E]/20 dark:text-[#E05A4F]",
+    border: "border-[#B3261E]/30",
+    accent: "text-[#B3261E] dark:text-[#E05A4F]",
+    bgLight: "bg-[#B3261E]/10 dark:bg-[#B3261E]/20",
   },
   {
     id: "AIRTELTIGO",
@@ -236,7 +236,7 @@ export default function AdminPricingPage() {
                 setProfileDialogOpen(true);
               }}
             >
-              <Plus className="h-4 w-4 mr-1 text-slate-950" /> New Pricing Profile
+              <Plus className="h-4 w-4 mr-1 text-[#141413]" /> New Pricing Profile
             </Button>
           </div>
         }
@@ -247,28 +247,28 @@ export default function AdminPricingPage() {
         {networkStats.map((stat) => (
           <div
             key={stat.id}
-            className={`rounded-lg border p-4 transition-all ${stat.border} ${stat.bgLight} bg-white dark:bg-slate-900/60 shadow-sm`}
+            className={`rounded-lg border p-4 transition-all ${stat.border} ${stat.bgLight} bg-white dark:bg-[#181815] shadow-sm`}
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Signal className={`h-4 w-4 ${stat.accent}`} />
-                <h4 className="font-bold text-sm text-slate-900 dark:text-white">{stat.label}</h4>
+                <h4 className="font-bold text-sm text-[#141413] dark:text-white">{stat.label}</h4>
               </div>
               <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${stat.badge}`}>
                 {stat.active} Active Bundles
               </span>
             </div>
 
-            <div className="mt-3 flex items-baseline justify-between border-t border-slate-100 pt-3 dark:border-slate-800/80">
+            <div className="mt-3 flex items-baseline justify-between border-t border-[#DFDBD2] pt-3 dark:border-[#2E2D28]">
               <div>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400">1GB Base Rate</p>
-                <p className="text-base font-bold text-slate-900 dark:text-white">
+                <p className="text-[11px] text-[#5C5A54] dark:text-[#9A968C]">1GB Base Rate</p>
+                <p className="text-base font-bold text-[#141413] dark:text-white">
                   {stat.oneGbPrice != null ? formatGHS(stat.oneGbPrice) : "Not set"}
                 </p>
               </div>
               <div className="text-right">
-                <p className="text-[11px] text-slate-500 dark:text-slate-400">Range</p>
-                <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                <p className="text-[11px] text-[#5C5A54] dark:text-[#9A968C]">Range</p>
+                <p className="text-xs font-semibold text-[#141413] dark:text-[#D4CFC5]">
                   {stat.minPrice != null && stat.maxPrice != null
                     ? `${formatGHS(stat.minPrice)} – ${formatGHS(stat.maxPrice)}`
                     : "—"}
@@ -280,14 +280,14 @@ export default function AdminPricingPage() {
       </div>
 
       {/* Primary Section Switcher */}
-      <div className="flex border-b border-slate-200 dark:border-slate-800">
+      <div className="flex border-b border-[#DFDBD2] dark:border-[#2E2D28]">
         <button
           type="button"
           onClick={() => setActiveMainTab("rates")}
           className={`flex items-center gap-2 border-b-2 px-5 py-3 text-sm font-semibold transition-all ${
             activeMainTab === "rates"
               ? "border-brand-600 text-brand-600 dark:border-brand-400 dark:text-brand-400"
-              : "border-transparent text-slate-500 hover:border-slate-300 hover:text-slate-800 dark:hover:text-slate-200"
+              : "border-transparent text-[#5C5A54] hover:border-[#DFDBD2] hover:text-[#141413] dark:hover:text-[#F2EFE9]"
           }`}
         >
           <ArrowRightLeft className="h-4 w-4" /> 3-Network Comparison & Rates
@@ -298,7 +298,7 @@ export default function AdminPricingPage() {
           className={`flex items-center gap-2 border-b-2 px-5 py-3 text-sm font-semibold transition-all ${
             activeMainTab === "profiles"
               ? "border-brand-600 text-brand-600 dark:border-brand-400 dark:text-brand-400"
-              : "border-transparent text-slate-500 hover:border-slate-300 hover:text-slate-800 dark:hover:text-slate-200"
+              : "border-transparent text-[#5C5A54] hover:border-[#DFDBD2] hover:text-[#141413] dark:hover:text-[#F2EFE9]"
           }`}
         >
           <Layers className="h-4 w-4" /> Pricing Profiles ({profiles.length})
@@ -312,41 +312,41 @@ export default function AdminPricingPage() {
       ) : activeMainTab === "rates" ? (
         <div className="space-y-6">
           {/* Side-by-side Cross Network Comparison Matrix */}
-          <div className="rounded-lg border border-slate-200/80 bg-white dark:border-slate-800 dark:bg-slate-900 shadow-sm overflow-hidden">
-            <div className="border-b border-slate-100 bg-slate-50/60 px-5 py-3.5 dark:border-slate-800 dark:bg-slate-800/40">
+          <div className="rounded-lg border border-[#DFDBD2] bg-white dark:border-[#2E2D28] dark:bg-[#181815] shadow-sm overflow-hidden">
+            <div className="border-b border-[#DFDBD2] bg-[#F6F4EF] px-5 py-3.5 dark:border-[#2E2D28] dark:bg-[#22221E]">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
                 <div>
-                  <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                  <h3 className="text-sm font-bold text-[#141413] dark:text-white">
                     3-Network Price Comparison Matrix
                   </h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                  <p className="text-xs text-[#5C5A54] dark:text-[#9A968C]">
                     Compare retail prices side-by-side across MTN, Telecel, and AirtelTigo. Click any price to edit.
                   </p>
                 </div>
-                <span className="text-xs text-slate-400">
+                <span className="text-xs text-[#5C5A54]">
                   {comparisonSizes.length} bundle sizes configured
                 </span>
               </div>
             </div>
 
             {comparisonSizes.length === 0 ? (
-              <div className="p-8 text-center text-sm text-slate-500">
+              <div className="p-8 text-center text-sm text-[#5C5A54]">
                 No packages configured yet. Create packages to populate the comparison matrix.
               </div>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="border-b border-slate-100 bg-slate-50/30 text-left text-xs font-semibold text-slate-500 dark:border-slate-800 dark:bg-slate-800/20">
+                    <tr className="border-b border-[#DFDBD2] bg-[#F6F4EF] text-left text-xs font-semibold text-[#5C5A54] dark:border-[#2E2D28] dark:bg-[#22221E]">
                       <th className="px-4 py-3">Bundle Size</th>
-                      <th className="px-4 py-3 text-amber-700 dark:text-amber-400">
+                      <th className="px-4 py-3 text-[#7A5900] dark:text-[#E5B842]">
                         <span className="inline-flex items-center gap-1.5">
-                          <span className="h-2 w-2 rounded-full bg-yellow-400" /> MTN Price
+                          <span className="h-2 w-2 rounded-full bg-[#B8860B]" /> MTN Price
                         </span>
                       </th>
-                      <th className="px-4 py-3 text-red-700 dark:text-red-400">
+                      <th className="px-4 py-3 text-[#B3261E] dark:text-[#E05A4F]">
                         <span className="inline-flex items-center gap-1.5">
-                          <span className="h-2 w-2 rounded-full bg-red-500" /> Telecel Price
+                          <span className="h-2 w-2 rounded-full bg-[#B3261E]" /> Telecel Price
                         </span>
                       </th>
                       <th className="px-4 py-3 text-brand-700 dark:text-brand-400">
@@ -357,7 +357,7 @@ export default function AdminPricingPage() {
                       <th className="px-4 py-3 text-right">Pricing Difference</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tbody className="divide-y divide-[#DFDBD2] dark:divide-[#2E2D28]">
                     {comparisonSizes.map((gb) => {
                       const mtnPkg = packages.find((p) => p.network === "MTN" && p.gbAmount === gb);
                       const telecelPkg = packages.find(
@@ -376,8 +376,8 @@ export default function AdminPricingPage() {
                       const isDiff = rates.length > 1 && new Set(rates).size > 1;
 
                       return (
-                        <tr key={gb} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/50">
-                          <td className="px-4 py-3.5 font-bold text-slate-900 dark:text-white">
+                        <tr key={gb} className="hover:bg-[#F6F4EF] dark:hover:bg-[#22221E]">
+                          <td className="px-4 py-3.5 font-bold text-[#141413] dark:text-white">
                             {gb} GB
                           </td>
 
@@ -387,14 +387,14 @@ export default function AdminPricingPage() {
                               <button
                                 type="button"
                                 onClick={() => openEditPackagePrice(mtnPkg)}
-                                className="group inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold text-slate-800 hover:bg-yellow-50 hover:text-amber-700 dark:text-slate-200 dark:hover:bg-yellow-500/10 dark:hover:text-amber-400 border border-transparent hover:border-yellow-200"
+                                className="group inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold text-[#141413] hover:bg-[#B8860B]/10 hover:text-[#7A5900] dark:text-[#F2EFE9] dark:hover:bg-[#B8860B] dark:hover:text-[#B8860B] border border-transparent hover:border-[#B8860B]/30"
                                 title="Click to edit MTN price"
                               >
                                 <span>{mtnPkg.retailPriceGHS != null ? formatGHS(mtnPkg.retailPriceGHS) : "—"}</span>
-                                <Pencil className="h-3 w-3 opacity-0 group-hover:opacity-100 transition-opacity text-slate-400" />
+                                <Pencil className="h-3 w-3 opacity-0 group-hover:opacity-100 transition-opacity text-[#5C5A54]" />
                               </button>
                             ) : (
-                              <span className="text-xs text-slate-300 dark:text-slate-600">—</span>
+                              <span className="text-xs text-[#9A968C] dark:text-[#78746B]">—</span>
                             )}
                           </td>
 
@@ -404,14 +404,14 @@ export default function AdminPricingPage() {
                               <button
                                 type="button"
                                 onClick={() => openEditPackagePrice(telecelPkg)}
-                                className="group inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold text-slate-800 hover:bg-red-50 hover:text-red-700 dark:text-slate-200 dark:hover:bg-red-500/10 dark:hover:text-red-400 border border-transparent hover:border-red-200"
+                                className="group inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold text-[#141413] hover:bg-[#B3261E]/10 hover:text-[#B3261E] dark:text-[#F2EFE9] dark:hover:bg-[#B3261E] dark:hover:text-[#B3261E] border border-transparent hover:border-[#B3261E]/30"
                                 title="Click to edit Telecel price"
                               >
                                 <span>{telecelPkg.retailPriceGHS != null ? formatGHS(telecelPkg.retailPriceGHS) : "—"}</span>
-                                <Pencil className="h-3 w-3 opacity-0 group-hover:opacity-100 transition-opacity text-slate-400" />
+                                <Pencil className="h-3 w-3 opacity-0 group-hover:opacity-100 transition-opacity text-[#5C5A54]" />
                               </button>
                             ) : (
-                              <span className="text-xs text-slate-300 dark:text-slate-600">—</span>
+                              <span className="text-xs text-[#9A968C] dark:text-[#78746B]">—</span>
                             )}
                           </td>
 
@@ -421,14 +421,14 @@ export default function AdminPricingPage() {
                               <button
                                 type="button"
                                 onClick={() => openEditPackagePrice(atPkg)}
-                                className="group inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold text-slate-800 hover:bg-brand-50 hover:text-brand-700 dark:text-slate-200 dark:hover:bg-brand-500/10 dark:hover:text-brand-400 border border-transparent hover:border-brand-200"
+                                className="group inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold text-[#141413] hover:bg-brand-50 hover:text-brand-700 dark:text-[#F2EFE9] dark:hover:bg-brand-500/10 dark:hover:text-brand-400 border border-transparent hover:border-brand-200"
                                 title="Click to edit AirtelTigo price"
                               >
                                 <span>{atPkg.retailPriceGHS != null ? formatGHS(atPkg.retailPriceGHS) : "—"}</span>
-                                <Pencil className="h-3 w-3 opacity-0 group-hover:opacity-100 transition-opacity text-slate-400" />
+                                <Pencil className="h-3 w-3 opacity-0 group-hover:opacity-100 transition-opacity text-[#5C5A54]" />
                               </button>
                             ) : (
-                              <span className="text-xs text-slate-300 dark:text-slate-600">—</span>
+                              <span className="text-xs text-[#9A968C] dark:text-[#78746B]">—</span>
                             )}
                           </td>
 
@@ -439,11 +439,11 @@ export default function AdminPricingPage() {
                                 Distinct Rates
                               </span>
                             ) : rates.length > 1 ? (
-                              <span className="inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-[11px] text-slate-500 dark:bg-slate-800 dark:text-slate-400">
+                              <span className="inline-flex items-center rounded-full bg-[#EDEAE2] px-2 py-0.5 text-[11px] text-[#5C5A54] dark:bg-[#22221E] dark:text-[#9A968C]">
                                 Flat Rates
                               </span>
                             ) : (
-                              <span className="text-xs text-slate-400">Single Network</span>
+                              <span className="text-xs text-[#5C5A54]">Single Network</span>
                             )}
                           </td>
                         </tr>
@@ -458,19 +458,19 @@ export default function AdminPricingPage() {
           {/* Network-specific Package Table with Quick Editing */}
           <div className="space-y-3">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-              <h3 className="font-bold text-sm text-slate-900 dark:text-white">
+              <h3 className="font-bold text-sm text-[#141413] dark:text-white">
                 Network Packages & Retail Prices
               </h3>
 
               {/* Filter by Network */}
-              <div className="flex items-center space-x-1.5 bg-slate-100 p-1 rounded-xl dark:bg-slate-800/80">
+              <div className="flex items-center space-x-1.5 bg-[#EDEAE2] p-1 rounded-lg dark:bg-[#22221E]">
                 <button
                   type="button"
                   onClick={() => setActiveNetworkFilter("ALL")}
                   className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition-all ${
                     activeNetworkFilter === "ALL"
-                      ? "bg-white shadow text-slate-900 dark:bg-slate-700 dark:text-white"
-                      : "text-slate-500 hover:text-slate-800 dark:hover:text-slate-200"
+                      ? "bg-white shadow text-[#141413] dark:bg-[#2E2D28] dark:text-white"
+                      : "text-[#5C5A54] hover:text-[#141413] dark:hover:text-[#F2EFE9]"
                   }`}
                 >
                   All Networks ({packages.length})
@@ -482,8 +482,8 @@ export default function AdminPricingPage() {
                     onClick={() => setActiveNetworkFilter(n.id)}
                     className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition-all ${
                       activeNetworkFilter === n.id
-                        ? "bg-white shadow text-slate-900 dark:bg-slate-700 dark:text-white"
-                        : "text-slate-500 hover:text-slate-800 dark:hover:text-slate-200"
+                        ? "bg-white shadow text-[#141413] dark:bg-[#2E2D28] dark:text-white"
+                        : "text-[#5C5A54] hover:text-[#141413] dark:hover:text-[#F2EFE9]"
                     }`}
                   >
                     {n.label} ({packages.filter((p) => p.network === n.id).length})
@@ -492,11 +492,11 @@ export default function AdminPricingPage() {
               </div>
             </div>
 
-            <div className="rounded-lg border border-slate-200/80 bg-white dark:border-slate-800 dark:bg-slate-900 shadow-sm overflow-hidden">
+            <div className="rounded-lg border border-[#DFDBD2] bg-white dark:border-[#2E2D28] dark:bg-[#181815] shadow-sm overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="border-b border-slate-100 text-left text-xs font-semibold text-slate-500 dark:border-slate-800">
+                    <tr className="border-b border-[#DFDBD2] text-left text-xs font-semibold text-[#5C5A54] dark:border-[#2E2D28]">
                       <th className="px-4 py-3">Package Name</th>
                       <th className="px-4 py-3">Network</th>
                       <th className="px-4 py-3">Data Size</th>
@@ -505,12 +505,12 @@ export default function AdminPricingPage() {
                       <th className="px-4 py-3 text-right">Action</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tbody className="divide-y divide-[#DFDBD2] dark:divide-[#2E2D28]">
                     {filteredPackages.map((pkg) => {
                       const netMeta = NETWORKS.find((n) => n.id === pkg.network);
                       return (
-                        <tr key={pkg.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/50">
-                          <td className="px-4 py-3 font-medium text-slate-900 dark:text-white">
+                        <tr key={pkg.id} className="hover:bg-[#F6F4EF] dark:hover:bg-[#22221E]">
+                          <td className="px-4 py-3 font-medium text-[#141413] dark:text-white">
                             {pkg.name}
                           </td>
                           <td className="px-4 py-3">
@@ -519,7 +519,7 @@ export default function AdminPricingPage() {
                             </span>
                           </td>
                           <td className="px-4 py-3 font-semibold">{pkg.gbAmount} GB</td>
-                          <td className="px-4 py-3 font-bold text-slate-900 dark:text-white">
+                          <td className="px-4 py-3 font-bold text-[#141413] dark:text-white">
                             {pkg.retailPriceGHS != null ? formatGHS(pkg.retailPriceGHS) : "Not configured"}
                           </td>
                           <td className="px-4 py-3">
@@ -527,7 +527,7 @@ export default function AdminPricingPage() {
                               className={`inline-flex rounded-full px-2 py-0.5 text-[11px] font-medium ${
                                 pkg.active
                                   ? "bg-forest-500/10 text-forest-500 dark:bg-forest-500/10 dark:text-[#34966F]"
-                                  : "bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400"
+                                  : "bg-[#EDEAE2] text-[#5C5A54] dark:bg-[#22221E] dark:text-[#9A968C]"
                               }`}
                             >
                               {pkg.active ? "ACTIVE" : "INACTIVE"}
@@ -550,7 +550,7 @@ export default function AdminPricingPage() {
                                 className="h-8 gap-1 text-xs"
                                 title={pkg.active ? "Deactivate package" : "Activate package"}
                               >
-                                <Power className={`h-3 w-3 ${pkg.active ? "text-forest-500" : "text-slate-400"}`} />
+                                <Power className={`h-3 w-3 ${pkg.active ? "text-forest-500" : "text-[#5C5A54]"}`} />
                               </Button>
                             </div>
                           </td>
@@ -567,7 +567,7 @@ export default function AdminPricingPage() {
         /* Profiles View with 3-Network Awareness */
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-[#5C5A54]">
               Pricing profiles allow configuring custom tiered data rates for Resellers and Wholesale accounts across each of the 3 networks.
             </p>
           </div>
@@ -587,25 +587,25 @@ export default function AdminPricingPage() {
                 return (
                   <div
                     key={p.id}
-                    className="rounded-lg border border-slate-200/80 bg-white p-5 dark:border-slate-800 dark:bg-slate-900 shadow-sm flex flex-col justify-between"
+                    className="rounded-lg border border-[#DFDBD2] bg-white p-5 dark:border-[#2E2D28] dark:bg-[#181815] shadow-sm flex flex-col justify-between"
                   >
                     <div>
                       <div className="flex items-start justify-between">
                         <div>
                           <div className="flex items-center gap-2">
-                            <h3 className="font-semibold text-slate-900 dark:text-white">{p.name}</h3>
+                            <h3 className="font-semibold text-[#141413] dark:text-white">{p.name}</h3>
                             {p.isDefault && (
-                              <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-700 dark:bg-amber-500/10 dark:text-amber-400">
+                              <span className="inline-flex items-center gap-1 rounded-full bg-[#B8860B]/10 px-2 py-0.5 text-[11px] font-medium text-[#7A5900] dark:bg-[#B8860B]/15 dark:text-[#E5B842]">
                                 <Star className="h-3 w-3" /> Default
                               </span>
                             )}
                           </div>
-                          <p className="mt-0.5 text-xs text-slate-500">
+                          <p className="mt-0.5 text-xs text-[#5C5A54]">
                             {p.type} · {p._count.users} user{p._count.users === 1 ? "" : "s"} ·{" "}
                             {p.active ? (
                               <span className="text-forest-500 dark:text-[#34966F]">Active</span>
                             ) : (
-                              <span className="text-slate-400">Inactive</span>
+                              <span className="text-[#5C5A54]">Inactive</span>
                             )}
                           </p>
                         </div>
@@ -622,13 +622,13 @@ export default function AdminPricingPage() {
                             <Pencil className="h-3.5 w-3.5" />
                           </Button>
                           <Button size="sm" variant="outline" onClick={() => removeProfile(p)} title="Delete profile">
-                            <Trash2 className="h-3.5 w-3.5 text-red-500" />
+                            <Trash2 className="h-3.5 w-3.5 text-[#B3261E]" />
                           </Button>
                         </div>
                       </div>
 
                       {/* Network Switcher on the Card */}
-                      <div className="mt-4 flex items-center justify-between border-b border-slate-100 pb-2 dark:border-slate-800">
+                      <div className="mt-4 flex items-center justify-between border-b border-[#DFDBD2] pb-2 dark:border-[#2E2D28]">
                         <div className="flex space-x-1">
                           {NETWORKS.map((n) => {
                             const isSelected = curNet === n.id;
@@ -643,7 +643,7 @@ export default function AdminPricingPage() {
                                 className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition-all ${
                                   isSelected
                                     ? n.badge
-                                    : "text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+                                    : "text-[#5C5A54] hover:text-[#141413] dark:hover:text-[#F2EFE9]"
                                 }`}
                               >
                                 {n.label} {count > 0 ? `(${count})` : ""}
@@ -651,7 +651,7 @@ export default function AdminPricingPage() {
                             );
                           })}
                         </div>
-                        <span className="text-[11px] text-slate-400">
+                        <span className="text-[11px] text-[#5C5A54]">
                           {curNet} Rates
                         </span>
                       </div>
@@ -659,7 +659,7 @@ export default function AdminPricingPage() {
                       {/* Tiers for the selected network */}
                       <div className="mt-3">
                         {netTiers.length === 0 ? (
-                          <p className="py-4 text-center text-xs text-slate-400">
+                          <p className="py-4 text-center text-xs text-[#5C5A54]">
                             No distinct tiers set for {curNet} (falls back to default package retail).
                           </p>
                         ) : (
@@ -667,10 +667,10 @@ export default function AdminPricingPage() {
                             {netTiers.map((t) => (
                               <div
                                 key={`${t.gbAmount}-${t.priceGHS}`}
-                                className="rounded-xl bg-slate-50 px-2.5 py-2 text-center dark:bg-slate-800/80 border border-slate-100 dark:border-slate-800"
+                                className="rounded-lg bg-[#F6F4EF] px-2.5 py-2 text-center dark:bg-[#22221E] border border-[#DFDBD2] dark:border-[#2E2D28]"
                               >
-                                <p className="font-semibold text-slate-900 dark:text-white">{t.gbAmount}GB</p>
-                                <p className="text-slate-500 dark:text-slate-400">{formatGHS(t.priceGHS)}</p>
+                                <p className="font-semibold text-[#141413] dark:text-white">{t.gbAmount}GB</p>
+                                <p className="text-[#5C5A54] dark:text-[#9A968C]">{formatGHS(t.priceGHS)}</p>
                               </div>
                             ))}
                           </div>
@@ -700,14 +700,14 @@ export default function AdminPricingPage() {
         title={editingPackage ? `Edit Price: ${editingPackage.network} ${editingPackage.gbAmount}GB` : "Edit Price"}
       >
         <div className="space-y-4 text-sm">
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-[#5C5A54]">
             Update the retail price for <strong>{editingPackage?.name}</strong>. This rate applies to all users on standard retail pricing.
           </p>
 
           <div className="space-y-1.5">
             <Label>Retail Price (GH₵)</Label>
             <div className="relative">
-              <span className="pointer-events-none absolute left-3 top-2.5 text-xs font-semibold text-slate-400">
+              <span className="pointer-events-none absolute left-3 top-2.5 text-xs font-semibold text-[#5C5A54]">
                 GH₵
               </span>
               <Input

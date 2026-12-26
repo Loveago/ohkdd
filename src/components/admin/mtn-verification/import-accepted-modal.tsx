@@ -237,7 +237,7 @@ export function ImportAcceptedModal({
               className={`flex flex-col items-center justify-center rounded-lg border-2 border-dashed p-8 text-center cursor-pointer transition ${
                 dragActive
                   ? "border-brand-500 bg-brand-50/50 dark:bg-brand-500/10"
-                  : "border-slate-200 hover:border-slate-300 dark:border-slate-800 dark:hover:border-slate-700"
+                  : "border-[#DFDBD2] hover:border-[#DFDBD2] dark:border-[#2E2D28] dark:hover:border-[#2E2D28]"
               }`}
             >
               <input
@@ -252,23 +252,23 @@ export function ImportAcceptedModal({
               <div className="rounded-full bg-brand-50 p-3 text-brand-600 dark:bg-brand-500/10 dark:text-brand-400">
                 <UploadCloud className="h-6 w-6" />
               </div>
-              <p className="mt-3 text-sm font-semibold text-slate-800 dark:text-slate-200">
+              <p className="mt-3 text-sm font-semibold text-[#141413] dark:text-[#F2EFE9]">
                 Drag &amp; drop your file here, or click to browse
               </p>
-              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+              <p className="mt-1 text-xs text-[#5C5A54] dark:text-[#9A968C]">
                 Supported: TXT (1 number per line) or CSV (max 250MB, handles 100k+ to millions of numbers)
               </p>
             </div>
 
-            <label className="flex items-center gap-2 cursor-pointer text-xs text-slate-600 dark:text-slate-300 select-none">
+            <label className="flex items-center gap-2 cursor-pointer text-xs text-[#5C5A54] dark:text-[#D4CFC5] select-none">
               <input
                 type="checkbox"
                 checked={directImport}
                 onChange={(e) => setDirectImport(e.target.checked)}
-                className="rounded border-slate-300 text-brand-600 focus:ring-brand-500 h-3.5 w-3.5"
+                className="rounded border-[#DFDBD2] text-brand-600 focus:ring-brand-500 h-3.5 w-3.5"
               />
               <span className="flex items-center gap-1 font-medium">
-                <Zap className="h-3.5 w-3.5 text-amber-500" />
+                <Zap className="h-3.5 w-3.5 text-[#8F6700]" />
                 Fast 1-Step Ingestion (Skip preview, import directly into database)
               </span>
             </label>
@@ -278,12 +278,12 @@ export function ImportAcceptedModal({
         {(loading || importing) && (
           <div className="flex flex-col items-center justify-center py-12 gap-3 text-center">
             <Spinner className="h-8 w-8 text-brand-600" />
-            <p className="text-sm font-medium text-slate-800 dark:text-slate-200">
+            <p className="text-sm font-medium text-[#141413] dark:text-[#F2EFE9]">
               {importing
                 ? "Writing numbers into database at high speed..."
                 : `Parsing & validating phone numbers in ${file?.name}...`}
             </p>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-[#5C5A54] dark:text-[#9A968C]">
               {file ? `${(file.size / (1024 * 1024)).toFixed(1)} MB file` : ""}
             </p>
           </div>
@@ -291,10 +291,10 @@ export function ImportAcceptedModal({
 
         {preview && !loading && !importing && (
           <div className="space-y-4">
-            <div className="flex items-center justify-between rounded-xl bg-slate-50 p-3 dark:bg-slate-800/50">
+            <div className="flex items-center justify-between rounded-lg bg-[#F6F4EF] p-3 dark:bg-[#22221E]">
               <div className="flex items-center gap-2">
-                <FileText className="h-4 w-4 text-slate-500" />
-                <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                <FileText className="h-4 w-4 text-[#5C5A54]" />
+                <span className="text-xs font-semibold text-[#141413] dark:text-[#D4CFC5]">
                   {preview.filename}
                 </span>
               </div>
@@ -313,7 +313,7 @@ export function ImportAcceptedModal({
 
             {/* Ported Numbers Notification Banner */}
             {typeof preview.portedCount === "number" && preview.portedCount > 0 && (
-              <div className="rounded-xl border border-brand-200 bg-brand-50/80 p-3.5 text-xs text-brand-950 dark:border-brand-900/50 dark:bg-brand-950/30 dark:text-brand-200">
+              <div className="rounded-lg border border-brand-200 bg-brand-50/80 p-3.5 text-xs text-brand-950 dark:border-brand-900/50 dark:bg-brand-950/30 dark:text-brand-200">
                 <div className="flex items-start gap-2.5">
                   <Zap className="h-4 w-4 mt-0.5 text-brand-600 dark:text-brand-400 shrink-0" />
                   <div className="space-y-1">
@@ -347,14 +347,14 @@ export function ImportAcceptedModal({
             )}
 
             {/* Validation Breakdown */}
-            <div className="rounded-xl border border-slate-100 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+            <div className="rounded-lg border border-[#DFDBD2] bg-white p-4 shadow-sm dark:border-[#2E2D28] dark:bg-[#181815]">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-[#5C5A54]">
                 Import Preview Results
               </h3>
               <div className="mt-3 grid grid-cols-2 gap-2 text-xs sm:grid-cols-5">
-                <div className="rounded-lg bg-slate-50 p-2.5 dark:bg-slate-800/50">
-                  <p className="text-slate-500">Total Rows</p>
-                  <p className="mt-0.5 text-base font-bold text-slate-800 dark:text-white">
+                <div className="rounded-lg bg-[#F6F4EF] p-2.5 dark:bg-[#22221E]">
+                  <p className="text-[#5C5A54]">Total Rows</p>
+                  <p className="mt-0.5 text-base font-bold text-[#141413] dark:text-white">
                     {preview.totalRows.toLocaleString()}
                   </p>
                 </div>
@@ -373,24 +373,24 @@ export function ImportAcceptedModal({
                   </p>
                 </div>
 
-                <div className="rounded-lg bg-amber-50 p-2.5 dark:bg-amber-500/10">
-                  <p className="text-amber-700 dark:text-amber-400 font-medium">Already Accepted</p>
-                  <p className="mt-0.5 text-base font-bold text-amber-700 dark:text-amber-300">
+                <div className="rounded-lg bg-[#B8860B]/10 p-2.5 dark:bg-[#B8860B]/15">
+                  <p className="text-[#7A5900] dark:text-[#E5B842] font-medium">Already Accepted</p>
+                  <p className="mt-0.5 text-base font-bold text-[#7A5900] dark:text-[#E5B842]">
                     {preview.alreadyAcceptedCount.toLocaleString()}
                   </p>
                 </div>
 
-                <div className="rounded-lg bg-red-50 p-2.5 dark:bg-red-500/10">
-                  <p className="text-red-700 dark:text-red-400 font-medium">Duplicates / Invalid</p>
-                  <p className="mt-0.5 text-base font-bold text-red-700 dark:text-red-300">
+                <div className="rounded-lg bg-[#B3261E]/10 p-2.5 dark:bg-[#B3261E]/20">
+                  <p className="text-[#B3261E] dark:text-[#E05A4F] font-medium">Duplicates / Invalid</p>
+                  <p className="mt-0.5 text-base font-bold text-[#B3261E] dark:text-[#E05A4F]">
                     {(preview.duplicateCount + preview.invalidCount).toLocaleString()}
                   </p>
                 </div>
               </div>
 
               {(preview.duplicateCount > 0 || preview.alreadyAcceptedCount > 0 || preview.invalidCount > 0) && (
-                <div className="mt-3 flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800">
-                  <div className="flex items-center gap-1.5 text-xs text-amber-600 dark:text-amber-400">
+                <div className="mt-3 flex items-center justify-between pt-2 border-t border-[#DFDBD2] dark:border-[#2E2D28]">
+                  <div className="flex items-center gap-1.5 text-xs text-[#8F6700] dark:text-[#E5B842]">
                     <AlertTriangle className="h-3.5 w-3.5" />
                     <span>
                       {preview.invalidCount.toLocaleString()} invalid, {preview.duplicateCount.toLocaleString()} duplicates, {preview.alreadyAcceptedCount.toLocaleString()} already verified

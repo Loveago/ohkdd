@@ -114,7 +114,7 @@ export default function AdminAfaPage() {
       {/* Admin AFA Settings Card */}
       <form
         onSubmit={saveAfaSettings}
-        className="rounded-xl border border-[#DFDBD2] dark:border-[#2E2D28] bg-white dark:bg-[#181815] p-5 space-y-4"
+        className="rounded-lg border border-[#DFDBD2] dark:border-[#2E2D28] bg-white dark:bg-[#181815] p-5 space-y-4"
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-2.5">
@@ -135,7 +135,7 @@ export default function AdminAfaPage() {
             aria-checked={afaEnabled}
             onClick={() => setAfaEnabled((v) => !v)}
             className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${
-              afaEnabled ? "bg-[#C84B2A]" : "bg-slate-300 dark:bg-slate-700"
+              afaEnabled ? "bg-[#C84B2A]" : "bg-[#DFDBD2] dark:bg-[#2E2D28]"
             }`}
           >
             <span
@@ -175,7 +175,7 @@ export default function AdminAfaPage() {
       </form>
 
       {/* Filter & Table */}
-      <div className="rounded-xl border border-[#DFDBD2] dark:border-[#2E2D28] bg-white dark:bg-[#181815] overflow-hidden">
+      <div className="rounded-lg border border-[#DFDBD2] dark:border-[#2E2D28] bg-white dark:bg-[#181815] overflow-hidden">
         <div className="px-4 py-3 border-b border-[#DFDBD2] dark:border-[#2E2D28] flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-1.5">
             {["ALL", "PENDING", "PROCESSING", "COMPLETED", "FAILED", "CANCELLED", "REFUNDED"].map((st) => (

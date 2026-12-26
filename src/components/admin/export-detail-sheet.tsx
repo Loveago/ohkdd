@@ -176,37 +176,37 @@ export function ExportDetailSheet({
           </div>
         ) : (
           <div className="space-y-5">
-            <div className="grid grid-cols-2 gap-3 rounded-xl border border-slate-100 p-4 text-sm dark:border-white/5 sm:grid-cols-4">
+            <div className="grid grid-cols-2 gap-3 rounded-lg border border-[#DFDBD2] p-4 text-sm dark:border-[#2E2D28] sm:grid-cols-4">
               <div>
-                <p className="text-xs text-slate-400">Status</p>
+                <p className="text-xs text-[#5C5A54]">Status</p>
                 <div className="mt-1"><BatchStatusBadge status={e.status} /></div>
               </div>
               <div>
-                <p className="text-xs text-slate-400">Recipients</p>
+                <p className="text-xs text-[#5C5A54]">Recipients</p>
                 <p className="mt-1 font-semibold">{detail.stats.total || e.totalRecipients}</p>
               </div>
               <div>
-                <p className="text-xs text-slate-400">Total GB</p>
+                <p className="text-xs text-[#5C5A54]">Total GB</p>
                 <p className="mt-1 font-semibold">{e.totalGb} GB</p>
               </div>
               <div>
-                <p className="text-xs text-slate-400">Value</p>
+                <p className="text-xs text-[#5C5A54]">Value</p>
                 <p className="mt-1 font-semibold">{formatGHS(e.totalAmount)}</p>
               </div>
               <div className="col-span-2 sm:col-span-4">
-                <p className="text-xs text-slate-400">File</p>
+                <p className="text-xs text-[#5C5A54]">File</p>
                 <p className="mt-1 truncate font-mono text-xs font-medium">{e.fileName}</p>
               </div>
               {e.note && (
                 <div className="col-span-2 sm:col-span-4">
-                  <p className="text-xs text-slate-400">Note</p>
+                  <p className="text-xs text-[#5C5A54]">Note</p>
                   <p className="mt-1 text-xs">{e.note}</p>
                 </div>
               )}
               <div className="col-span-2 sm:col-span-4">
                 <div className="flex items-center gap-2">
                   <ProgressBar value={detail.stats.completed + detail.stats.cancelled} total={detail.stats.total} />
-                  <span className="text-xs font-semibold text-slate-500">{detail.progress}%</span>
+                  <span className="text-xs font-semibold text-[#5C5A54]">{detail.progress}%</span>
                 </div>
               </div>
             </div>
@@ -227,16 +227,16 @@ export function ExportDetailSheet({
                   variant="outline"
                   disabled={busy || scopeIds(a.action).length === 0}
                   onClick={() => setConfirm(a)}
-                  className={a.destructive ? "text-red-600 dark:text-red-400" : undefined}
+                  className={a.destructive ? "text-[#B3261E] dark:text-[#E05A4F]" : undefined}
                 >
                   {a.label}
                 </Button>
               ))}
             </div>
 
-            <div className="rounded-xl border border-slate-100 dark:border-white/5">
-              <div className="flex items-center justify-between border-b border-slate-100 px-4 py-2.5 text-xs dark:border-white/5">
-                <span className="font-semibold text-slate-500">
+            <div className="rounded-lg border border-[#DFDBD2] dark:border-[#2E2D28]">
+              <div className="flex items-center justify-between border-b border-[#DFDBD2] px-4 py-2.5 text-xs dark:border-[#2E2D28]">
+                <span className="font-semibold text-[#5C5A54]">
                   Recipients {selected.size > 0 && `· ${selected.size} selected`}
                 </span>
                 <button
@@ -253,7 +253,7 @@ export function ExportDetailSheet({
               <div className="max-h-80 overflow-y-auto">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="border-b border-slate-100 text-left text-xs text-slate-500 dark:border-white/5">
+                    <tr className="border-b border-[#DFDBD2] text-left text-xs text-[#5C5A54] dark:border-[#2E2D28]">
                       <th className="px-3 py-2">
                         <input
                           type="checkbox"
@@ -273,9 +273,9 @@ export function ExportDetailSheet({
                       <th className="hidden px-3 py-2 font-medium sm:table-cell">Batch</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-white/5">
+                  <tbody className="divide-y divide-[#DFDBD2] dark:divide-[#2E2D28]">
                     {detail.orders.map((o) => (
-                      <tr key={o.id} className="hover:bg-slate-50 dark:hover:bg-white/[0.03]">
+                      <tr key={o.id} className="hover:bg-[#F6F4EF] dark:hover:bg-white/[0.03]">
                         <td className="px-3 py-2">
                           <input type="checkbox" checked={selected.has(o.id)} onChange={() => toggleOne(o.id)} />
                         </td>
@@ -286,12 +286,12 @@ export function ExportDetailSheet({
                         <td className="px-3 py-2">
                           <StatusBadge status={o.status} />
                           {o.failureReason && (
-                            <p className="mt-0.5 max-w-[180px] truncate text-[11px] text-red-500" title={o.failureReason}>
+                            <p className="mt-0.5 max-w-[180px] truncate text-[11px] text-[#B3261E]" title={o.failureReason}>
                               {o.failureReason}
                             </p>
                           )}
                         </td>
-                        <td className="hidden px-3 py-2 font-mono text-xs text-slate-500 sm:table-cell">
+                        <td className="hidden px-3 py-2 font-mono text-xs text-[#5C5A54] sm:table-cell">
                           {o.batch?.batchCode ?? "—"}
                         </td>
                       </tr>
@@ -302,7 +302,7 @@ export function ExportDetailSheet({
             </div>
 
             {detail.exportBatch.admin && (
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-[#5C5A54]">
                 Exported by {detail.exportBatch.admin.name || detail.exportBatch.admin.email} ·{" "}
                 {formatDateTime(detail.exportBatch.createdAt)}
               </p>

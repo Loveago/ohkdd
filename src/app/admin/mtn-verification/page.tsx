@@ -525,7 +525,7 @@ export default function AdminMtnVerificationPage() {
         className={`flex items-center justify-between rounded-lg border p-4 text-sm ${
           stats.verificationEnabled
             ? "border-forest-500/30 bg-forest-500/10 text-forest-500 dark:border-forest-500/30 dark:bg-forest-500/10 dark:text-[#34966F]"
-            : "border-amber-200 bg-amber-50 text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200"
+            : "border-[#B8860B]/30 bg-[#B8860B]/10 text-[#7A5900] dark:border-[#E5B842]/30 dark:bg-[#B8860B]/15 dark:text-[#E5B842]"
         }`}
       >
         <div className="flex items-center gap-3">
@@ -597,20 +597,20 @@ export default function AdminMtnVerificationPage() {
 
       {/* Main Tabs */}
       <div className="space-y-4">
-        <div className="flex border-b border-slate-200 dark:border-slate-800">
+        <div className="flex border-b border-[#DFDBD2] dark:border-[#2E2D28]">
           <button
             type="button"
             onClick={() => setTab("requests")}
             className={`flex items-center gap-2 border-b-2 px-4 py-2.5 text-xs font-semibold transition ${
               activeTab === "requests"
                 ? "border-brand-600 text-brand-600 dark:border-brand-400 dark:text-brand-400"
-                : "border-transparent text-slate-500 hover:text-slate-800 dark:text-slate-400"
+                : "border-transparent text-[#5C5A54] hover:text-[#141413] dark:text-[#9A968C]"
             }`}
           >
             <Clock className="h-4 w-4" />
             Verification Requests
             {stats.pending > 0 && (
-              <span className="rounded-full bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">
+              <span className="rounded-full bg-[#B8860B]/10 px-1.5 py-0.5 text-[10px] font-bold text-[#7A5900] dark:bg-[#B8860B]/15 dark:text-[#E5B842]">
                 {stats.pending}
               </span>
             )}
@@ -622,12 +622,12 @@ export default function AdminMtnVerificationPage() {
             className={`flex items-center gap-2 border-b-2 px-4 py-2.5 text-xs font-semibold transition ${
               activeTab === "accepted"
                 ? "border-brand-600 text-brand-600 dark:border-brand-400 dark:text-brand-400"
-                : "border-transparent text-slate-500 hover:text-slate-800 dark:text-slate-400"
+                : "border-transparent text-[#5C5A54] hover:text-[#141413] dark:text-[#9A968C]"
             }`}
           >
             <CheckCircle2 className="h-4 w-4" />
             Accepted Numbers
-            <span className="rounded-full bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+            <span className="rounded-full bg-[#EDEAE2] px-1.5 py-0.5 text-[10px] font-bold text-[#141413] dark:bg-[#22221E] dark:text-[#D4CFC5]">
               {stats.accepted}
             </span>
           </button>
@@ -638,7 +638,7 @@ export default function AdminMtnVerificationPage() {
             className={`flex items-center gap-2 border-b-2 px-4 py-2.5 text-xs font-semibold transition ${
               activeTab === "batches"
                 ? "border-brand-600 text-brand-600 dark:border-brand-400 dark:text-brand-400"
-                : "border-transparent text-slate-500 hover:text-slate-800 dark:text-slate-400"
+                : "border-transparent text-[#5C5A54] hover:text-[#141413] dark:text-[#9A968C]"
             }`}
           >
             <Layers className="h-4 w-4" />
@@ -651,13 +651,13 @@ export default function AdminMtnVerificationPage() {
             className={`flex items-center gap-2 border-b-2 px-4 py-2.5 text-xs font-semibold transition ${
               activeTab === "blocked"
                 ? "border-brand-600 text-brand-600 dark:border-brand-400 dark:text-brand-400"
-                : "border-transparent text-slate-500 hover:text-slate-800 dark:text-slate-400"
+                : "border-transparent text-[#5C5A54] hover:text-[#141413] dark:text-[#9A968C]"
             }`}
           >
             <Ban className="h-4 w-4" />
             Blocked / Unverified
             {stats.blocked > 0 && (
-              <span className="rounded-full bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+              <span className="rounded-full bg-[#EDEAE2] px-1.5 py-0.5 text-[10px] font-bold text-[#141413] dark:bg-[#22221E] dark:text-[#D4CFC5]">
                 {stats.blocked}
               </span>
             )}
@@ -670,20 +670,20 @@ export default function AdminMtnVerificationPage() {
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex flex-wrap items-center gap-2">
                 <div className="relative">
-                  <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+                  <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#5C5A54]" />
                   <input
                     type="text"
                     placeholder="Search number, user..."
                     value={reqSearch}
                     onChange={(e) => setReqSearch(e.target.value)}
-                    className="h-8.5 w-56 rounded-xl border border-slate-200 bg-white pl-8 pr-3 text-xs text-slate-900 placeholder:text-slate-400 shadow-sm focus:border-brand-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-500"
+                    className="h-8.5 w-56 rounded-lg border border-[#DFDBD2] bg-white pl-8 pr-3 text-xs text-[#141413] placeholder:text-[#5C5A54]/70 shadow-sm focus:border-brand-500 focus:outline-none dark:border-[#2E2D28] dark:bg-[#181815] dark:text-[#F2EFE9] dark:placeholder:text-[#9A968C]/60"
                   />
                 </div>
 
                 <select
                   value={reqStatus}
                   onChange={(e) => setReqStatus(e.target.value)}
-                  className="h-8.5 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-900 shadow-sm focus:border-brand-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100"
+                  className="h-8.5 rounded-lg border border-[#DFDBD2] bg-white px-3 text-xs font-semibold text-[#141413] shadow-sm focus:border-brand-500 focus:outline-none dark:border-[#2E2D28] dark:bg-[#181815] dark:text-[#F2EFE9]"
                 >
                   <option value="ALL">All Statuses</option>
                   <option value="SUBMITTED">Submitted (Pending)</option>
@@ -718,7 +718,7 @@ export default function AdminMtnVerificationPage() {
                       size="sm"
                       variant="outline"
                       onClick={() => handleBulkReqAction("REJECT")}
-                      className="h-8.5 text-xs text-red-600 border-red-200 hover:bg-red-50 hover:border-red-300 dark:text-red-400 dark:border-red-900 dark:hover:bg-red-950/30"
+                      className="h-8.5 text-xs text-[#B3261E] border-[#B3261E]/30 hover:bg-[#B3261E]/10 hover:border-[#B3261E]/30 dark:text-[#E05A4F] dark:border-[#E05A4F]/30 dark:hover:bg-[#B3261E]/20"
                     >
                       <XCircle className="h-3.5 w-3.5 mr-1" />
                       Reject ({selectedReqIds.size})
@@ -747,16 +747,16 @@ export default function AdminMtnVerificationPage() {
                 icon={Clock}
               />
             ) : (
-              <div className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+              <div className="overflow-hidden rounded-lg border border-[#DFDBD2] bg-white shadow-sm dark:border-[#2E2D28] dark:bg-[#181815]">
                 <table className="w-full text-left text-xs">
-                  <thead className="border-b border-slate-100 bg-slate-50/75 text-slate-500 dark:border-slate-800 dark:bg-slate-800/50">
+                  <thead className="border-b border-[#DFDBD2] bg-[#F6F4EF] text-[#5C5A54] dark:border-[#2E2D28] dark:bg-[#22221E]">
                     <tr>
                       <th className="w-10 px-3 py-3">
                         <button type="button" onClick={toggleAllReqs}>
                           {selectedReqIds.size === requests.length ? (
                             <CheckSquare className="h-4 w-4 text-brand-600" />
                           ) : (
-                            <Square className="h-4 w-4 text-slate-400" />
+                            <Square className="h-4 w-4 text-[#5C5A54]" />
                           )}
                         </button>
                       </th>
@@ -768,17 +768,17 @@ export default function AdminMtnVerificationPage() {
                       <th className="px-3 py-3 font-semibold text-right">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tbody className="divide-y divide-[#DFDBD2] dark:divide-[#2E2D28]">
                     {requests.map((r) => {
                       const isSelected = selectedReqIds.has(r.id);
                       return (
-                        <tr key={r.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30">
+                        <tr key={r.id} className="hover:bg-[#F6F4EF] dark:hover:bg-[#22221E]">
                           <td className="px-3 py-2.5">
                             <button type="button" onClick={() => toggleReqSelect(r.id)}>
                               {isSelected ? (
                                 <CheckSquare className="h-4 w-4 text-brand-600" />
                               ) : (
-                                <Square className="h-4 w-4 text-slate-400" />
+                                <Square className="h-4 w-4 text-[#5C5A54]" />
                               )}
                             </button>
                           </td>
@@ -799,10 +799,10 @@ export default function AdminMtnVerificationPage() {
                             </div>
                           </td>
                           <td className="px-3 py-2.5">
-                            <div className="font-medium text-slate-800 dark:text-slate-200">
+                            <div className="font-medium text-[#141413] dark:text-[#F2EFE9]">
                               {r.user?.name ?? "User"}
                             </div>
-                            <div className="text-[11px] text-slate-400">{r.user?.email}</div>
+                            <div className="text-[11px] text-[#5C5A54]">{r.user?.email}</div>
                           </td>
                           <td className="px-3 py-2.5">
                             <span
@@ -812,19 +812,19 @@ export default function AdminMtnVerificationPage() {
                                   : r.status === "PROCESSING"
                                   ? "bg-brand-50 text-brand-700 dark:bg-brand-500/10 dark:text-brand-400"
                                   : r.status === "REJECTED"
-                                  ? "bg-red-50 text-red-700 dark:bg-red-500/10 dark:text-red-400"
-                                  : "bg-amber-50 text-amber-700 dark:bg-amber-500/10 dark:text-amber-400"
+                                  ? "bg-[#B3261E]/10 text-[#B3261E] dark:bg-[#B3261E]/20 dark:text-[#E05A4F]"
+                                  : "bg-[#B8860B]/10 text-[#7A5900] dark:bg-[#B8860B]/15 dark:text-[#E5B842]"
                               }`}
                             >
                               {r.status}
                             </span>
                           </td>
-                          <td className="px-3 py-2.5 text-slate-500">
+                          <td className="px-3 py-2.5 text-[#5C5A54]">
                             {formatDateTime(r.submittedAt || r.createdAt)}
                           </td>
-                          <td className="px-3 py-2.5 font-mono text-[11px] text-slate-500">
+                          <td className="px-3 py-2.5 font-mono text-[11px] text-[#5C5A54]">
                             {r.batch?.batchReference ? (
-                              <span className="rounded bg-slate-100 px-1.5 py-0.5 dark:bg-slate-800">
+                              <span className="rounded bg-[#EDEAE2] px-1.5 py-0.5 dark:bg-[#22221E]">
                                 {r.batch.batchReference}
                               </span>
                             ) : (
@@ -836,7 +836,7 @@ export default function AdminMtnVerificationPage() {
                               <Button
                                 variant="ghost"
                                 size="sm"
-                                className="h-7 text-xs text-slate-600 hover:text-slate-900 dark:text-slate-300"
+                                className="h-7 text-xs text-[#5C5A54] hover:text-[#141413] dark:text-[#D4CFC5]"
                                 onClick={() => openNumberDetails(r.number)}
                               >
                                 View
@@ -854,7 +854,7 @@ export default function AdminMtnVerificationPage() {
                                   <Button
                                     variant="ghost"
                                     size="sm"
-                                    className="h-7 text-xs text-red-600 hover:text-red-700"
+                                    className="h-7 text-xs text-[#B3261E] hover:text-[#B3261E]"
                                     onClick={() => handleSingleReqAction(r.id, "REJECT")}
                                   >
                                     Reject
@@ -873,7 +873,7 @@ export default function AdminMtnVerificationPage() {
 
             {/* Requests Pagination */}
             {reqTotal > 20 && (
-              <div className="flex items-center justify-between text-xs text-slate-500 pt-2">
+              <div className="flex items-center justify-between text-xs text-[#5C5A54] pt-2">
                 <span>
                   Showing {(reqPage - 1) * 20 + 1} to {Math.min(reqPage * 20, reqTotal)} of {reqTotal} requests
                 </span>
@@ -906,20 +906,20 @@ export default function AdminMtnVerificationPage() {
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex flex-wrap items-center gap-2">
                 <div className="relative">
-                  <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+                  <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#5C5A54]" />
                   <input
                     type="text"
                     placeholder="Search accepted number..."
                     value={accSearch}
                     onChange={(e) => setAccSearch(e.target.value)}
-                    className="h-8.5 w-56 rounded-xl border border-slate-200 bg-white pl-8 pr-3 text-xs text-slate-900 placeholder:text-slate-400 shadow-sm focus:border-brand-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-500"
+                    className="h-8.5 w-56 rounded-lg border border-[#DFDBD2] bg-white pl-8 pr-3 text-xs text-[#141413] placeholder:text-[#5C5A54]/70 shadow-sm focus:border-brand-500 focus:outline-none dark:border-[#2E2D28] dark:bg-[#181815] dark:text-[#F2EFE9] dark:placeholder:text-[#9A968C]/60"
                   />
                 </div>
 
                 <select
                   value={accSource}
                   onChange={(e) => setAccSource(e.target.value)}
-                  className="h-8.5 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-900 shadow-sm focus:border-brand-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100"
+                  className="h-8.5 rounded-lg border border-[#DFDBD2] bg-white px-3 text-xs font-semibold text-[#141413] shadow-sm focus:border-brand-500 focus:outline-none dark:border-[#2E2D28] dark:bg-[#181815] dark:text-[#F2EFE9]"
                 >
                   <option value="ALL">All Sources</option>
                   <option value="MANUAL">Manual</option>
@@ -935,7 +935,7 @@ export default function AdminMtnVerificationPage() {
                   <Button
                     variant="outline"
                     size="sm"
-                    className="h-8.5 text-xs text-red-600 border-red-200 hover:bg-red-50"
+                    className="h-8.5 text-xs text-[#B3261E] border-[#B3261E]/30 hover:bg-[#B3261E]/10"
                     onClick={handleBulkDeleteAccepted}
                   >
                     <Trash2 className="h-3.5 w-3.5 mr-1" />
@@ -995,16 +995,16 @@ export default function AdminMtnVerificationPage() {
                 icon={CheckCircle2}
               />
             ) : (
-              <div className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+              <div className="overflow-hidden rounded-lg border border-[#DFDBD2] bg-white shadow-sm dark:border-[#2E2D28] dark:bg-[#181815]">
                 <table className="w-full text-left text-xs">
-                  <thead className="border-b border-slate-100 bg-slate-50/75 text-slate-500 dark:border-slate-800 dark:bg-slate-800/50">
+                  <thead className="border-b border-[#DFDBD2] bg-[#F6F4EF] text-[#5C5A54] dark:border-[#2E2D28] dark:bg-[#22221E]">
                     <tr>
                       <th className="w-10 px-3 py-3">
                         <button type="button" onClick={toggleAllAccs}>
                           {selectedAccIds.size === accepted.length ? (
                             <CheckSquare className="h-4 w-4 text-brand-600" />
                           ) : (
-                            <Square className="h-4 w-4 text-slate-400" />
+                            <Square className="h-4 w-4 text-[#5C5A54]" />
                           )}
                         </button>
                       </th>
@@ -1016,17 +1016,17 @@ export default function AdminMtnVerificationPage() {
                       <th className="px-3 py-3 font-semibold text-right">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tbody className="divide-y divide-[#DFDBD2] dark:divide-[#2E2D28]">
                     {accepted.map((a) => {
                       const isSelected = selectedAccIds.has(a.id);
                       return (
-                        <tr key={a.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30">
+                        <tr key={a.id} className="hover:bg-[#F6F4EF] dark:hover:bg-[#22221E]">
                           <td className="px-3 py-2.5">
                             <button type="button" onClick={() => toggleAccSelect(a.id)}>
                               {isSelected ? (
                                 <CheckSquare className="h-4 w-4 text-brand-600" />
                               ) : (
-                                <Square className="h-4 w-4 text-slate-400" />
+                                <Square className="h-4 w-4 text-[#5C5A54]" />
                               )}
                             </button>
                           </td>
@@ -1047,17 +1047,17 @@ export default function AdminMtnVerificationPage() {
                             </div>
                           </td>
                           <td className="px-3 py-2.5">
-                            <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[11px] font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                            <span className="rounded bg-[#EDEAE2] px-1.5 py-0.5 text-[11px] font-medium text-[#141413] dark:bg-[#22221E] dark:text-[#D4CFC5]">
                               {a.source}
                             </span>
                           </td>
-                          <td className="px-3 py-2.5 font-mono text-[11px] text-slate-500">
+                          <td className="px-3 py-2.5 font-mono text-[11px] text-[#5C5A54]">
                             {a.batch?.batchReference || "—"}
                           </td>
-                          <td className="px-3 py-2.5 text-slate-500">
+                          <td className="px-3 py-2.5 text-[#5C5A54]">
                             {formatDateTime(a.verifiedAt || a.createdAt)}
                           </td>
-                          <td className="px-3 py-2.5 text-slate-500">
+                          <td className="px-3 py-2.5 text-[#5C5A54]">
                             {a.verifiedBy || "System"}
                           </td>
                           <td className="px-3 py-2.5 text-right">
@@ -1065,7 +1065,7 @@ export default function AdminMtnVerificationPage() {
                               <Button
                                 variant="ghost"
                                 size="sm"
-                                className="h-7 text-xs text-slate-600 hover:text-slate-900 dark:text-slate-300"
+                                className="h-7 text-xs text-[#5C5A54] hover:text-[#141413] dark:text-[#D4CFC5]"
                                 onClick={() => openNumberDetails(a.number)}
                               >
                                 View
@@ -1073,7 +1073,7 @@ export default function AdminMtnVerificationPage() {
                               <Button
                                 variant="ghost"
                                 size="sm"
-                                className="h-7 text-xs text-red-600 hover:text-red-700"
+                                className="h-7 text-xs text-[#B3261E] hover:text-[#B3261E]"
                                 onClick={() => handleDeleteAccepted(a.id)}
                               >
                                 Remove
@@ -1090,7 +1090,7 @@ export default function AdminMtnVerificationPage() {
 
             {/* Pagination */}
             {accTotal > 20 && (
-              <div className="flex items-center justify-between text-xs text-slate-500 pt-2">
+              <div className="flex items-center justify-between text-xs text-[#5C5A54] pt-2">
                 <span>
                   Showing {(accPage - 1) * 20 + 1} to {Math.min(accPage * 20, accTotal)} of {accTotal} numbers
                 </span>
@@ -1123,20 +1123,20 @@ export default function AdminMtnVerificationPage() {
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex flex-wrap items-center gap-2">
                 <div className="relative">
-                  <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+                  <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#5C5A54]" />
                   <input
                     type="text"
                     placeholder="Search batch reference..."
                     value={batchSearch}
                     onChange={(e) => setBatchSearch(e.target.value)}
-                    className="h-8.5 w-56 rounded-xl border border-slate-200 bg-white pl-8 pr-3 text-xs text-slate-900 placeholder:text-slate-400 shadow-sm focus:border-brand-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-500"
+                    className="h-8.5 w-56 rounded-lg border border-[#DFDBD2] bg-white pl-8 pr-3 text-xs text-[#141413] placeholder:text-[#5C5A54]/70 shadow-sm focus:border-brand-500 focus:outline-none dark:border-[#2E2D28] dark:bg-[#181815] dark:text-[#F2EFE9] dark:placeholder:text-[#9A968C]/60"
                   />
                 </div>
 
                 <select
                   value={batchStatus}
                   onChange={(e) => setBatchStatus(e.target.value)}
-                  className="h-8.5 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-900 shadow-sm focus:border-brand-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100"
+                  className="h-8.5 rounded-lg border border-[#DFDBD2] bg-white px-3 text-xs font-semibold text-[#141413] shadow-sm focus:border-brand-500 focus:outline-none dark:border-[#2E2D28] dark:bg-[#181815] dark:text-[#F2EFE9]"
                 >
                   <option value="ALL">All Batch Statuses</option>
                   <option value="READY">Ready</option>
@@ -1148,7 +1148,7 @@ export default function AdminMtnVerificationPage() {
                 </select>
               </div>
 
-              <div className="text-xs text-slate-500">
+              <div className="text-xs text-[#5C5A54]">
                 Total Batches: {batchTotal}
               </div>
             </div>
@@ -1164,9 +1164,9 @@ export default function AdminMtnVerificationPage() {
                 icon={Layers}
               />
             ) : (
-              <div className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+              <div className="overflow-hidden rounded-lg border border-[#DFDBD2] bg-white shadow-sm dark:border-[#2E2D28] dark:bg-[#181815]">
                 <table className="w-full text-left text-xs">
-                  <thead className="border-b border-slate-100 bg-slate-50/75 text-slate-500 dark:border-slate-800 dark:bg-slate-800/50">
+                  <thead className="border-b border-[#DFDBD2] bg-[#F6F4EF] text-[#5C5A54] dark:border-[#2E2D28] dark:bg-[#22221E]">
                     <tr>
                       <th className="px-3 py-3 font-semibold">Batch Reference</th>
                       <th className="px-3 py-3 font-semibold">Total Numbers</th>
@@ -1177,13 +1177,13 @@ export default function AdminMtnVerificationPage() {
                       <th className="px-3 py-3 font-semibold text-right">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tbody className="divide-y divide-[#DFDBD2] dark:divide-[#2E2D28]">
                     {batches.map((b) => (
-                      <tr key={b.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30">
-                        <td className="px-3 py-2.5 font-mono font-semibold text-slate-900 dark:text-white">
+                      <tr key={b.id} className="hover:bg-[#F6F4EF] dark:hover:bg-[#22221E]">
+                        <td className="px-3 py-2.5 font-mono font-semibold text-[#141413] dark:text-white">
                           {b.batchReference}
                         </td>
-                        <td className="px-3 py-2.5 font-semibold text-slate-800 dark:text-slate-200">
+                        <td className="px-3 py-2.5 font-semibold text-[#141413] dark:text-[#F2EFE9]">
                           {b.totalNumbers} numbers
                         </td>
                         <td className="px-3 py-2.5">
@@ -1194,29 +1194,29 @@ export default function AdminMtnVerificationPage() {
                                 : b.status === "PARTIALLY_VERIFIED"
                                 ? "bg-brand-50 text-brand-700 dark:bg-brand-500/10 dark:text-brand-400"
                                 : b.status === "REJECTED"
-                                ? "bg-red-50 text-red-700 dark:bg-red-500/10 dark:text-red-400"
+                                ? "bg-[#B3261E]/10 text-[#B3261E] dark:bg-[#B3261E]/20 dark:text-[#E05A4F]"
                                 : b.status === "EXPORTED"
                                 ? "bg-brand-50 text-brand-700 dark:bg-brand-500/10 dark:text-brand-400"
-                                : "bg-amber-50 text-amber-700 dark:bg-amber-500/10 dark:text-amber-400"
+                                : "bg-[#B8860B]/10 text-[#7A5900] dark:bg-[#B8860B]/15 dark:text-[#E5B842]"
                             }`}
                           >
                             {b.status}
                           </span>
                         </td>
-                        <td className="px-3 py-2.5 text-xs text-slate-600 dark:text-slate-400">
+                        <td className="px-3 py-2.5 text-xs text-[#5C5A54] dark:text-[#9A968C]">
                           {b.status === "COMPLETED" || b.status === "PARTIALLY_VERIFIED" || b.status === "REJECTED" ? (
                             <span>
                               <strong className="text-forest-500">{b.verifiedCount}</strong> verified,{" "}
-                              <strong className="text-red-600">{b.rejectedCount}</strong> rejected
+                              <strong className="text-[#B3261E]">{b.rejectedCount}</strong> rejected
                             </span>
                           ) : (
                             "—"
                           )}
                         </td>
-                        <td className="px-3 py-2.5 text-slate-500">
+                        <td className="px-3 py-2.5 text-[#5C5A54]">
                           {formatDateTime(b.createdAt)}
                         </td>
-                        <td className="px-3 py-2.5 text-slate-500">
+                        <td className="px-3 py-2.5 text-[#5C5A54]">
                           {b.exportedAt ? formatDateTime(b.exportedAt) : "Not yet"}
                         </td>
                         <td className="px-3 py-2.5 text-right">
@@ -1279,7 +1279,7 @@ export default function AdminMtnVerificationPage() {
 
             {/* Pagination */}
             {batchTotal > 20 && (
-              <div className="flex items-center justify-between text-xs text-slate-500 pt-2">
+              <div className="flex items-center justify-between text-xs text-[#5C5A54] pt-2">
                 <span>
                   Showing {(batchPage - 1) * 20 + 1} to {Math.min(batchPage * 20, batchTotal)} of {batchTotal} batches
                 </span>
@@ -1309,10 +1309,10 @@ export default function AdminMtnVerificationPage() {
         {/* TAB 4: BLOCKED / UNVERIFIED */}
         {activeTab === "blocked" && (
           <div className="space-y-4">
-            <div className="rounded-lg border border-slate-200 bg-slate-50 p-4 text-xs text-slate-600 dark:border-slate-800 dark:bg-slate-800/40 dark:text-slate-300 flex items-start gap-3">
-              <Info className="h-4 w-4 shrink-0 text-slate-500 mt-0.5" />
+            <div className="rounded-lg border border-[#DFDBD2] bg-[#F6F4EF] p-4 text-xs text-[#5C5A54] dark:border-[#2E2D28] dark:bg-[#22221E] dark:text-[#D4CFC5] flex items-start gap-3">
+              <Info className="h-4 w-4 shrink-0 text-[#5C5A54] mt-0.5" />
               <div>
-                <p className="font-semibold text-slate-800 dark:text-slate-200">
+                <p className="font-semibold text-[#141413] dark:text-[#F2EFE9]">
                   About Blocked / Unverified MTN Numbers (§13, §14)
                 </p>
                 <p className="mt-0.5">
@@ -1324,20 +1324,20 @@ export default function AdminMtnVerificationPage() {
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex flex-wrap items-center gap-2">
                 <div className="relative">
-                  <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+                  <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#5C5A54]" />
                   <input
                     type="text"
                     placeholder="Search number..."
                     value={blockSearch}
                     onChange={(e) => setBlockSearch(e.target.value)}
-                    className="h-8.5 w-56 rounded-xl border border-slate-200 bg-white pl-8 pr-3 text-xs text-slate-900 placeholder:text-slate-400 shadow-sm focus:border-brand-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-500"
+                    className="h-8.5 w-56 rounded-lg border border-[#DFDBD2] bg-white pl-8 pr-3 text-xs text-[#141413] placeholder:text-[#5C5A54]/70 shadow-sm focus:border-brand-500 focus:outline-none dark:border-[#2E2D28] dark:bg-[#181815] dark:text-[#F2EFE9] dark:placeholder:text-[#9A968C]/60"
                   />
                 </div>
 
                 <select
                   value={blockStatus}
                   onChange={(e) => setBlockStatus(e.target.value)}
-                  className="h-8.5 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-900 shadow-sm focus:border-brand-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100"
+                  className="h-8.5 rounded-lg border border-[#DFDBD2] bg-white px-3 text-xs font-semibold text-[#141413] shadow-sm focus:border-brand-500 focus:outline-none dark:border-[#2E2D28] dark:bg-[#181815] dark:text-[#F2EFE9]"
                 >
                   <option value="ALL">All Statuses</option>
                   <option value="UNVERIFIED">Unverified</option>
@@ -1380,7 +1380,7 @@ export default function AdminMtnVerificationPage() {
                   Export TXT{selectedBlockedIds.size > 0 ? ` (${selectedBlockedIds.size})` : ""}
                 </Button>
 
-                <div className="text-xs text-slate-500">
+                <div className="text-xs text-[#5C5A54]">
                   Total: {blockTotal}
                 </div>
               </div>
@@ -1397,16 +1397,16 @@ export default function AdminMtnVerificationPage() {
                 icon={Ban}
               />
             ) : (
-              <div className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+              <div className="overflow-hidden rounded-lg border border-[#DFDBD2] bg-white shadow-sm dark:border-[#2E2D28] dark:bg-[#181815]">
                 <table className="w-full text-left text-xs">
-                  <thead className="border-b border-slate-100 bg-slate-50/75 text-slate-500 dark:border-slate-800 dark:bg-slate-800/50">
+                  <thead className="border-b border-[#DFDBD2] bg-[#F6F4EF] text-[#5C5A54] dark:border-[#2E2D28] dark:bg-[#22221E]">
                     <tr>
                       <th className="w-10 px-3 py-3">
                         <button type="button" onClick={toggleAllBlocked}>
                           {selectedBlockedIds.size === blocked.length && blocked.length > 0 ? (
                             <CheckSquare className="h-4 w-4 text-brand-600" />
                           ) : (
-                            <Square className="h-4 w-4 text-slate-400" />
+                            <Square className="h-4 w-4 text-[#5C5A54]" />
                           )}
                         </button>
                       </th>
@@ -1419,17 +1419,17 @@ export default function AdminMtnVerificationPage() {
                       <th className="px-3 py-3 font-semibold text-right">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tbody className="divide-y divide-[#DFDBD2] dark:divide-[#2E2D28]">
                     {blocked.map((b) => {
                       const isSelected = selectedBlockedIds.has(b.id);
                       return (
-                        <tr key={b.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30">
+                        <tr key={b.id} className="hover:bg-[#F6F4EF] dark:hover:bg-[#22221E]">
                           <td className="px-3 py-2.5">
                             <button type="button" onClick={() => toggleBlockedSelect(b.id)}>
                               {isSelected ? (
                                 <CheckSquare className="h-4 w-4 text-brand-600" />
                               ) : (
-                                <Square className="h-4 w-4 text-slate-400" />
+                                <Square className="h-4 w-4 text-[#5C5A54]" />
                               )}
                             </button>
                           </td>
@@ -1443,18 +1443,18 @@ export default function AdminMtnVerificationPage() {
                             </button>
                           </td>
                           <td className="px-3 py-2.5">
-                            <div className="font-medium text-slate-800 dark:text-slate-200">
+                            <div className="font-medium text-[#141413] dark:text-[#F2EFE9]">
                               {b.user?.name ?? "Guest / User"}
                             </div>
-                            <div className="text-[11px] text-slate-400">{b.user?.email}</div>
+                            <div className="text-[11px] text-[#5C5A54]">{b.user?.email}</div>
                           </td>
-                          <td className="px-3 py-2.5 text-right font-semibold text-slate-800 dark:text-slate-200">
+                          <td className="px-3 py-2.5 text-right font-semibold text-[#141413] dark:text-[#F2EFE9]">
                             {b.orderCount}
                           </td>
-                          <td className="px-3 py-2.5 text-slate-500">
+                          <td className="px-3 py-2.5 text-[#5C5A54]">
                             {formatDateTime(b.firstSeenAt)}
                           </td>
-                          <td className="px-3 py-2.5 text-slate-500">
+                          <td className="px-3 py-2.5 text-[#5C5A54]">
                             {formatDateTime(b.lastSeenAt)}
                           </td>
                           <td className="px-3 py-2.5">
@@ -1463,10 +1463,10 @@ export default function AdminMtnVerificationPage() {
                                 b.status === "ACCEPTED"
                                   ? "bg-forest-500/10 text-forest-500 dark:bg-forest-500/10 dark:text-[#34966F]"
                                   : b.status === "REJECTED"
-                                  ? "bg-red-50 text-red-700 dark:bg-red-500/10 dark:text-red-400"
+                                  ? "bg-[#B3261E]/10 text-[#B3261E] dark:bg-[#B3261E]/20 dark:text-[#E05A4F]"
                                   : b.status === "SUBMITTED" || b.status === "PROCESSING"
                                   ? "bg-brand-50 text-brand-700 dark:bg-brand-500/10 dark:text-brand-400"
-                                  : "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                                  : "bg-[#EDEAE2] text-[#141413] dark:bg-[#22221E] dark:text-[#D4CFC5]"
                               }`}
                             >
                               {b.status}
@@ -1477,7 +1477,7 @@ export default function AdminMtnVerificationPage() {
                               <Button
                                 variant="ghost"
                                 size="sm"
-                                className="h-7 text-xs text-slate-600 hover:text-slate-900 dark:text-slate-300"
+                                className="h-7 text-xs text-[#5C5A54] hover:text-[#141413] dark:text-[#D4CFC5]"
                                 onClick={() => openNumberDetails(b.number)}
                               >
                                 View
@@ -1505,7 +1505,7 @@ export default function AdminMtnVerificationPage() {
                                   <Button
                                     variant="ghost"
                                     size="sm"
-                                    className="h-7 text-xs text-red-600"
+                                    className="h-7 text-xs text-[#B3261E]"
                                     onClick={() => handleBlockedAction(b.id, "REJECT")}
                                   >
                                     Reject
@@ -1513,7 +1513,7 @@ export default function AdminMtnVerificationPage() {
                                 </>
                               )}
                               <Link href={`/admin/orders?q=${b.number}`}>
-                                <Button variant="ghost" size="sm" className="h-7 text-xs text-slate-500">
+                                <Button variant="ghost" size="sm" className="h-7 text-xs text-[#5C5A54]">
                                   History
                                 </Button>
                               </Link>
@@ -1529,7 +1529,7 @@ export default function AdminMtnVerificationPage() {
 
             {/* Pagination */}
             {blockTotal > 20 && (
-              <div className="flex items-center justify-between text-xs text-slate-500 pt-2">
+              <div className="flex items-center justify-between text-xs text-[#5C5A54] pt-2">
                 <span>
                   Showing {(blockPage - 1) * 20 + 1} to {Math.min(blockPage * 20, blockTotal)} of {blockTotal} records
                 </span>

@@ -16,7 +16,7 @@ export function ExportButtons({
   };
   return (
     <div className="flex items-center gap-1.5">
-      <Download className="h-4 w-4 text-slate-400" />
+      <Download className="h-4 w-4 text-[#5C5A54]" />
       <Button size="sm" variant="outline" onClick={() => go("csv")}>CSV</Button>
       <Button size="sm" variant="outline" onClick={() => go("xlsx")}>Excel</Button>
       <Button size="sm" variant="outline" onClick={() => go("pdf")}>PDF</Button>

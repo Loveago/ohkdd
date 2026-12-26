@@ -184,14 +184,14 @@ export default function OrderApiLogsPage() {
                 setStatus((prev) => (prev === "FAILED" ? "ALL" : "FAILED"));
                 setPage(1);
               }}
-              className={status === "FAILED" ? "border-rose-500 bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300" : ""}
+              className={status === "FAILED" ? "border-[#B3261E]/30 bg-[#B3261E]/10 text-[#B3261E] dark:bg-[#B3261E]/20 dark:text-[#E05A4F]" : ""}
             >
               <AlertCircle className="h-3.5 w-3.5 mr-1" />
               {status === "FAILED" ? "Showing Failed Only" : "Filter Failed Only"}
             </Button>
             <Link
               href="/admin/settings?tab=provider_apis"
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 dark:border-white/10 dark:bg-white/5 dark:text-slate-200 dark:hover:bg-white/10"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#DFDBD2] bg-white px-3 text-xs font-semibold text-[#141413] shadow-sm transition hover:bg-[#F6F4EF] dark:border-[#2E2D28] dark:bg-[#22221E] dark:text-[#F2EFE9] dark:hover:bg-[#2E2D28]"
             >
               <Sliders className="h-3.5 w-3.5" />
               Provider Settings
@@ -207,66 +207,66 @@ export default function OrderApiLogsPage() {
       {/* Metrics Cards */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {/* Card 1: Total Calls */}
-        <div className="rounded-lg border border-slate-200/80 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-slate-900">
+        <div className="rounded-lg border border-[#DFDBD2] bg-white p-5 shadow-sm dark:border-[#2E2D28] dark:bg-[#181815]">
           <div className="flex items-center justify-between">
-            <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#5C5A54] dark:text-[#9A968C]">
               Total API Calls
             </p>
-            <div className="rounded-xl bg-brand-500/10 p-2 text-brand-600 dark:text-brand-400">
+            <div className="rounded-lg bg-brand-500/10 p-2 text-brand-600 dark:text-brand-400">
               <Server className="h-4 w-4" />
             </div>
           </div>
-          <p className="mt-2 font-mono text-2xl font-bold text-slate-900 dark:text-white">
+          <p className="mt-2 font-mono text-2xl font-bold text-[#141413] dark:text-white">
             {stats.total.toLocaleString()}
           </p>
-          <p className="mt-1 text-xs text-slate-500">Provider requests recorded</p>
+          <p className="mt-1 text-xs text-[#5C5A54]">Provider requests recorded</p>
         </div>
 
         {/* Card 2: Failed Calls */}
         <div className={`rounded-lg border p-5 shadow-sm ${
           stats.failed > 0
-            ? "border-rose-300 bg-rose-50/50 dark:border-rose-900/50 dark:bg-rose-950/20"
-            : "border-slate-200/80 bg-white dark:border-white/10 dark:bg-slate-900"
+            ? "border-[#B3261E]/30 bg-[#B3261E]/10 dark:border-[#E05A4F]/30 dark:bg-[#B3261E]/20"
+            : "border-[#DFDBD2] bg-white dark:border-[#2E2D28] dark:bg-[#181815]"
         }`}>
           <div className="flex items-center justify-between">
-            <p className="text-xs font-semibold uppercase tracking-wider text-rose-600 dark:text-rose-400">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#B3261E] dark:text-[#E05A4F]">
               API Errors / Failed
             </p>
-            <div className="rounded-xl bg-rose-500/10 p-2 text-rose-600 dark:text-rose-400">
+            <div className="rounded-lg bg-[#B3261E] p-2 text-[#B3261E] dark:text-[#E05A4F]">
               <AlertCircle className="h-4 w-4" />
             </div>
           </div>
-          <p className="mt-2 font-mono text-2xl font-bold text-rose-600 dark:text-rose-400">
+          <p className="mt-2 font-mono text-2xl font-bold text-[#B3261E] dark:text-[#E05A4F]">
             {stats.failed.toLocaleString()}
           </p>
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="mt-1 text-xs text-[#5C5A54]">
             {stats.total > 0 ? `${((stats.failed / stats.total) * 100).toFixed(1)}% error rate` : "No failures recorded"}
           </p>
         </div>
 
         {/* Card 3: Successful Calls */}
-        <div className="rounded-lg border border-slate-200/80 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-slate-900">
+        <div className="rounded-lg border border-[#DFDBD2] bg-white p-5 shadow-sm dark:border-[#2E2D28] dark:bg-[#181815]">
           <div className="flex items-center justify-between">
-            <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#5C5A54] dark:text-[#9A968C]">
               Successful Calls
             </p>
-            <div className="rounded-xl bg-forest-500/10 p-2 text-forest-500 dark:text-[#34966F]">
+            <div className="rounded-lg bg-forest-500/10 p-2 text-forest-500 dark:text-[#34966F]">
               <CheckCircle2 className="h-4 w-4" />
             </div>
           </div>
           <p className="mt-2 font-mono text-2xl font-bold text-forest-500 dark:text-[#34966F]">
             {stats.success.toLocaleString()}
           </p>
-          <p className="mt-1 text-xs text-slate-500">Accepted without provider errors</p>
+          <p className="mt-1 text-xs text-[#5C5A54]">Accepted without provider errors</p>
         </div>
 
         {/* Card 4: Provider Breakdown */}
-        <div className="rounded-lg border border-slate-200/80 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-slate-900">
+        <div className="rounded-lg border border-[#DFDBD2] bg-white p-5 shadow-sm dark:border-[#2E2D28] dark:bg-[#181815]">
           <div className="flex items-center justify-between">
-            <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#5C5A54] dark:text-[#9A968C]">
               Errors by Provider
             </p>
-            <div className="rounded-xl bg-brand-500/10 p-2 text-brand-600 dark:text-brand-400">
+            <div className="rounded-lg bg-brand-500/10 p-2 text-brand-600 dark:text-brand-400">
               <Activity className="h-4 w-4" />
             </div>
           </div>
@@ -275,21 +275,21 @@ export default function OrderApiLogsPage() {
               <span>TSKCONNECT:</span>
               <span className="font-mono text-base">{stats.tskconnectErrors}</span>
             </div>
-            <div className="flex items-center gap-1.5 text-amber-600 dark:text-amber-400">
+            <div className="flex items-center gap-1.5 text-[#8F6700] dark:text-[#E5B842]">
               <span>Bigwindata:</span>
               <span className="font-mono text-base">{stats.bigwindataErrors}</span>
             </div>
           </div>
-          <p className="mt-1 text-xs text-slate-500">Failed dispatch attempts</p>
+          <p className="mt-1 text-xs text-[#5C5A54]">Failed dispatch attempts</p>
         </div>
       </div>
 
       {/* Filter Bar */}
-      <div className="rounded-lg border border-slate-200/80 bg-white p-4 shadow-sm dark:border-white/10 dark:bg-slate-900">
+      <div className="rounded-lg border border-[#DFDBD2] bg-white p-4 shadow-sm dark:border-[#2E2D28] dark:bg-[#181815]">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
           {/* Search */}
           <div className="relative flex-1">
-            <Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+            <Search className="absolute left-3 top-2.5 h-4 w-4 text-[#5C5A54]" />
             <input
               type="text"
               placeholder="Search by Order #, phone number, reference, or error message..."
@@ -298,7 +298,7 @@ export default function OrderApiLogsPage() {
                 setSearch(e.target.value);
                 setPage(1);
               }}
-              className="h-9 w-full rounded-xl border border-slate-200 bg-slate-50 pl-9 pr-3 text-xs text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-500/20 dark:border-white/10 dark:bg-[#181815] dark:text-slate-100 dark:placeholder:text-slate-500"
+              className="h-9 w-full rounded-lg border border-[#DFDBD2] bg-[#F6F4EF] pl-9 pr-3 text-xs text-[#141413] placeholder:text-[#5C5A54]/70 outline-none transition focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-500/20 dark:border-[#2E2D28] dark:bg-[#181815] dark:text-[#F2EFE9] dark:placeholder:text-[#9A968C]/60"
             />
           </div>
 
@@ -310,7 +310,7 @@ export default function OrderApiLogsPage() {
                 setProvider(e.target.value);
                 setPage(1);
               }}
-              className="h-9 rounded-xl border border-slate-200 bg-white px-3 text-xs text-slate-900 outline-none transition focus:border-brand-500 dark:border-white/10 dark:bg-[#181815] dark:text-slate-100"
+              className="h-9 rounded-lg border border-[#DFDBD2] bg-white px-3 text-xs text-[#141413] outline-none transition focus:border-brand-500 dark:border-[#2E2D28] dark:bg-[#181815] dark:text-[#F2EFE9]"
             >
               <option value="ALL">All Providers</option>
               <option value="TSKCONNECT">TSKCONNECT API</option>
@@ -324,7 +324,7 @@ export default function OrderApiLogsPage() {
                 setStatus(e.target.value);
                 setPage(1);
               }}
-              className="h-9 rounded-xl border border-slate-200 bg-white px-3 text-xs text-slate-900 outline-none transition focus:border-brand-500 dark:border-white/10 dark:bg-[#181815] dark:text-slate-100"
+              className="h-9 rounded-lg border border-[#DFDBD2] bg-white px-3 text-xs text-[#141413] outline-none transition focus:border-brand-500 dark:border-[#2E2D28] dark:bg-[#181815] dark:text-[#F2EFE9]"
             >
               <option value="ALL">All Statuses</option>
               <option value="FAILED">Errors & Failures Only</option>
@@ -338,7 +338,7 @@ export default function OrderApiLogsPage() {
                 setAction(e.target.value);
                 setPage(1);
               }}
-              className="h-9 rounded-xl border border-slate-200 bg-white px-3 text-xs text-slate-900 outline-none transition focus:border-brand-500 dark:border-white/10 dark:bg-[#181815] dark:text-slate-100"
+              className="h-9 rounded-lg border border-[#DFDBD2] bg-white px-3 text-xs text-[#141413] outline-none transition focus:border-brand-500 dark:border-[#2E2D28] dark:bg-[#181815] dark:text-[#F2EFE9]"
             >
               <option value="ALL">All Actions</option>
               <option value="SUBMIT_ORDER">Submit Order</option>
@@ -358,7 +358,7 @@ export default function OrderApiLogsPage() {
                   setTo("");
                   setPage(1);
                 }}
-                className="h-9 rounded-xl bg-slate-100 px-3 text-xs font-semibold text-slate-600 transition hover:bg-slate-200 dark:bg-white/10 dark:text-slate-300 dark:hover:bg-white/20"
+                className="h-9 rounded-lg bg-[#EDEAE2] px-3 text-xs font-semibold text-[#5C5A54] transition hover:bg-[#DFDBD2] dark:bg-[#2E2D28] dark:text-[#D4CFC5] dark:hover:bg-white/20"
               >
                 Clear
               </button>
@@ -368,7 +368,7 @@ export default function OrderApiLogsPage() {
       </div>
 
       {/* Logs Table */}
-      <div className="overflow-hidden rounded-lg border border-slate-200/80 bg-white shadow-sm dark:border-white/10 dark:bg-slate-900">
+      <div className="overflow-hidden rounded-lg border border-[#DFDBD2] bg-white shadow-sm dark:border-[#2E2D28] dark:bg-[#181815]">
         {loading ? (
           <div className="flex justify-center py-20">
             <Spinner className="h-8 w-8 text-brand-600" />
@@ -382,7 +382,7 @@ export default function OrderApiLogsPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[980px] text-left text-xs">
-              <thead className="border-b border-slate-100 bg-slate-50/80 text-[11px] uppercase tracking-wider text-slate-500 dark:border-white/5 dark:bg-white/[0.02] dark:text-slate-400">
+              <thead className="border-b border-[#DFDBD2] bg-[#F6F4EF] text-[11px] uppercase tracking-wider text-[#5C5A54] dark:border-[#2E2D28] dark:bg-white/[0.02] dark:text-[#9A968C]">
                 <tr>
                   <th className="px-4 py-3 font-semibold">Timestamp</th>
                   <th className="px-4 py-3 font-semibold">Order Details</th>
@@ -394,17 +394,17 @@ export default function OrderApiLogsPage() {
                   <th className="px-4 py-3 text-right font-semibold">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-white/5">
+              <tbody className="divide-y divide-[#DFDBD2] dark:divide-[#2E2D28]">
                 {logs.map((log) => {
                   const isTskconnect = log.provider === "TSKCONNECT";
                   const isBigwin = log.provider === "BIGWINDATA";
                   return (
                     <tr
                       key={log.id}
-                      className="transition-colors hover:bg-slate-50/70 dark:hover:bg-white/[0.03]"
+                      className="transition-colors hover:bg-[#F6F4EF] dark:hover:bg-white/[0.03]"
                     >
                       {/* Timestamp */}
-                      <td className="whitespace-nowrap px-4 py-3 font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                      <td className="whitespace-nowrap px-4 py-3 font-mono text-[11px] text-[#5C5A54] dark:text-[#9A968C]">
                         {formatDateTime(log.createdAt)}
                       </td>
 
@@ -413,23 +413,23 @@ export default function OrderApiLogsPage() {
                         {log.order ? (
                           <div>
                             <div className="flex items-center gap-1.5">
-                              <span className="font-mono font-bold text-slate-900 dark:text-white">
+                              <span className="font-mono font-bold text-[#141413] dark:text-white">
                                 {orderCode(log.order.id)}
                               </span>
-                              <span className="rounded bg-slate-100 px-1 py-0.2 text-[10px] font-semibold text-slate-700 dark:bg-white/10 dark:text-slate-300">
+                              <span className="rounded bg-[#EDEAE2] px-1 py-0.2 text-[10px] font-semibold text-[#141413] dark:bg-[#2E2D28] dark:text-[#D4CFC5]">
                                 {log.order.network}
                               </span>
                             </div>
-                            <p className="mt-0.5 font-mono text-[11px] text-slate-600 dark:text-slate-400">
+                            <p className="mt-0.5 font-mono text-[11px] text-[#5C5A54] dark:text-[#9A968C]">
                               {log.order.phoneNumber} · {log.order.gbAmount} GB
                             </p>
                           </div>
                         ) : log.orderId ? (
-                          <span className="font-mono font-bold text-slate-900 dark:text-white">
+                          <span className="font-mono font-bold text-[#141413] dark:text-white">
                             {orderCode(log.orderId)}
                           </span>
                         ) : (
-                          <span className="text-slate-400 italic">General / Test</span>
+                          <span className="text-[#5C5A54] italic">General / Test</span>
                         )}
                       </td>
 
@@ -440,11 +440,11 @@ export default function OrderApiLogsPage() {
                             🚀 TSKCONNECT
                           </span>
                         ) : isBigwin ? (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/10 px-2.5 py-0.5 text-[11px] font-bold text-amber-600 dark:text-amber-400">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-[#B8860B] px-2.5 py-0.5 text-[11px] font-bold text-[#8F6700] dark:text-[#E5B842]">
                             ⚡ Bigwindata
                           </span>
                         ) : (
-                          <span className="rounded-full bg-slate-500/10 px-2 py-0.5 text-[11px] font-bold text-slate-600 dark:text-slate-400">
+                          <span className="rounded-full bg-[#5C5A54] px-2 py-0.5 text-[11px] font-bold text-[#5C5A54] dark:text-[#9A968C]">
                             {log.provider}
                           </span>
                         )}
@@ -452,7 +452,7 @@ export default function OrderApiLogsPage() {
 
                       {/* Action */}
                       <td className="px-4 py-3">
-                        <span className="rounded bg-slate-100 px-2 py-0.5 font-mono text-[10px] font-semibold text-slate-700 dark:bg-white/10 dark:text-slate-300">
+                        <span className="rounded bg-[#EDEAE2] px-2 py-0.5 font-mono text-[10px] font-semibold text-[#141413] dark:bg-[#2E2D28] dark:text-[#D4CFC5]">
                           {log.action}
                         </span>
                       </td>
@@ -462,14 +462,14 @@ export default function OrderApiLogsPage() {
                         <span
                           className={`font-bold ${
                             !log.statusCode || log.statusCode >= 400
-                              ? "text-rose-600 dark:text-rose-400"
+                              ? "text-[#B3261E] dark:text-[#E05A4F]"
                               : "text-forest-500 dark:text-[#34966F]"
                           }`}
                         >
                           {log.statusCode ? `HTTP ${log.statusCode}` : "ERR"}
                         </span>
                         {log.durationMs !== null && (
-                          <span className="ml-1 text-[10px] text-slate-400">
+                          <span className="ml-1 text-[10px] text-[#5C5A54]">
                             · {log.durationMs}ms
                           </span>
                         )}
@@ -482,7 +482,7 @@ export default function OrderApiLogsPage() {
                             <CheckCircle2 className="h-3 w-3" /> OK
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-rose-500/10 px-2 py-0.5 text-[11px] font-bold text-rose-600 dark:text-rose-400">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-[#B3261E] px-2 py-0.5 text-[11px] font-bold text-[#B3261E] dark:text-[#E05A4F]">
                             <AlertTriangle className="h-3 w-3" /> FAILED
                           </span>
                         )}
@@ -492,17 +492,17 @@ export default function OrderApiLogsPage() {
                       <td className="px-4 py-3 max-w-[280px]">
                         {log.errorMessage ? (
                           <p
-                            className="truncate font-semibold text-rose-600 dark:text-rose-400"
+                            className="truncate font-semibold text-[#B3261E] dark:text-[#E05A4F]"
                             title={log.errorMessage}
                           >
                             {log.errorMessage}
                           </p>
                         ) : log.providerReference ? (
-                          <p className="truncate font-mono text-[11px] text-slate-500" title={log.providerReference}>
+                          <p className="truncate font-mono text-[11px] text-[#5C5A54]" title={log.providerReference}>
                             Ref: {log.providerReference}
                           </p>
                         ) : (
-                          <span className="text-slate-400">—</span>
+                          <span className="text-[#5C5A54]">—</span>
                         )}
                       </td>
 
@@ -511,7 +511,7 @@ export default function OrderApiLogsPage() {
                         <div className="flex items-center justify-end gap-1.5">
                           <button
                             onClick={() => setInspectLog(log)}
-                            className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 dark:border-white/10 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+                            className="rounded-lg border border-[#DFDBD2] bg-white px-2.5 py-1 text-xs font-semibold text-[#141413] shadow-sm transition hover:bg-[#F6F4EF] dark:border-[#2E2D28] dark:bg-[#22221E] dark:text-[#F2EFE9] dark:hover:bg-[#2E2D28]"
                           >
                             Inspect
                           </button>
@@ -538,7 +538,7 @@ export default function OrderApiLogsPage() {
 
         {/* Pagination */}
         {totalPages > 1 && (
-          <div className="flex items-center justify-between border-t border-slate-100 px-4 py-3 text-xs text-slate-500 dark:border-white/5">
+          <div className="flex items-center justify-between border-t border-[#DFDBD2] px-4 py-3 text-xs text-[#5C5A54] dark:border-[#2E2D28]">
             <span>
               Page {page} of {totalPages} ({totalCount} total logs)
             </span>
@@ -546,14 +546,14 @@ export default function OrderApiLogsPage() {
               <button
                 disabled={page <= 1}
                 onClick={() => setPage((p) => p - 1)}
-                className="rounded-lg border border-slate-200 px-3 py-1 text-xs font-semibold transition hover:bg-slate-50 disabled:opacity-40 dark:border-white/10 dark:hover:bg-white/5"
+                className="rounded-lg border border-[#DFDBD2] px-3 py-1 text-xs font-semibold transition hover:bg-[#F6F4EF] disabled:opacity-40 dark:border-[#2E2D28] dark:hover:bg-[#22221E]"
               >
                 Previous
               </button>
               <button
                 disabled={page >= totalPages}
                 onClick={() => setPage((p) => p + 1)}
-                className="rounded-lg border border-slate-200 px-3 py-1 text-xs font-semibold transition hover:bg-slate-50 disabled:opacity-40 dark:border-white/10 dark:hover:bg-white/5"
+                className="rounded-lg border border-[#DFDBD2] px-3 py-1 text-xs font-semibold transition hover:bg-[#F6F4EF] disabled:opacity-40 dark:border-[#2E2D28] dark:hover:bg-[#22221E]"
               >
                 Next
               </button>
@@ -573,14 +573,14 @@ export default function OrderApiLogsPage() {
           <div className="space-y-4 text-xs">
             {/* Failure Reason Callout */}
             {!inspectLog.success && (
-              <div className="rounded-xl border border-rose-200 bg-rose-50/80 p-4 dark:border-rose-900/50 dark:bg-rose-950/40">
+              <div className="rounded-lg border border-[#B3261E]/30 bg-[#B3261E]/10 p-4 dark:border-[#E05A4F]/30 dark:bg-[#B3261E]/20">
                 <div className="flex items-start gap-2.5">
-                  <AlertCircle className="h-5 w-5 shrink-0 text-rose-600 dark:text-rose-400 mt-0.5" />
+                  <AlertCircle className="h-5 w-5 shrink-0 text-[#B3261E] dark:text-[#E05A4F] mt-0.5" />
                   <div>
-                    <h4 className="font-bold text-rose-900 dark:text-rose-200">
+                    <h4 className="font-bold text-[#B3261E] dark:text-[#E05A4F]">
                       API Dispatch Failed
                     </h4>
-                    <p className="mt-1 text-xs text-rose-800 dark:text-rose-300 font-mono leading-relaxed">
+                    <p className="mt-1 text-xs text-[#B3261E] dark:text-[#E05A4F] font-mono leading-relaxed">
                       {inspectLog.errorMessage || "Unknown provider error occurred."}
                     </p>
                   </div>
@@ -590,18 +590,18 @@ export default function OrderApiLogsPage() {
 
             {/* Order Overview */}
             {inspectLog.order && (
-              <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-3.5 dark:border-white/10 dark:bg-white/5">
+              <div className="rounded-lg border border-[#DFDBD2] bg-[#F6F4EF] p-3.5 dark:border-[#2E2D28] dark:bg-[#22221E]">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#5C5A54]">
                       Associated Order
                     </p>
-                    <p className="mt-1 font-mono text-sm font-bold text-slate-900 dark:text-white">
+                    <p className="mt-1 font-mono text-sm font-bold text-[#141413] dark:text-white">
                       {orderCode(inspectLog.order.id)} · {inspectLog.order.network} · {inspectLog.order.phoneNumber}
                     </p>
-                    <p className="mt-0.5 text-slate-500">
+                    <p className="mt-0.5 text-[#5C5A54]">
                       {inspectLog.order.gbAmount} GB · Current Status:{" "}
-                      <span className="font-bold text-slate-900 dark:text-white">
+                      <span className="font-bold text-[#141413] dark:text-white">
                         {inspectLog.order.status}
                       </span>
                     </p>
@@ -629,39 +629,39 @@ export default function OrderApiLogsPage() {
             )}
 
             {/* Request Summary Metadata */}
-            <div className="grid grid-cols-2 gap-3 rounded-xl border border-slate-200 p-3 dark:border-white/10">
+            <div className="grid grid-cols-2 gap-3 rounded-lg border border-[#DFDBD2] p-3 dark:border-[#2E2D28]">
               <div>
-                <span className="text-slate-400">Endpoint:</span>
-                <p className="font-mono font-semibold break-all text-slate-800 dark:text-slate-200">
+                <span className="text-[#5C5A54]">Endpoint:</span>
+                <p className="font-mono font-semibold break-all text-[#141413] dark:text-[#F2EFE9]">
                   {inspectLog.method} {inspectLog.endpoint}
                 </p>
               </div>
               <div>
-                <span className="text-slate-400">HTTP Status:</span>
+                <span className="text-[#5C5A54]">HTTP Status:</span>
                 <p className="font-mono font-semibold">
                   <span
                     className={
                       !inspectLog.statusCode || inspectLog.statusCode >= 400
-                        ? "text-rose-600 dark:text-rose-400"
+                        ? "text-[#B3261E] dark:text-[#E05A4F]"
                         : "text-forest-500 dark:text-[#34966F]"
                     }
                   >
                     {inspectLog.statusCode ? `${inspectLog.statusCode}` : "Network Error / Timeout"}
                   </span>
                   {inspectLog.durationMs !== null && (
-                    <span className="ml-1 text-slate-400">({inspectLog.durationMs}ms)</span>
+                    <span className="ml-1 text-[#5C5A54]">({inspectLog.durationMs}ms)</span>
                   )}
                 </p>
               </div>
               <div>
-                <span className="text-slate-400">Provider Reference:</span>
-                <p className="font-mono font-semibold text-slate-800 dark:text-slate-200">
+                <span className="text-[#5C5A54]">Provider Reference:</span>
+                <p className="font-mono font-semibold text-[#141413] dark:text-[#F2EFE9]">
                   {inspectLog.providerReference || "None"}
                 </p>
               </div>
               <div>
-                <span className="text-slate-400">Logged At:</span>
-                <p className="font-mono text-slate-800 dark:text-slate-200">
+                <span className="text-[#5C5A54]">Logged At:</span>
+                <p className="font-mono text-[#141413] dark:text-[#F2EFE9]">
                   {formatDateTime(inspectLog.createdAt)}
                 </p>
               </div>
@@ -670,20 +670,20 @@ export default function OrderApiLogsPage() {
             {/* Request Payload */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <span className="font-bold text-slate-700 dark:text-slate-300">
+                <span className="font-bold text-[#141413] dark:text-[#D4CFC5]">
                   Request Payload (Sent to {inspectLog.provider})
                 </span>
                 {inspectLog.requestPayload && (
                   <button
                     onClick={() => handleCopy(formatJson(inspectLog.requestPayload), "req")}
-                    className="inline-flex items-center gap-1 rounded bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-600 hover:bg-slate-200 dark:bg-white/10 dark:text-slate-300"
+                    className="inline-flex items-center gap-1 rounded bg-[#EDEAE2] px-2 py-0.5 text-[10px] font-semibold text-[#5C5A54] hover:bg-[#DFDBD2] dark:bg-[#2E2D28] dark:text-[#D4CFC5]"
                   >
                     <Copy className="h-3 w-3" />
                     {copiedKey === "req" ? "Copied!" : "Copy"}
                   </button>
                 )}
               </div>
-              <pre className="max-h-48 overflow-auto rounded-xl bg-slate-950 p-3 font-mono text-[11px] text-[#34966F]">
+              <pre className="max-h-48 overflow-auto rounded-lg bg-[#10100E] p-3 font-mono text-[11px] text-[#34966F]">
                 {formatJson(inspectLog.requestPayload)}
               </pre>
             </div>
@@ -691,13 +691,13 @@ export default function OrderApiLogsPage() {
             {/* Response Payload */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <span className="font-bold text-slate-700 dark:text-slate-300">
+                <span className="font-bold text-[#141413] dark:text-[#D4CFC5]">
                   Response Payload (Returned by {inspectLog.provider})
                 </span>
                 {inspectLog.responsePayload && (
                   <button
                     onClick={() => handleCopy(formatJson(inspectLog.responsePayload), "res")}
-                    className="inline-flex items-center gap-1 rounded bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-600 hover:bg-slate-200 dark:bg-white/10 dark:text-slate-300"
+                    className="inline-flex items-center gap-1 rounded bg-[#EDEAE2] px-2 py-0.5 text-[10px] font-semibold text-[#5C5A54] hover:bg-[#DFDBD2] dark:bg-[#2E2D28] dark:text-[#D4CFC5]"
                   >
                     <Copy className="h-3 w-3" />
                     {copiedKey === "res" ? "Copied!" : "Copy"}
@@ -705,8 +705,8 @@ export default function OrderApiLogsPage() {
                 )}
               </div>
               <pre
-                className={`max-h-56 overflow-auto rounded-xl bg-slate-950 p-3 font-mono text-[11px] ${
-                  inspectLog.success ? "text-brand-400" : "text-rose-400"
+                className={`max-h-56 overflow-auto rounded-lg bg-[#10100E] p-3 font-mono text-[11px] ${
+                  inspectLog.success ? "text-brand-400" : "text-[#B3261E]"
                 }`}
               >
                 {formatJson(inspectLog.responsePayload)}

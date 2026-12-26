@@ -134,7 +134,7 @@ export default function DeliveryReportsPage() {
           <div className="flex flex-wrap items-center gap-2.5">
             <span>Not Received Reports</span>
             {underReviewCount > 0 && (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-500/15 border border-rose-500/30 px-2.5 py-0.5 text-xs font-bold text-rose-600 dark:text-rose-400 animate-pulse">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#B3261E] border border-[#B3261E]/30 px-2.5 py-0.5 text-xs font-bold text-[#B3261E] dark:text-[#E05A4F] animate-pulse">
                 <FileWarning className="h-3.5 w-3.5" />
                 {underReviewCount} Under Review
               </span>
@@ -145,22 +145,22 @@ export default function DeliveryReportsPage() {
         actions={
           <div className="flex flex-wrap items-center gap-2">
             {displayTime && (
-              <span className="hidden text-xs text-slate-400 dark:text-slate-500 md:inline">
+              <span className="hidden text-xs text-[#5C5A54] dark:text-[#9A968C] md:inline">
                 Updated {displayTime.toLocaleTimeString()}
               </span>
             )}
             {intervalSeconds > 0 && (
-              <span className="hidden text-xs text-slate-400 dark:text-slate-500 sm:flex items-center gap-1 font-mono min-w-[50px]">
+              <span className="hidden text-xs text-[#5C5A54] dark:text-[#9A968C] sm:flex items-center gap-1 font-mono min-w-[50px]">
                 {isRefreshing ? (
                   <span className="flex items-center gap-1 text-brand-600 dark:text-brand-400 font-medium">
                     <RefreshCw className="h-3 w-3 animate-spin" />
                     Updating...
                   </span>
                 ) : isPaused ? (
-                  <span className="text-amber-500 font-medium">Paused</span>
+                  <span className="text-[#8F6700] font-medium">Paused</span>
                 ) : (
                   <>
-                    <Clock className="h-3 w-3 text-slate-400" />
+                    <Clock className="h-3 w-3 text-[#5C5A54]" />
                     {secondsRemaining}s
                   </>
                 )}
@@ -170,7 +170,7 @@ export default function DeliveryReportsPage() {
               <button
                 type="button"
                 onClick={togglePause}
-                className="rounded-lg border border-slate-200 bg-white p-1.5 text-xs text-slate-600 transition hover:bg-slate-50 dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:bg-white/10 cursor-pointer"
+                className="rounded-lg border border-[#DFDBD2] bg-white p-1.5 text-xs text-[#5C5A54] transition hover:bg-[#F6F4EF] dark:border-[#2E2D28] dark:bg-[#22221E] dark:text-[#D4CFC5] dark:hover:bg-[#2E2D28] cursor-pointer"
                 title={isManuallyPaused ? "Resume auto-refresh" : "Pause auto-refresh"}
               >
                 {isManuallyPaused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
@@ -217,7 +217,7 @@ export default function DeliveryReportsPage() {
             }}
           />
           <input
-            className="h-9 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-900 outline-none transition focus:border-brand-500 placeholder:text-slate-400 sm:w-64 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-100 dark:placeholder:text-slate-500 caret-brand-600 dark:caret-brand-400"
+            className="h-9 w-full rounded-lg border border-[#DFDBD2] bg-white px-3 text-sm text-[#141413] outline-none transition focus:border-brand-500 placeholder:text-[#5C5A54]/70 sm:w-64 dark:border-[#2E2D28] dark:bg-white/[0.04] dark:text-[#F2EFE9] dark:placeholder:text-[#9A968C]/60 caret-brand-600 dark:caret-brand-400"
             placeholder="Search phone, user, order code…"
             value={q}
             onChange={(e) => {
@@ -228,7 +228,7 @@ export default function DeliveryReportsPage() {
         </div>
       </div>
 
-      <div className="rounded-lg border border-slate-100 bg-white dark:border-slate-800 dark:bg-slate-900">
+      <div className="rounded-lg border border-[#DFDBD2] bg-white dark:border-[#2E2D28] dark:bg-[#181815]">
         {loading ? (
           <div className="flex justify-center py-12">
             <Spinner className="h-6 w-6 text-brand-600" />
@@ -263,7 +263,7 @@ export default function DeliveryReportsPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-slate-100 text-left text-xs text-slate-500 dark:border-slate-800">
+                <tr className="border-b border-[#DFDBD2] text-left text-xs text-[#5C5A54] dark:border-[#2E2D28]">
                   <th className="px-4 py-3 font-medium">Report</th>
                   <th className="px-4 py-3 font-medium">Issue</th>
                   <th className="px-4 py-3 font-medium">Customer</th>
@@ -273,10 +273,10 @@ export default function DeliveryReportsPage() {
                   <th className="px-4 py-3 text-right font-medium">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              <tbody className="divide-y divide-[#DFDBD2] dark:divide-[#2E2D28]">
                 {rows.map((r) => {
                   return (
-                    <tr key={r.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/60">
+                    <tr key={r.id} className="hover:bg-[#F6F4EF] dark:hover:bg-[#22221E]">
                       <td className="px-4 py-3">
                         <p className="font-mono text-xs font-bold">{r.code}</p>
                         <div className="mt-0.5 flex items-center gap-1.5">
@@ -287,12 +287,12 @@ export default function DeliveryReportsPage() {
                             </span>
                           )}
                         </div>
-                        <p className="mt-0.5 text-xs text-slate-400">{formatDateTime(r.createdAt)}</p>
+                        <p className="mt-0.5 text-xs text-[#5C5A54]">{formatDateTime(r.createdAt)}</p>
                       </td>
                       <td className="px-4 py-3">
                         <p className="font-medium">{r.reason || "Not received"}</p>
                         {r.message && (
-                          <p className="mt-0.5 max-w-[240px] truncate text-xs text-slate-500" title={r.message}>
+                          <p className="mt-0.5 max-w-[240px] truncate text-xs text-[#5C5A54]" title={r.message}>
                             {r.message}
                           </p>
                         )}
@@ -304,29 +304,29 @@ export default function DeliveryReportsPage() {
                       </td>
                       <td className="px-4 py-3">
                         <p className="font-medium">{r.user.name}</p>
-                        <p className="text-xs text-slate-500">{r.user.email}</p>
+                        <p className="text-xs text-[#5C5A54]">{r.user.email}</p>
                       </td>
                       <td className="px-4 py-3">
                         <p className="font-mono text-xs font-bold">{orderCode(r.order.id)}</p>
-                        <p className="text-xs text-slate-500">
+                        <p className="text-xs text-[#5C5A54]">
                           {r.order.phoneNumber} · {r.order.gbAmount} GB {r.order.network}
                         </p>
-                        <p className="text-xs text-slate-400">{formatGHS(r.order.amount)}</p>
-                        <p className="mt-0.5 text-[11px] text-slate-400" title="Order purchase time">
+                        <p className="text-xs text-[#5C5A54]">{formatGHS(r.order.amount)}</p>
+                        <p className="mt-0.5 text-[11px] text-[#5C5A54]" title="Order purchase time">
                           🕐 {formatDateTime(r.order.createdAt)}
                         </p>
                       </td>
                       <td className="px-4 py-3">
                         <StatusBadge status={r.order.status} />
                         {r.order.failureReason && (
-                          <p className="mt-0.5 max-w-[160px] truncate text-[11px] text-red-500" title={r.order.failureReason}>
+                          <p className="mt-0.5 max-w-[160px] truncate text-[11px] text-[#B3261E]" title={r.order.failureReason}>
                             {r.order.failureReason}
                           </p>
                         )}
                       </td>
                       <td className="px-4 py-3">
                         {r.resolvedAt && (
-                          <p className="text-xs text-slate-400">{formatDateTime(r.resolvedAt)}</p>
+                          <p className="text-xs text-[#5C5A54]">{formatDateTime(r.resolvedAt)}</p>
                         )}
                       </td>
                       <td className="px-4 py-3 text-right">

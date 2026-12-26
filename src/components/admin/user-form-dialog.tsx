@@ -94,28 +94,28 @@ export function UserFormDialog({
     <Dialog open={open} onClose={onClose} title={user ? `Edit ${user.name}` : "Add user"}>
       <div className="space-y-3 text-sm">
         {user?.signupCodeUsage?.signupCode?.code && (
-          <div className="rounded-xl bg-brand-50/70 border border-brand-200 dark:border-brand-500/20 dark:bg-brand-500/10 p-3 flex justify-between items-center text-xs">
+          <div className="rounded-lg bg-brand-50/70 border border-brand-200 dark:border-brand-500/20 dark:bg-brand-500/10 p-3 flex justify-between items-center text-xs">
             <div>
-              <span className="text-slate-500 dark:text-slate-400 block font-medium">Signup Code:</span>
+              <span className="text-[#5C5A54] dark:text-[#9A968C] block font-medium">Signup Code:</span>
               <span className="font-mono font-bold text-brand-700 dark:text-brand-300 text-sm">
                 {user.signupCodeUsage.signupCode.code}
               </span>
             </div>
-            <div className="text-right text-slate-500 dark:text-slate-400">
+            <div className="text-right text-[#5C5A54] dark:text-[#9A968C]">
               <span className="block font-medium">Used At:</span>
-              <span className="font-semibold text-slate-800 dark:text-slate-200">
+              <span className="font-semibold text-[#141413] dark:text-[#F2EFE9]">
                 {new Date(user.signupCodeUsage.usedAt).toLocaleString()}
               </span>
             </div>
           </div>
         )}
         {user?.status === "PENDING_PAYMENT" && (
-          <div className="rounded-xl bg-amber-50 border border-amber-200 dark:border-amber-900/40 dark:bg-amber-950/30 p-3 flex justify-between items-center text-xs">
+          <div className="rounded-lg bg-[#B8860B]/10 border border-[#B8860B]/30 dark:border-[#E5B842]/30 dark:bg-[#B8860B]/15 p-3 flex justify-between items-center text-xs">
             <div className="space-y-0.5">
-              <span className="font-bold text-amber-800 dark:text-amber-300 block">
+              <span className="font-bold text-[#7A5900] dark:text-[#E5B842] block">
                 ⚡ Account Awaiting Payment
               </span>
-              <span className="text-amber-700/80 dark:text-amber-400 text-[11px]">
+              <span className="text-[#7A5900]/80 dark:text-[#E5B842] text-[11px]">
                 You can activate this account to grant immediate access.
               </span>
             </div>
@@ -127,7 +127,7 @@ export function UserFormDialog({
                 setStatus("ACTIVE");
                 toast("Status changed to ACTIVE. Click Save changes below to persist.", "info");
               }}
-              className="text-xs bg-white dark:bg-slate-900 border-amber-300 text-amber-800 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-950/50"
+              className="text-xs bg-white dark:bg-[#181815] border-[#B8860B]/30 text-[#7A5900] dark:text-[#E5B842] hover:bg-[#B8860B]/10 dark:hover:bg-[#B8860B]/20"
             >
               Set Active
             </Button>
@@ -185,40 +185,40 @@ export function UserFormDialog({
           </div>
         </div>
         {user?.registrationPayment && (
-          <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs space-y-1.5 dark:border-slate-800 dark:bg-slate-800/40">
+          <div className="rounded-lg border border-[#DFDBD2] bg-[#F6F4EF] p-3 text-xs space-y-1.5 dark:border-[#2E2D28] dark:bg-[#22221E]">
             <div className="flex items-center justify-between font-semibold">
-              <span className="text-slate-700 dark:text-slate-300">Registration Fee</span>
+              <span className="text-[#141413] dark:text-[#D4CFC5]">Registration Fee</span>
               {user.registrationPayment.status === "APPROVED" ? (
                 <span className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-bold bg-forest-500/10 text-forest-500 dark:bg-forest-500/20 dark:text-[#34966F]">
                   Paid (₵{user.registrationPayment.amount.toFixed(2)})
                 </span>
               ) : user.registrationPayment.status === "PENDING" ? (
-                <span className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300">
+                <span className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-bold bg-[#B8860B]/10 text-[#7A5900] dark:bg-[#B8860B]/15 dark:text-[#E5B842]">
                   Pending (₵{user.registrationPayment.amount.toFixed(2)})
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-bold bg-red-100 text-red-800 dark:bg-red-500/20 dark:text-red-300">
+                <span className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-bold bg-[#B3261E]/10 text-[#B3261E] dark:bg-[#B3261E]/20 dark:text-[#E05A4F]">
                   {user.registrationPayment.status}
                 </span>
               )}
             </div>
             {user.registrationPayment.reference && (
-              <div className="flex items-center justify-between text-slate-500 dark:text-slate-400">
+              <div className="flex items-center justify-between text-[#5C5A54] dark:text-[#9A968C]">
                 <span>Paystack Reference:</span>
-                <span className="font-mono font-bold text-slate-800 dark:text-slate-200 select-all">
+                <span className="font-mono font-bold text-[#141413] dark:text-[#F2EFE9] select-all">
                   {user.registrationPayment.reference}
                 </span>
               </div>
             )}
             {user.registrationPayment.note && (
-              <div className="text-[11px] text-slate-500 dark:text-slate-400 border-t border-slate-200/60 dark:border-slate-700/60 pt-1">
+              <div className="text-[11px] text-[#5C5A54] dark:text-[#9A968C] border-t border-[#DFDBD2] dark:border-[#2E2D28] pt-1">
                 {user.registrationPayment.note}
               </div>
             )}
           </div>
         )}
 
-        <div className="flex items-center gap-2 pt-2 border-t border-slate-100 dark:border-white/5">
+        <div className="flex items-center gap-2 pt-2 border-t border-[#DFDBD2] dark:border-[#2E2D28]">
           <Button type="button" variant="outline" className="flex-1" onClick={onClose} disabled={saving}>
             Cancel
           </Button>

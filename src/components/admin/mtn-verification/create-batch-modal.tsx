@@ -53,16 +53,16 @@ export function CreateBatchModal({
       description="Bundle selected pending numbers into an exportable verification batch."
     >
       <div className="space-y-4">
-        <div className="rounded-xl bg-slate-50 p-4 dark:bg-slate-800/50">
+        <div className="rounded-lg bg-[#F6F4EF] p-4 dark:bg-[#22221E]">
           <div className="flex items-center gap-3">
             <div className="rounded-lg bg-brand-50 p-2.5 text-brand-600 dark:bg-brand-500/10 dark:text-brand-400">
               <Layers className="h-5 w-5" />
             </div>
             <div>
-              <p className="text-sm font-semibold text-slate-800 dark:text-slate-200">
+              <p className="text-sm font-semibold text-[#141413] dark:text-[#F2EFE9]">
                 {selectedRequestIds.length} Numbers Selected
               </p>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-[#5C5A54] dark:text-[#9A968C]">
                 These requests will move from SUBMITTED to PROCESSING state. You can export the batch as TXT/CSV for portal submission.
               </p>
             </div>

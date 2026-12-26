@@ -78,15 +78,15 @@ export function DashboardAutoRefresh() {
   return (
     <div className="flex flex-wrap items-center gap-2">
       {/* Interval Selector Pill Dropdown / Selector */}
-      <div className="flex items-center rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-xs dark:border-white/10 dark:bg-white/5">
+      <div className="flex items-center rounded-lg border border-[#DFDBD2] bg-[#F6F4EF] p-0.5 text-xs dark:border-[#2E2D28] dark:bg-[#22221E]">
         <select
           value={intervalSeconds}
           onChange={(e) => handleSelectInterval(Number(e.target.value))}
-          className="bg-transparent px-2 py-1 font-medium text-slate-700 outline-none dark:text-slate-200 cursor-pointer"
+          className="bg-transparent px-2 py-1 font-medium text-[#141413] outline-none dark:text-[#F2EFE9] cursor-pointer"
           title="Select auto-refresh interval"
         >
           {INTERVAL_PRESETS.map((p) => (
-            <option key={p.value} value={p.value} className="bg-white text-slate-900 dark:bg-[#181815] dark:text-slate-100">
+            <option key={p.value} value={p.value} className="bg-white text-[#141413] dark:bg-[#181815] dark:text-[#F2EFE9]">
               {p.value === 0 ? "Auto-refresh: Off" : `Auto: ${p.label}`}
             </option>
           ))}
@@ -94,9 +94,9 @@ export function DashboardAutoRefresh() {
       </div>
 
       {/* Status & Countdown indicator */}
-      <div className="hidden sm:flex items-center gap-2 text-xs text-slate-400 dark:text-slate-500">
+      <div className="hidden sm:flex items-center gap-2 text-xs text-[#5C5A54] dark:text-[#9A968C]">
         {lastRefreshedAt && (
-          <span className="text-slate-400 dark:text-slate-500 font-normal">
+          <span className="text-[#5C5A54] dark:text-[#9A968C] font-normal">
             Updated {lastRefreshedAt.toLocaleTimeString()}
           </span>
         )}
@@ -107,13 +107,13 @@ export function DashboardAutoRefresh() {
               Updating...
             </span>
           ) : isPaused ? (
-            <span className="flex items-center gap-1 text-amber-500 font-medium">
-              <span className="h-1.5 w-1.5 rounded-full bg-amber-400 animate-pulse" />
+            <span className="flex items-center gap-1 text-[#8F6700] font-medium">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#B8860B] animate-pulse" />
               Paused
             </span>
           ) : (
             <span className="flex items-center gap-1 font-mono">
-              <Clock className="h-3 w-3 text-slate-400" />
+              <Clock className="h-3 w-3 text-[#5C5A54]" />
               {secondsRemaining}s
             </span>
           )
@@ -128,8 +128,8 @@ export function DashboardAutoRefresh() {
           className={cn(
             "rounded-lg border p-1.5 text-xs transition cursor-pointer",
             isManuallyPaused
-              ? "border-amber-300 bg-amber-50 text-amber-700 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-400"
-              : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:bg-white/10"
+              ? "border-[#B8860B]/30 bg-[#B8860B]/10 text-[#7A5900] dark:border-[#E5B842]/30 dark:bg-[#B8860B]/15 dark:text-[#E5B842]"
+              : "border-[#DFDBD2] bg-white text-[#5C5A54] hover:bg-[#F6F4EF] dark:border-[#2E2D28] dark:bg-[#22221E] dark:text-[#D4CFC5] dark:hover:bg-[#2E2D28]"
           )}
           title={isManuallyPaused ? "Resume auto-refresh" : "Pause auto-refresh"}
         >

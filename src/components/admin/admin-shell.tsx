@@ -230,7 +230,7 @@ export function AdminShell({ user, children, allowedNavHrefs, announcement }: Ad
       {announcement && <AnnouncementBar text={announcement} />}
 
       {/* ── 56px TOP BAR ───────────────────────────────────────────────────── */}
-      <header className="h-14 border-b border-[#DFDBD2] dark:border-[#2E2D28] bg-white/95 dark:bg-[#181815]/95 backdrop-blur-md sticky top-0 z-30 flex items-center justify-between px-3 sm:px-4 lg:px-5 w-full max-w-full">
+      <header className="h-14 border-b border-[#DFDBD2] dark:border-[#2E2D28] bg-white/95 dark:bg-[#181815]/95 backdrop-blur-[2px] sticky top-0 z-30 flex items-center justify-between px-3 sm:px-4 lg:px-5 w-full max-w-full">
         {/* Left: Mobile trigger & Brand */}
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           <button
@@ -303,7 +303,7 @@ export function AdminShell({ user, children, allowedNavHrefs, announcement }: Ad
             </button>
 
             {alertsDropdownOpen && (
-              <div className="absolute right-0 mt-2 w-80 rounded-lg border border-[#DFDBD2] dark:border-[#2E2D28] bg-white dark:bg-[#181815] shadow-lg p-3 z-50 animate-in fade-in slide-in-from-top-2">
+              <div className="absolute right-0 mt-2 w-80 rounded-lg border border-[#DFDBD2] dark:border-[#2E2D28] bg-white dark:bg-[#181815] shadow-xs p-3 z-50 animate-in fade-in slide-in-from-top-2">
                 <div className="flex items-center justify-between pb-2 border-b border-[#DFDBD2] dark:border-[#2E2D28] text-xs font-semibold text-[#141413] dark:text-[#F2EFE9]">
                   <span>Operational Alerts</span>
                   <span className="text-[10px] text-accent-600 dark:text-accent-400 font-mono tabular-nums">
@@ -328,10 +328,10 @@ export function AdminShell({ user, children, allowedNavHrefs, announcement }: Ad
                     className="flex items-center justify-between py-2.5 px-2 hover:bg-[#EDEAE2] dark:hover:bg-[#22221E] rounded-md text-[#141413] dark:text-[#F2EFE9]"
                   >
                     <div className="flex items-center gap-2">
-                      <AlertTriangle className="h-4 w-4 text-rose-600 dark:text-rose-400" />
+                      <AlertTriangle className="h-4 w-4 text-[#B3261E] dark:text-[#E05A4F]" />
                       <span>Disputes Under Review</span>
                     </div>
-                    <span className="font-bold text-rose-600 dark:text-rose-400 font-mono tabular-nums">
+                    <span className="font-bold text-[#B3261E] dark:text-[#E05A4F] font-mono tabular-nums">
                       {badges["/admin/delivery-reports"]?.count ?? 0}
                     </span>
                   </Link>
@@ -397,7 +397,7 @@ export function AdminShell({ user, children, allowedNavHrefs, announcement }: Ad
             <button
               type="button"
               onClick={handleSignOut}
-              className="hidden sm:flex p-1.5 rounded-md text-[#5C5A54] dark:text-[#9A968C] hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-500/10 transition-colors"
+              className="hidden sm:flex p-1.5 rounded-md text-[#5C5A54] dark:text-[#9A968C] hover:text-[#B3261E] dark:hover:text-[#E05A4F] hover:bg-[#B3261E] transition-colors"
               title="Sign Out"
             >
               <LogOut className="h-4 w-4" />
@@ -495,7 +495,7 @@ export function AdminShell({ user, children, allowedNavHrefs, announcement }: Ad
                                   ? "absolute top-1 right-1 h-3 min-w-[12px] text-[8px]"
                                   : "",
                                 badge.variant === "danger"
-                                  ? "bg-rose-600 dark:bg-rose-500"
+                                  ? "bg-[#B3261E] dark:bg-[#B3261E]/20"
                                   : badge.variant === "warning"
                                   ? "bg-accent-500 dark:bg-accent-400"
                                   : "bg-brand-500 dark:bg-brand-400"

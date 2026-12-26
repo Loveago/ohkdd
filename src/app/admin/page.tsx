@@ -157,17 +157,17 @@ export default async function AdminDashboardPage() {
 
       {/* Emergency Status Alert if halted */}
       {halted && (
-        <div className="rounded-lg border border-rose-500/40 bg-rose-500/10 p-4 text-xs font-medium text-rose-800 dark:text-rose-200 flex items-center justify-between">
+        <div className="rounded-lg border border-[#B3261E]/30 bg-[#B3261E] p-4 text-xs font-medium text-[#B3261E] dark:text-[#E05A4F] flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <span className="flex h-2.5 w-2.5 rounded-full bg-rose-500 animate-ping" />
-            <AlertTriangle className="h-4 w-4 text-rose-500 shrink-0" />
+            <span className="flex h-2.5 w-2.5 rounded-full bg-[#B3261E] animate-ping" />
+            <AlertTriangle className="h-4 w-4 text-[#B3261E] shrink-0" />
             <span>
-              <strong className="text-rose-900 dark:text-white">Order processing is currently HALTED.</strong> All incoming order submissions are blocked platform-wide.
+              <strong className="text-[#B3261E] dark:text-white">Order processing is currently HALTED.</strong> All incoming order submissions are blocked platform-wide.
             </span>
           </div>
           <Link
             href="/admin/settings"
-            className="rounded-md bg-rose-600 px-3.5 py-1.5 font-bold text-white hover:bg-rose-500 transition-colors"
+            className="rounded-md bg-[#B3261E] px-3.5 py-1.5 font-bold text-white hover:bg-[#B3261E] transition-colors"
           >
             Resume Processing →
           </Link>
@@ -205,16 +205,16 @@ export default async function AdminDashboardPage() {
             {pendingDisputesCount > 0 && (
               <Link
                 href="/admin/delivery-reports"
-                className="flex items-center justify-between p-3 rounded-md bg-white dark:bg-[#181815] border border-rose-500/25 dark:border-rose-400/20 hover:border-rose-500 transition-colors"
+                className="flex items-center justify-between p-3 rounded-md bg-white dark:bg-[#181815] border border-[#B3261E]/30 dark:border-[#E05A4F]/30 hover:border-[#B3261E]/30 transition-colors"
               >
                 <div className="flex items-center gap-2.5">
-                  <AlertTriangle className="h-4 w-4 text-rose-500 shrink-0" />
+                  <AlertTriangle className="h-4 w-4 text-[#B3261E] shrink-0" />
                   <div>
                     <div className="font-bold text-[#141413] dark:text-[#F2EFE9] tabular-nums">{pendingDisputesCount} Open Disputes</div>
                     <div className="text-[10px] text-[#5C5A54] dark:text-[#9A968C]">&quot;Not Received&quot; reports</div>
                   </div>
                 </div>
-                <ArrowUpRight className="h-4 w-4 text-rose-500" />
+                <ArrowUpRight className="h-4 w-4 text-[#B3261E]" />
               </Link>
             )}
 
@@ -329,10 +329,10 @@ export default async function AdminDashboardPage() {
           <div className="rounded-md border border-[#DFDBD2] dark:border-[#2E2D28] bg-[#F6F4EF] dark:bg-[#10100E] p-4 space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#B8860B]" />
                 <span className="font-bold text-[#141413] dark:text-[#F2EFE9] text-xs">MTN GHANA</span>
               </div>
-              <span className="rounded-sm bg-amber-500/15 text-amber-700 dark:text-amber-300 px-2 py-0.5 text-[10px] font-mono font-bold">
+              <span className="rounded-sm bg-[#B8860B] text-[#7A5900] dark:text-[#E5B842] px-2 py-0.5 text-[10px] font-mono font-bold">
                 {providerMtnSetting?.value || "DIRECT_API"}
               </span>
             </div>
@@ -358,10 +358,10 @@ export default async function AdminDashboardPage() {
           <div className="rounded-md border border-[#DFDBD2] dark:border-[#2E2D28] bg-[#F6F4EF] dark:bg-[#10100E] p-4 space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <span className="h-2.5 w-2.5 rounded-full bg-rose-500" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#B3261E]" />
                 <span className="font-bold text-[#141413] dark:text-[#F2EFE9] text-xs">TELECEL GHANA</span>
               </div>
-              <span className="rounded-sm bg-rose-500/15 text-rose-700 dark:text-rose-300 px-2 py-0.5 text-[10px] font-mono font-bold">
+              <span className="rounded-sm bg-[#B3261E] text-[#B3261E] dark:text-[#E05A4F] px-2 py-0.5 text-[10px] font-mono font-bold">
                 {providerTelecelSetting?.value || "PROVIDER_API"}
               </span>
             </div>
@@ -441,9 +441,9 @@ export default async function AdminDashboardPage() {
                 <span
                   className={`h-2 w-2 rounded-full shrink-0 ${
                     o.network === "MTN"
-                      ? "bg-amber-400"
+                      ? "bg-[#B8860B]"
                       : o.network === "TELECEL"
-                      ? "bg-rose-500"
+                      ? "bg-[#B3261E]"
                       : "bg-brand-500"
                   }`}
                 />

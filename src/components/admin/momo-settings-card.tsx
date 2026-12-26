@@ -253,7 +253,7 @@ export function MomoSettingsCard() {
           />
         </div>
 
-        <div className="border-t border-slate-100 pt-4 dark:border-white/5">
+        <div className="border-t border-[#DFDBD2] pt-4 dark:border-[#2E2D28]">
           <Button type="submit" disabled={saving}>
             {saving && <Spinner />} Save Settings
           </Button>
@@ -265,24 +265,24 @@ export function MomoSettingsCard() {
         <div>
           <div className="flex items-center gap-2">
             <Smartphone className="h-5 w-5 text-brand-600 dark:text-brand-400" />
-            <h4 className="text-base font-bold text-slate-900 dark:text-white">
+            <h4 className="text-base font-bold text-[#141413] dark:text-white">
               SMS Forwarder Integration &amp; Methods
             </h4>
           </div>
-          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+          <p className="mt-1 text-xs text-[#5C5A54] dark:text-[#9A968C]">
             Configure your Android phone (with your MoMo SIM) to push incoming transaction SMS to your server. Choose whichever configuration method works best for your app:
           </p>
         </div>
 
         {/* Method Selector Tabs */}
-        <div className="flex flex-wrap gap-2 border-b border-slate-100 pb-3 dark:border-white/5 text-xs font-semibold">
+        <div className="flex flex-wrap gap-2 border-b border-[#DFDBD2] pb-3 dark:border-[#2E2D28] text-xs font-semibold">
           <button
             type="button"
             onClick={() => setActiveMethod("query")}
             className={`rounded-lg px-3 py-1.5 transition-colors ${
               activeMethod === "query"
                 ? "bg-brand-600 text-white shadow-sm"
-                : "bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-white/5 dark:text-slate-300 dark:hover:bg-white/10"
+                : "bg-[#EDEAE2] text-[#5C5A54] hover:bg-[#DFDBD2] dark:bg-[#22221E] dark:text-[#D4CFC5] dark:hover:bg-[#2E2D28]"
             }`}
           >
             Method 1: URL Query (Easiest — No Headers)
@@ -293,7 +293,7 @@ export function MomoSettingsCard() {
             className={`rounded-lg px-3 py-1.5 transition-colors ${
               activeMethod === "bearer"
                 ? "bg-brand-600 text-white shadow-sm"
-                : "bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-white/5 dark:text-slate-300 dark:hover:bg-white/10"
+                : "bg-[#EDEAE2] text-[#5C5A54] hover:bg-[#DFDBD2] dark:bg-[#22221E] dark:text-[#D4CFC5] dark:hover:bg-[#2E2D28]"
             }`}
           >
             Method 2: Authorization Header (Standard)
@@ -304,7 +304,7 @@ export function MomoSettingsCard() {
             className={`rounded-lg px-3 py-1.5 transition-colors ${
               activeMethod === "header"
                 ? "bg-brand-600 text-white shadow-sm"
-                : "bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-white/5 dark:text-slate-300 dark:hover:bg-white/10"
+                : "bg-[#EDEAE2] text-[#5C5A54] hover:bg-[#DFDBD2] dark:bg-[#22221E] dark:text-[#D4CFC5] dark:hover:bg-[#2E2D28]"
             }`}
           >
             Method 3: Custom Header (x-forwarder-secret)
@@ -313,7 +313,7 @@ export function MomoSettingsCard() {
 
         {/* Method 1 Content */}
         {activeMethod === "query" && (
-          <div className="rounded-xl border border-brand-200 bg-brand-50/50 p-4 dark:border-brand-500/20 dark:bg-brand-950/20 space-y-3">
+          <div className="rounded-lg border border-brand-200 bg-brand-50/50 p-4 dark:border-brand-500/20 dark:bg-brand-950/20 space-y-3">
             <div className="flex items-center justify-between">
               <div>
                 <span className="text-xs font-bold text-brand-900 dark:text-brand-200 uppercase tracking-wider">
@@ -328,13 +328,13 @@ export function MomoSettingsCard() {
                 size="sm"
                 variant="outline"
                 onClick={() => copyToClipboard(fullUrlWithSecret, setCopiedFullUrl, "Full Webhook URL copied!")}
-                className="shrink-0 bg-white dark:bg-slate-900 text-xs border-brand-300 dark:border-brand-500/40"
+                className="shrink-0 bg-white dark:bg-[#181815] text-xs border-brand-300 dark:border-brand-500/40"
               >
                 {copiedFullUrl ? <Check className="h-3.5 w-3.5 text-forest-500 dark:text-[#34966F] mr-1" /> : <Copy className="h-3.5 w-3.5 mr-1" />}
                 {copiedFullUrl ? "Copied!" : "Copy Full URL"}
               </Button>
             </div>
-            <div className="rounded-lg bg-white p-2.5 font-mono text-xs text-brand-900 dark:bg-[#10100E] dark:text-brand-300 break-all select-all border border-brand-200 dark:border-white/5">
+            <div className="rounded-lg bg-white p-2.5 font-mono text-xs text-brand-900 dark:bg-[#10100E] dark:text-brand-300 break-all select-all border border-brand-200 dark:border-[#2E2D28]">
               {fullUrlWithSecret}
             </div>
           </div>
@@ -342,15 +342,15 @@ export function MomoSettingsCard() {
 
         {/* Method 2 Content */}
         {activeMethod === "bearer" && (
-          <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-4 dark:border-white/10 dark:bg-white/5 space-y-3">
-            <span className="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider block">
+          <div className="rounded-lg border border-[#DFDBD2] bg-[#F6F4EF] p-4 dark:border-[#2E2D28] dark:bg-[#22221E] space-y-3">
+            <span className="text-xs font-bold text-[#141413] dark:text-[#F2EFE9] uppercase tracking-wider block">
               Standard Bearer Authorization Header
             </span>
 
             <div className="space-y-2 text-xs">
-              <div className="rounded-lg bg-white p-3 dark:bg-[#10100E] border border-slate-200/80 dark:border-white/5">
+              <div className="rounded-lg bg-white p-3 dark:bg-[#10100E] border border-[#DFDBD2] dark:border-[#2E2D28]">
                 <div className="flex items-center justify-between">
-                  <span className="text-slate-500 font-medium">Webhook URL:</span>
+                  <span className="text-[#5C5A54] font-medium">Webhook URL:</span>
                   <button
                     type="button"
                     onClick={() => copyToClipboard(webhookUrl, setCopiedWebhook, "Webhook URL copied!")}
@@ -359,14 +359,14 @@ export function MomoSettingsCard() {
                     {copiedWebhook ? "Copied!" : "Copy URL"}
                   </button>
                 </div>
-                <span className="font-mono block mt-1 select-all break-all text-slate-800 dark:text-slate-200">
+                <span className="font-mono block mt-1 select-all break-all text-[#141413] dark:text-[#F2EFE9]">
                   {webhookUrl}
                 </span>
               </div>
 
-              <div className="rounded-lg bg-white p-3 dark:bg-[#10100E] border border-slate-200/80 dark:border-white/5">
+              <div className="rounded-lg bg-white p-3 dark:bg-[#10100E] border border-[#DFDBD2] dark:border-[#2E2D28]">
                 <div className="flex items-center justify-between">
-                  <span className="text-slate-500 font-medium">Header Name / Value:</span>
+                  <span className="text-[#5C5A54] font-medium">Header Name / Value:</span>
                   <button
                     type="button"
                     onClick={() => copyToClipboard(`Bearer ${forwarderSecret}`, setCopiedHeader, "Header value copied!")}
@@ -376,8 +376,8 @@ export function MomoSettingsCard() {
                   </button>
                 </div>
                 <div className="font-mono mt-1 space-y-1">
-                  <div><span className="text-slate-400">Header:</span> <span className="font-semibold text-slate-800 dark:text-slate-200">Authorization</span></div>
-                  <div><span className="text-slate-400">Value:</span> <span className="font-semibold text-brand-600 dark:text-brand-400 select-all">Bearer {forwarderSecret}</span></div>
+                  <div><span className="text-[#5C5A54]">Header:</span> <span className="font-semibold text-[#141413] dark:text-[#F2EFE9]">Authorization</span></div>
+                  <div><span className="text-[#5C5A54]">Value:</span> <span className="font-semibold text-brand-600 dark:text-brand-400 select-all">Bearer {forwarderSecret}</span></div>
                 </div>
               </div>
             </div>
@@ -386,15 +386,15 @@ export function MomoSettingsCard() {
 
         {/* Method 3 Content */}
         {activeMethod === "header" && (
-          <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-4 dark:border-white/10 dark:bg-white/5 space-y-3">
-            <span className="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider block">
+          <div className="rounded-lg border border-[#DFDBD2] bg-[#F6F4EF] p-4 dark:border-[#2E2D28] dark:bg-[#22221E] space-y-3">
+            <span className="text-xs font-bold text-[#141413] dark:text-[#F2EFE9] uppercase tracking-wider block">
               Custom Header (x-forwarder-secret)
             </span>
 
             <div className="space-y-2 text-xs">
-              <div className="rounded-lg bg-white p-3 dark:bg-[#10100E] border border-slate-200/80 dark:border-white/5">
+              <div className="rounded-lg bg-white p-3 dark:bg-[#10100E] border border-[#DFDBD2] dark:border-[#2E2D28]">
                 <div className="flex items-center justify-between">
-                  <span className="text-slate-500 font-medium">Webhook URL:</span>
+                  <span className="text-[#5C5A54] font-medium">Webhook URL:</span>
                   <button
                     type="button"
                     onClick={() => copyToClipboard(webhookUrl, setCopiedWebhook, "Webhook URL copied!")}
@@ -403,14 +403,14 @@ export function MomoSettingsCard() {
                     {copiedWebhook ? "Copied!" : "Copy URL"}
                   </button>
                 </div>
-                <span className="font-mono block mt-1 select-all break-all text-slate-800 dark:text-slate-200">
+                <span className="font-mono block mt-1 select-all break-all text-[#141413] dark:text-[#F2EFE9]">
                   {webhookUrl}
                 </span>
               </div>
 
-              <div className="rounded-lg bg-white p-3 dark:bg-[#10100E] border border-slate-200/80 dark:border-white/5">
+              <div className="rounded-lg bg-white p-3 dark:bg-[#10100E] border border-[#DFDBD2] dark:border-[#2E2D28]">
                 <div className="flex items-center justify-between">
-                  <span className="text-slate-500 font-medium">Header Name / Value:</span>
+                  <span className="text-[#5C5A54] font-medium">Header Name / Value:</span>
                   <button
                     type="button"
                     onClick={() => copyToClipboard(forwarderSecret, setCopiedCustomHeader, "Secret token copied!")}
@@ -420,8 +420,8 @@ export function MomoSettingsCard() {
                   </button>
                 </div>
                 <div className="font-mono mt-1 space-y-1">
-                  <div><span className="text-slate-400">Header:</span> <span className="font-semibold text-slate-800 dark:text-slate-200">x-forwarder-secret</span></div>
-                  <div><span className="text-slate-400">Value:</span> <span className="font-semibold text-brand-600 dark:text-brand-400 select-all">{forwarderSecret}</span></div>
+                  <div><span className="text-[#5C5A54]">Header:</span> <span className="font-semibold text-[#141413] dark:text-[#F2EFE9]">x-forwarder-secret</span></div>
+                  <div><span className="text-[#5C5A54]">Value:</span> <span className="font-semibold text-brand-600 dark:text-brand-400 select-all">{forwarderSecret}</span></div>
                 </div>
               </div>
             </div>
@@ -429,9 +429,9 @@ export function MomoSettingsCard() {
         )}
 
         {/* Android App Setup Templates */}
-        <div className="rounded-xl border border-slate-200/80 bg-slate-50 p-4 dark:border-white/5 dark:bg-white/5 space-y-3">
+        <div className="rounded-lg border border-[#DFDBD2] bg-[#F6F4EF] p-4 dark:border-[#2E2D28] dark:bg-[#22221E] space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider">
+            <span className="text-xs font-bold text-[#141413] dark:text-white uppercase tracking-wider">
               Android App JSON Payload Template
             </span>
             <div className="flex items-center gap-1.5">
@@ -441,7 +441,7 @@ export function MomoSettingsCard() {
                 className={`text-[11px] font-medium px-2 py-0.5 rounded ${
                   activeApp === "macrodroid"
                     ? "bg-brand-600 text-white"
-                    : "text-slate-500 hover:bg-slate-200 dark:hover:bg-white/10"
+                    : "text-[#5C5A54] hover:bg-[#DFDBD2] dark:hover:bg-[#2E2D28]"
                 }`}
               >
                 MacroDroid
@@ -452,7 +452,7 @@ export function MomoSettingsCard() {
                 className={`text-[11px] font-medium px-2 py-0.5 rounded ${
                   activeApp === "smsforwarder"
                     ? "bg-brand-600 text-white"
-                    : "text-slate-500 hover:bg-slate-200 dark:hover:bg-white/10"
+                    : "text-[#5C5A54] hover:bg-[#DFDBD2] dark:hover:bg-[#2E2D28]"
                 }`}
               >
                 SMS Forwarder
@@ -461,7 +461,7 @@ export function MomoSettingsCard() {
           </div>
 
           <div className="relative">
-            <pre className="rounded-lg bg-white p-3 font-mono text-xs text-slate-800 dark:bg-[#10100E] dark:text-slate-200 border border-slate-200/80 dark:border-white/5">
+            <pre className="rounded-lg bg-white p-3 font-mono text-xs text-[#141413] dark:bg-[#10100E] dark:text-[#F2EFE9] border border-[#DFDBD2] dark:border-[#2E2D28]">
               {activeApp === "macrodroid"
                 ? `{\n  "message": "{sms_message}",\n  "from": "{sms_number}"\n}`
                 : `{\n  "message": "[msg]",\n  "from": "[from]"\n}`}
@@ -480,17 +480,17 @@ export function MomoSettingsCard() {
               {copiedTemplate ? "Copied!" : "Copy Template"}
             </button>
           </div>
-          <p className="text-[11px] text-slate-500 dark:text-slate-400">
+          <p className="text-[11px] text-[#5C5A54] dark:text-[#9A968C]">
             HTTP Method: <strong>POST</strong> · Content-Type: <strong>application/json</strong>
           </p>
         </div>
 
         {/* Live Terminal Test cURL */}
-        <div className="rounded-xl border border-slate-200/80 bg-slate-50 p-4 dark:border-white/5 dark:bg-white/5 space-y-2">
+        <div className="rounded-lg border border-[#DFDBD2] bg-[#F6F4EF] p-4 dark:border-[#2E2D28] dark:bg-[#22221E] space-y-2">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-1.5">
-              <Terminal className="h-4 w-4 text-slate-500" />
-              <span className="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider">
+              <Terminal className="h-4 w-4 text-[#5C5A54]" />
+              <span className="text-xs font-bold text-[#141413] dark:text-white uppercase tracking-wider">
                 Instant Verification (cURL Terminal Command)
               </span>
             </div>
@@ -502,10 +502,10 @@ export function MomoSettingsCard() {
               {copiedCurl ? "Copied!" : "Copy Command"}
             </button>
           </div>
-          <pre className="rounded-lg bg-slate-900 p-3 font-mono text-[11px] text-slate-200 overflow-x-auto select-all">
+          <pre className="rounded-lg bg-[#141413] p-3 font-mono text-[11px] text-[#F2EFE9] overflow-x-auto select-all">
             {curlTestCommand}
           </pre>
-          <p className="text-[11px] text-slate-500 dark:text-slate-400">
+          <p className="text-[11px] text-[#5C5A54] dark:text-[#9A968C]">
             Run this command in your computer or VPS terminal to simulate an incoming payment SMS and verify your endpoint responds with <code>&#123;&quot;received&quot;: true&#125;</code>.
           </p>
         </div>

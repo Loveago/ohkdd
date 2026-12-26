@@ -263,41 +263,41 @@ export default function AdminChatPage() {
       />
 
       {/* Main Support Console Workspace */}
-      <div className="flex flex-col md:flex-row h-[calc(100vh-13rem)] min-h-[560px] overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+      <div className="flex flex-col md:flex-row h-[calc(100vh-13rem)] min-h-[560px] overflow-hidden rounded-lg border border-[#DFDBD2] bg-white shadow-sm dark:border-[#2E2D28] dark:bg-[#181815]">
         {/* Left Column: Conversations List */}
         <div
-          className={`flex flex-col border-b md:border-b-0 md:border-r border-slate-200 bg-slate-50/50 dark:border-slate-800 dark:bg-slate-900/50 md:w-80 lg:w-96 shrink-0 ${
+          className={`flex flex-col border-b md:border-b-0 md:border-r border-[#DFDBD2] bg-[#F6F4EF] dark:border-[#2E2D28] dark:bg-[#181815] md:w-80 lg:w-96 shrink-0 ${
             selectedUserId ? "hidden md:flex" : "flex"
           }`}
         >
           {/* Search Header */}
-          <div className="border-b border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-900">
+          <div className="border-b border-[#DFDBD2] bg-white p-3 dark:border-[#2E2D28] dark:bg-[#181815]">
             <div className="relative flex items-center">
-              <Search className="pointer-events-none absolute left-3 h-4 w-4 text-slate-400" />
+              <Search className="pointer-events-none absolute left-3 h-4 w-4 text-[#5C5A54]" />
               <input
                 type="text"
                 placeholder="Search customers by name or email..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="h-9 w-full rounded-xl border border-slate-200 bg-slate-50 pl-9 pr-8 text-xs text-slate-900 placeholder:text-slate-400 focus:border-brand-500 focus:bg-white focus:outline-none dark:border-slate-800 dark:bg-slate-800 dark:text-slate-100"
+                className="h-9 w-full rounded-lg border border-[#DFDBD2] bg-[#F6F4EF] pl-9 pr-8 text-xs text-[#141413] placeholder:text-[#5C5A54]/70 focus:border-brand-500 focus:bg-white focus:outline-none dark:border-[#2E2D28] dark:bg-[#22221E] dark:text-[#F2EFE9]"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
-                  className="absolute right-2.5 rounded-full p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                  className="absolute right-2.5 rounded-full p-1 text-[#5C5A54] hover:text-[#5C5A54] dark:hover:text-[#F2EFE9]"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
               )}
             </div>
 
-            <div className="mt-2.5 flex items-center justify-between text-xs text-slate-500">
-              <span className="font-semibold text-slate-700 dark:text-slate-300">
+            <div className="mt-2.5 flex items-center justify-between text-xs text-[#5C5A54]">
+              <span className="font-semibold text-[#141413] dark:text-[#D4CFC5]">
                 Customer Chats ({filteredConversations.length})
               </span>
               {totalUnread > 0 && (
-                <span className="inline-flex items-center rounded-full bg-red-500 px-2 py-0.5 text-[11px] font-bold text-white">
+                <span className="inline-flex items-center rounded-full bg-[#B3261E] px-2 py-0.5 text-[11px] font-bold text-white">
                   {totalUnread} unread
                 </span>
               )}
@@ -305,13 +305,13 @@ export default function AdminChatPage() {
           </div>
 
           {/* Conversations Scroll List */}
-          <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain divide-y divide-slate-100 dark:divide-slate-800">
+          <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain divide-y divide-[#DFDBD2] dark:divide-[#2E2D28]">
             {loadingList ? (
               <div className="flex justify-center py-16">
                 <Spinner className="h-6 w-6 text-brand-600" />
               </div>
             ) : filteredConversations.length === 0 ? (
-              <div className="p-8 text-center text-xs text-slate-400">
+              <div className="p-8 text-center text-xs text-[#5C5A54]">
                 {searchQuery.trim() ? (
                   <p>No customers match &quot;{searchQuery}&quot;</p>
                 ) : (
@@ -327,7 +327,7 @@ export default function AdminChatPage() {
                     className={`group relative flex w-full items-center transition ${
                       isSelected
                         ? "bg-brand-50 dark:bg-brand-950/40 border-l-4 border-brand-600"
-                        : "hover:bg-slate-100/70 dark:hover:bg-slate-800/40"
+                        : "hover:bg-[#EDEAE2] dark:hover:bg-[#22221E]"
                     }`}
                   >
                     <button
@@ -347,7 +347,7 @@ export default function AdminChatPage() {
                       </div>
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center justify-between">
-                          <p className="truncate text-xs font-bold text-slate-900 dark:text-slate-100">
+                          <p className="truncate text-xs font-bold text-[#141413] dark:text-[#F2EFE9]">
                             {c.userName}
                           </p>
                           {c.unreadCount > 0 && (
@@ -356,8 +356,8 @@ export default function AdminChatPage() {
                             </span>
                           )}
                         </div>
-                        <p className="truncate text-[11px] text-slate-400">{c.userEmail}</p>
-                        <p className="mt-1 truncate text-xs text-slate-600 dark:text-slate-300">
+                        <p className="truncate text-[11px] text-[#5C5A54]">{c.userEmail}</p>
+                        <p className="mt-1 truncate text-xs text-[#5C5A54] dark:text-[#D4CFC5]">
                           {c.lastMessage}
                         </p>
                       </div>
@@ -366,21 +366,21 @@ export default function AdminChatPage() {
                     {/* Delete conversation action */}
                     <div className="pr-3 shrink-0">
                       {confirmDeleteUserId === c.userId ? (
-                        <div className="flex items-center gap-1 rounded bg-red-50 px-2 py-1 border border-red-200 dark:bg-red-950/60 dark:border-red-800 text-[11px] shadow-sm">
-                          <span className="text-red-600 dark:text-red-400 font-medium">Delete?</span>
+                        <div className="flex items-center gap-1 rounded bg-[#B3261E]/10 px-2 py-1 border border-[#B3261E]/30 dark:bg-[#B3261E]/20 dark:border-[#E05A4F]/30 text-[11px] shadow-sm">
+                          <span className="text-[#B3261E] dark:text-[#E05A4F] font-medium">Delete?</span>
                           <button
                             type="button"
                             onClick={() => handleDeleteThread(c.userId)}
                             disabled={deletingThread}
-                            className="font-bold text-red-600 hover:text-red-800 dark:text-red-400 hover:underline"
+                            className="font-bold text-[#B3261E] hover:text-[#B3261E] dark:text-[#E05A4F] hover:underline"
                           >
                             {deletingThread ? "…" : "Yes"}
                           </button>
-                          <span className="text-slate-300">|</span>
+                          <span className="text-[#9A968C]">|</span>
                           <button
                             type="button"
                             onClick={() => setConfirmDeleteUserId(null)}
-                            className="text-slate-500 hover:text-slate-700 dark:text-slate-400"
+                            className="text-[#5C5A54] hover:text-[#141413] dark:text-[#9A968C]"
                           >
                             No
                           </button>
@@ -390,7 +390,7 @@ export default function AdminChatPage() {
                           type="button"
                           onClick={() => setConfirmDeleteUserId(c.userId)}
                           title="Delete thread"
-                          className="opacity-0 group-hover:opacity-100 transition-opacity p-1.5 text-slate-400 hover:text-red-500 dark:hover:text-red-400 rounded-lg hover:bg-red-50 dark:hover:bg-red-950/30"
+                          className="opacity-0 group-hover:opacity-100 transition-opacity p-1.5 text-[#5C5A54] hover:text-[#B3261E] dark:hover:text-[#B3261E] rounded-lg hover:bg-[#B3261E]/10 dark:hover:bg-[#B3261E]/20"
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>
@@ -405,19 +405,19 @@ export default function AdminChatPage() {
 
         {/* Right Column: Chat Thread & Reply Workspace */}
         <div
-          className={`flex flex-1 flex-col min-h-0 bg-white dark:bg-slate-900 ${
+          className={`flex flex-1 flex-col min-h-0 bg-white dark:bg-[#181815] ${
             !selectedUserId ? "hidden md:flex" : "flex"
           }`}
         >
           {selectedUserId && activeConversation ? (
             <>
               {/* Thread Header */}
-              <div className="flex shrink-0 items-center justify-between border-b border-slate-200 bg-slate-50/75 px-4 py-3 dark:border-slate-800 dark:bg-slate-900/60">
+              <div className="flex shrink-0 items-center justify-between border-b border-[#DFDBD2] bg-[#F6F4EF] px-4 py-3 dark:border-[#2E2D28] dark:bg-[#181815]">
                 <div className="flex items-center gap-3 min-w-0">
                   <button
                     type="button"
                     onClick={() => setSelectedUserId(null)}
-                    className="md:hidden rounded-lg p-1 text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-800"
+                    className="md:hidden rounded-lg p-1 text-[#5C5A54] hover:bg-[#DFDBD2] dark:hover:bg-[#22221E]"
                   >
                     ← Back
                   </button>
@@ -425,10 +425,10 @@ export default function AdminChatPage() {
                     {activeConversation.userName.slice(0, 2).toUpperCase()}
                   </div>
                   <div className="min-w-0">
-                    <p className="text-sm font-bold text-slate-900 dark:text-slate-100 truncate">
+                    <p className="text-sm font-bold text-[#141413] dark:text-[#F2EFE9] truncate">
                       {activeConversation.userName}
                     </p>
-                    <p className="text-xs text-slate-500 truncate">
+                    <p className="text-xs text-[#5C5A54] truncate">
                       {activeConversation.userEmail}
                     </p>
                   </div>
@@ -436,13 +436,13 @@ export default function AdminChatPage() {
 
                 <div className="flex items-center gap-2 shrink-0">
                   {confirmDeleteThread ? (
-                    <div className="flex items-center gap-1.5 rounded-lg border border-red-200 bg-red-50 px-2.5 py-1 text-xs text-red-700 dark:border-red-900/50 dark:bg-red-950/50 dark:text-red-300">
+                    <div className="flex items-center gap-1.5 rounded-lg border border-[#B3261E]/30 bg-[#B3261E]/10 px-2.5 py-1 text-xs text-[#B3261E] dark:border-[#E05A4F]/30 dark:bg-[#B3261E]/20 dark:text-[#E05A4F]">
                       <span>Delete conversation?</span>
                       <button
                         type="button"
                         onClick={() => handleDeleteThread(selectedUserId)}
                         disabled={deletingThread}
-                        className="font-bold underline hover:text-red-900 dark:hover:text-red-100"
+                        className="font-bold underline hover:text-[#B3261E] dark:hover:text-[#E05A4F]"
                       >
                         {deletingThread ? "…" : "Confirm"}
                       </button>
@@ -450,7 +450,7 @@ export default function AdminChatPage() {
                       <button
                         type="button"
                         onClick={() => setConfirmDeleteThread(false)}
-                        className="hover:text-slate-700 dark:hover:text-slate-300"
+                        className="hover:text-[#141413] dark:hover:text-[#F2EFE9]"
                       >
                         Cancel
                       </button>
@@ -460,7 +460,7 @@ export default function AdminChatPage() {
                       variant="outline"
                       size="sm"
                       onClick={() => setConfirmDeleteThread(true)}
-                      className="h-8 text-xs text-red-600 hover:bg-red-50 hover:text-red-700 dark:text-red-400 dark:hover:bg-red-950/30"
+                      className="h-8 text-xs text-[#B3261E] hover:bg-[#B3261E]/10 hover:text-[#B3261E] dark:text-[#E05A4F] dark:hover:bg-[#B3261E]/20"
                     >
                       <Trash2 className="h-3.5 w-3.5 mr-1" />
                       Delete Chat
@@ -474,7 +474,7 @@ export default function AdminChatPage() {
                 <div
                   ref={scrollContainerRef}
                   onScroll={handleMessagesScroll}
-                  className="h-full overflow-y-auto overscroll-contain p-6 space-y-4 bg-slate-50/40 dark:bg-slate-900/40"
+                  className="h-full overflow-y-auto overscroll-contain p-6 space-y-4 bg-[#F6F4EF] dark:bg-[#181815]"
                 >
                   {loadingThread && (
                     <div className="flex justify-center py-6">
@@ -483,7 +483,7 @@ export default function AdminChatPage() {
                   )}
 
                   {messages.length === 0 && !loadingThread && (
-                    <div className="py-16 text-center text-xs text-slate-400">
+                    <div className="py-16 text-center text-xs text-[#5C5A54]">
                       No messages yet in this conversation.
                     </div>
                   )}
@@ -501,7 +501,7 @@ export default function AdminChatPage() {
                           }`}
                         >
                           {!isMe && (
-                            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-200 text-xs font-bold text-slate-700 dark:bg-slate-800 dark:text-slate-200">
+                            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#DFDBD2] text-xs font-bold text-[#141413] dark:bg-[#22221E] dark:text-[#F2EFE9]">
                               U
                             </div>
                           )}
@@ -509,7 +509,7 @@ export default function AdminChatPage() {
                             className={`rounded-lg px-4 py-2.5 text-xs leading-relaxed shadow-sm ${
                               isMe
                                 ? "bg-brand-600 text-white rounded-br-none"
-                                : "bg-white text-slate-900 border border-slate-200 rounded-bl-none dark:bg-slate-800 dark:border-slate-700 dark:text-slate-100"
+                                : "bg-white text-[#141413] border border-[#DFDBD2] rounded-bl-none dark:bg-[#22221E] dark:border-[#2E2D28] dark:text-[#F2EFE9]"
                             }`}
                           >
                             <p className="whitespace-pre-wrap break-words select-text">{m.message}</p>
@@ -518,21 +518,21 @@ export default function AdminChatPage() {
                           {/* Staff message deletion action */}
                           <div className="shrink-0 flex items-center self-center">
                             {confirmDeleteMsgId === m.id ? (
-                              <div className="flex items-center gap-1 rounded bg-red-50 px-2 py-0.5 border border-red-200 dark:bg-red-950/70 dark:border-red-800 text-[10px] shadow-sm animate-in fade-in">
-                                <span className="text-red-600 dark:text-red-400 font-medium">Delete?</span>
+                              <div className="flex items-center gap-1 rounded bg-[#B3261E]/10 px-2 py-0.5 border border-[#B3261E]/30 dark:bg-[#B3261E]/20 dark:border-[#E05A4F]/30 text-[10px] shadow-sm animate-in fade-in">
+                                <span className="text-[#B3261E] dark:text-[#E05A4F] font-medium">Delete?</span>
                                 <button
                                   type="button"
                                   onClick={() => handleDeleteMessage(m.id)}
                                   disabled={deletingMsgId === m.id}
-                                  className="font-bold text-red-600 hover:text-red-800 dark:text-red-400 hover:underline"
+                                  className="font-bold text-[#B3261E] hover:text-[#B3261E] dark:text-[#E05A4F] hover:underline"
                                 >
                                   {deletingMsgId === m.id ? "…" : "Yes"}
                                 </button>
-                                <span className="text-slate-300">|</span>
+                                <span className="text-[#9A968C]">|</span>
                                 <button
                                   type="button"
                                   onClick={() => setConfirmDeleteMsgId(null)}
-                                  className="text-slate-500 hover:text-slate-700 dark:text-slate-400"
+                                  className="text-[#5C5A54] hover:text-[#141413] dark:text-[#9A968C]"
                                 >
                                   No
                                 </button>
@@ -542,7 +542,7 @@ export default function AdminChatPage() {
                                 type="button"
                                 onClick={() => setConfirmDeleteMsgId(m.id)}
                                 title="Delete message"
-                                className="opacity-0 group-hover:opacity-100 transition-opacity p-1 text-slate-400 hover:text-red-500 dark:hover:text-red-400 rounded"
+                                className="opacity-0 group-hover:opacity-100 transition-opacity p-1 text-[#5C5A54] hover:text-[#B3261E] dark:hover:text-[#B3261E] rounded"
                               >
                                 <Trash2 className="h-3.5 w-3.5" />
                               </button>
@@ -550,7 +550,7 @@ export default function AdminChatPage() {
                           </div>
                         </div>
 
-                        <div className="mt-1 flex items-center gap-1.5 px-1 text-[11px] text-slate-400">
+                        <div className="mt-1 flex items-center gap-1.5 px-1 text-[11px] text-[#5C5A54]">
                           <span>
                             {new Date(m.createdAt).toLocaleTimeString([], {
                               hour: "2-digit",
@@ -558,12 +558,12 @@ export default function AdminChatPage() {
                             })}
                           </span>
                           {isMe && (
-                            <span className="flex items-center gap-0.5 ml-0.5 text-[10px] text-slate-400 dark:text-slate-500">
+                            <span className="flex items-center gap-0.5 ml-0.5 text-[10px] text-[#5C5A54] dark:text-[#9A968C]">
                               · {m.read ? "Read" : "Sent"}
                               {m.read ? (
                                 <CheckCheck className="h-3.5 w-3.5 text-brand-500 dark:text-brand-400" />
                               ) : (
-                                <Check className="h-3.5 w-3.5 text-slate-400" />
+                                <Check className="h-3.5 w-3.5 text-[#5C5A54]" />
                               )}
                             </span>
                           )}
@@ -578,7 +578,7 @@ export default function AdminChatPage() {
                   <button
                     type="button"
                     onClick={() => scrollToBottom(true)}
-                    className="absolute bottom-4 right-6 z-10 flex items-center gap-1.5 rounded-full bg-slate-900/80 px-3.5 py-1.5 text-xs font-semibold text-white shadow-lg backdrop-blur hover:bg-slate-900 transition animate-in fade-in"
+                    className="absolute bottom-4 right-6 z-10 flex items-center gap-1.5 rounded-full bg-[#141413] px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs backdrop-blur hover:bg-[#141413] transition animate-in fade-in"
                   >
                     <ArrowDown className="h-3.5 w-3.5" />
                     <span>Jump to latest</span>
@@ -589,7 +589,7 @@ export default function AdminChatPage() {
               {/* Message Composer Bar */}
               <form
                 onSubmit={handleSend}
-                className="shrink-0 flex items-center gap-3 border-t border-slate-200 bg-white p-3.5 dark:border-slate-800 dark:bg-slate-900"
+                className="shrink-0 flex items-center gap-3 border-t border-[#DFDBD2] bg-white p-3.5 dark:border-[#2E2D28] dark:bg-[#181815]"
               >
                 <input
                   type="text"
@@ -597,12 +597,12 @@ export default function AdminChatPage() {
                   onChange={(e) => setInput(e.target.value)}
                   placeholder="Type your reply… (Press Enter to send)"
                   disabled={sending}
-                  className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs text-slate-900 placeholder:text-slate-400 outline-none focus:border-brand-500 focus:bg-white dark:border-slate-800 dark:bg-slate-800 dark:text-slate-100"
+                  className="flex-1 rounded-lg border border-[#DFDBD2] bg-[#F6F4EF] px-4 py-2.5 text-xs text-[#141413] placeholder:text-[#5C5A54]/70 outline-none focus:border-brand-500 focus:bg-white dark:border-[#2E2D28] dark:bg-[#22221E] dark:text-[#F2EFE9]"
                 />
                 <Button
                   type="submit"
                   disabled={!input.trim() || sending}
-                  className="h-10 px-5 text-xs font-semibold bg-brand-600 hover:bg-brand-700 text-white rounded-xl shadow-sm"
+                  className="h-10 px-5 text-xs font-semibold bg-brand-600 hover:bg-brand-700 text-white rounded-lg shadow-sm"
                 >
                   <Send className="h-4 w-4 mr-1.5" />
                   Send Reply
@@ -610,14 +610,14 @@ export default function AdminChatPage() {
               </form>
             </>
           ) : (
-            <div className="flex flex-1 flex-col items-center justify-center p-12 text-center text-slate-400">
-              <div className="flex h-16 w-16 items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 mb-4 shadow-sm">
+            <div className="flex flex-1 flex-col items-center justify-center p-12 text-center text-[#5C5A54]">
+              <div className="flex h-16 w-16 items-center justify-center rounded-lg bg-[#EDEAE2] dark:bg-[#22221E] text-[#5C5A54] mb-4 shadow-sm">
                 <MessageSquare className="h-8 w-8" />
               </div>
-              <h3 className="text-base font-bold text-slate-800 dark:text-slate-200">
+              <h3 className="text-base font-bold text-[#141413] dark:text-[#F2EFE9]">
                 No Customer Selected
               </h3>
-              <p className="mt-1 text-xs text-slate-500 max-w-sm">
+              <p className="mt-1 text-xs text-[#5C5A54] max-w-sm">
                 Select a customer conversation from the list on the left to review support messages and reply instantly.
               </p>
             </div>

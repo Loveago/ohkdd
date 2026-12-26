@@ -37,7 +37,7 @@ function CopyRefButton({ text }: { text: string }) {
       type="button"
       onClick={onCopy}
       title="Copy reference"
-      className="inline-flex items-center p-0.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition"
+      className="inline-flex items-center p-0.5 text-[#5C5A54] hover:text-[#5C5A54] dark:hover:text-[#F2EFE9] transition"
     >
       {copied ? <Check className="h-3 w-3 text-forest-500" /> : <Copy className="h-3 w-3" />}
     </button>
@@ -100,29 +100,29 @@ export function AdminUsersTable({
 }) {
   if (loading) {
     return (
-      <div className="flex justify-center py-12 rounded-lg border border-slate-100 bg-white dark:border-slate-800 dark:bg-slate-900">
+      <div className="flex justify-center py-12 rounded-lg border border-[#DFDBD2] bg-white dark:border-[#2E2D28] dark:bg-[#181815]">
         <Spinner className="h-6 w-6 text-brand-600" />
       </div>
     );
   }
 
   return (
-    <div className="rounded-lg border border-slate-100 bg-white dark:border-slate-800 dark:bg-slate-900 overflow-hidden">
+    <div className="rounded-lg border border-[#DFDBD2] bg-white dark:border-[#2E2D28] dark:bg-[#181815] overflow-hidden">
       {data.length === 0 ? (
         <EmptyState icon={Users} title="No users found" />
       ) : (
         <>
           {/* Mobile / Small Screen Card View (< lg) */}
-          <div className="lg:hidden divide-y divide-slate-100 dark:divide-slate-800">
+          <div className="lg:hidden divide-y divide-[#DFDBD2] dark:divide-[#2E2D28]">
             {onSelectAll && (
-              <div className="flex items-center justify-between px-4 py-2.5 bg-slate-50/80 dark:bg-slate-800/40 text-xs">
-                <label className="flex items-center gap-2 font-medium text-slate-600 dark:text-slate-300 cursor-pointer">
+              <div className="flex items-center justify-between px-4 py-2.5 bg-[#F6F4EF] dark:bg-[#22221E] text-xs">
+                <label className="flex items-center gap-2 font-medium text-[#5C5A54] dark:text-[#D4CFC5] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={data.length > 0 && selectedIds.length === data.length}
                     onChange={onSelectAll}
                     aria-label="Select all users"
-                    className="h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500 dark:border-slate-700 dark:bg-slate-800"
+                    className="h-4 w-4 rounded border-[#DFDBD2] text-brand-600 focus:ring-brand-500 dark:border-[#2E2D28] dark:bg-[#22221E]"
                   />
                   <span>Select All Users ({data.length})</span>
                 </label>
@@ -152,7 +152,7 @@ export function AdminUsersTable({
                           checked={isSelected}
                           onChange={() => onSelect(u.id)}
                           aria-label={`Select ${u.name}`}
-                          className="h-4 w-4 shrink-0 rounded border-slate-300 text-brand-600 focus:ring-brand-500 dark:border-slate-700 dark:bg-slate-800"
+                          className="h-4 w-4 shrink-0 rounded border-[#DFDBD2] text-brand-600 focus:ring-brand-500 dark:border-[#2E2D28] dark:bg-[#22221E]"
                         />
                       )}
                       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-50 text-xs font-bold text-brand-700 dark:bg-brand-500/10 dark:text-brand-300">
@@ -160,14 +160,14 @@ export function AdminUsersTable({
                       </div>
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-1.5">
-                          <p className="font-bold text-sm text-slate-900 dark:text-white truncate">
+                          <p className="font-bold text-sm text-[#141413] dark:text-white truncate">
                             {u.name}
                           </p>
-                          <span className="rounded-full bg-slate-100 px-2 py-0.2 text-[10px] font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                          <span className="rounded-full bg-[#EDEAE2] px-2 py-0.2 text-[10px] font-bold text-[#5C5A54] dark:bg-[#22221E] dark:text-[#D4CFC5]">
                             {u.role}
                           </span>
                         </div>
-                        <p className="text-xs text-slate-500 truncate mt-0.5">{u.email}</p>
+                        <p className="text-xs text-[#5C5A54] truncate mt-0.5">{u.email}</p>
                       </div>
                     </div>
 
@@ -186,8 +186,8 @@ export function AdminUsersTable({
                   {/* Card Details Grid */}
                   <div className="grid grid-cols-2 gap-2 text-xs pt-1">
                     {/* Status */}
-                    <div className="rounded-xl bg-slate-50 p-2 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
-                      <span className="text-[10px] uppercase font-bold text-slate-400 block mb-0.5">Status</span>
+                    <div className="rounded-lg bg-[#F6F4EF] p-2 dark:bg-[#22221E] border border-[#DFDBD2] dark:border-[#2E2D28]">
+                      <span className="text-[10px] uppercase font-bold text-[#5C5A54] block mb-0.5">Status</span>
                       <span
                         className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold ${
                           u.status === "ACTIVE"
@@ -195,8 +195,8 @@ export function AdminUsersTable({
                             : u.status === "FROZEN"
                             ? "bg-brand-50 text-brand-700 dark:bg-brand-500/10 dark:text-brand-400 border border-brand-200 dark:border-brand-500/20"
                             : u.status === "PENDING_PAYMENT"
-                            ? "bg-amber-50 text-amber-700 dark:bg-amber-500/10 dark:text-amber-400 border border-amber-200 dark:border-amber-500/20"
-                            : "bg-red-50 text-red-700 dark:bg-red-500/10 dark:text-red-400"
+                            ? "bg-[#B8860B]/10 text-[#7A5900] dark:bg-[#B8860B]/15 dark:text-[#E5B842] border border-[#B8860B]/30 dark:border-[#E5B842]/30"
+                            : "bg-[#B3261E]/10 text-[#B3261E] dark:bg-[#B3261E]/20 dark:text-[#E05A4F]"
                         }`}
                       >
                         {u.status === "FROZEN" && <Snowflake className="h-3 w-3 animate-pulse" />}
@@ -206,8 +206,8 @@ export function AdminUsersTable({
                     </div>
 
                     {/* Wallet Balance */}
-                    <div className="rounded-xl bg-slate-50 p-2 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
-                      <span className="text-[10px] uppercase font-bold text-slate-400 block mb-0.5">Wallet Balance</span>
+                    <div className="rounded-lg bg-[#F6F4EF] p-2 dark:bg-[#22221E] border border-[#DFDBD2] dark:border-[#2E2D28]">
+                      <span className="text-[10px] uppercase font-bold text-[#5C5A54] block mb-0.5">Wallet Balance</span>
                       <Link
                         href={`/admin/wallets?userId=${u.id}`}
                         className="inline-flex items-center gap-1 font-bold text-forest-500 dark:text-[#34966F] hover:underline"
@@ -218,8 +218,8 @@ export function AdminUsersTable({
                     </div>
 
                     {/* Registration Fee */}
-                    <div className="rounded-xl bg-slate-50 p-2 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800 col-span-2">
-                      <span className="text-[10px] uppercase font-bold text-slate-400 block mb-0.5">Registration / Fee</span>
+                    <div className="rounded-lg bg-[#F6F4EF] p-2 dark:bg-[#22221E] border border-[#DFDBD2] dark:border-[#2E2D28] col-span-2">
+                      <span className="text-[10px] uppercase font-bold text-[#5C5A54] block mb-0.5">Registration / Fee</span>
                       {u.registrationPayment ? (
                         <div className="flex flex-wrap items-center justify-between gap-1.5">
                           {u.registrationPayment.status === "APPROVED" ? (
@@ -230,16 +230,16 @@ export function AdminUsersTable({
                               <CheckCircle2 className="h-2.5 w-2.5" /> Paid {formatGHS(u.registrationPayment.amount)}
                             </span>
                           ) : u.registrationPayment.status === "PENDING" ? (
-                            <span className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-bold bg-amber-50 text-amber-700 dark:bg-amber-500/10 dark:text-amber-400 border border-amber-200 dark:border-amber-500/20">
+                            <span className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-bold bg-[#B8860B]/10 text-[#7A5900] dark:bg-[#B8860B]/15 dark:text-[#E5B842] border border-[#B8860B]/30 dark:border-[#E5B842]/30">
                               <Clock className="h-2.5 w-2.5" /> Pending {formatGHS(u.registrationPayment.amount)}
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-bold bg-red-50 text-red-700 dark:bg-red-500/10 dark:text-red-400">
+                            <span className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-bold bg-[#B3261E]/10 text-[#B3261E] dark:bg-[#B3261E]/20 dark:text-[#E05A4F]">
                               {u.registrationPayment.status}
                             </span>
                           )}
                           {u.registrationPayment.reference && (
-                            <div className="flex items-center gap-1 text-[11px] font-mono text-slate-600 dark:text-slate-300">
+                            <div className="flex items-center gap-1 text-[11px] font-mono text-[#5C5A54] dark:text-[#D4CFC5]">
                               <span className="truncate max-w-[140px]" title={u.registrationPayment.reference}>
                                 {u.registrationPayment.reference}
                               </span>
@@ -248,13 +248,13 @@ export function AdminUsersTable({
                           )}
                         </div>
                       ) : (
-                        <span className="text-slate-400 text-xs">Exempt / Free</span>
+                        <span className="text-[#5C5A54] text-xs">Exempt / Free</span>
                       )}
                     </div>
                   </div>
 
                   {/* Mobile Action Buttons Bar */}
-                  <div className="flex flex-wrap items-center gap-1.5 pt-1 border-t border-slate-100 dark:border-slate-800">
+                  <div className="flex flex-wrap items-center gap-1.5 pt-1 border-t border-[#DFDBD2] dark:border-[#2E2D28]">
                     {onViewSales && (
                       <Button
                         size="sm"
@@ -282,10 +282,10 @@ export function AdminUsersTable({
                         size="sm"
                         variant="outline"
                         onClick={() => onManualDebit(u)}
-                        className="h-8 px-2.5 text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/20 border-rose-200 dark:border-rose-900/40"
+                        className="h-8 px-2.5 text-xs font-semibold text-[#B3261E] dark:text-[#E05A4F] hover:bg-[#B3261E]/10 dark:hover:bg-[#B3261E]/20 border-[#B3261E]/30 dark:border-[#E05A4F]/30"
                         title="Manual wallet debit"
                       >
-                        <MinusCircle className="h-3 w-3 mr-1 text-rose-600 dark:text-rose-400" /> Debit
+                        <MinusCircle className="h-3 w-3 mr-1 text-[#B3261E] dark:text-[#E05A4F]" /> Debit
                       </Button>
                     )}
                     {onToggleFreeze && u.role !== "ADMIN" && (
@@ -295,7 +295,7 @@ export function AdminUsersTable({
                         onClick={() => onToggleFreeze(u)}
                         className={`h-8 px-2.5 text-xs font-semibold ${
                           u.status === "FROZEN"
-                            ? "text-amber-600 border-amber-300 hover:bg-amber-50 dark:hover:bg-amber-500/10"
+                            ? "text-[#8F6700] border-[#B8860B]/30 hover:bg-[#B8860B]/10 dark:hover:bg-[#B8860B]"
                             : "text-brand-600 border-brand-300 hover:bg-brand-50 dark:hover:bg-brand-500/10"
                         }`}
                         title={u.status === "FROZEN" ? "Unfreeze user account" : "Freeze user account"}
@@ -321,7 +321,7 @@ export function AdminUsersTable({
                         size="sm"
                         variant="outline"
                         onClick={() => onDelete(u)}
-                        className="h-8 px-2 text-xs text-rose-600 border-rose-200 hover:bg-rose-50 hover:border-rose-300 dark:text-rose-400 dark:border-rose-900/50 dark:hover:bg-rose-950/30 ml-auto"
+                        className="h-8 px-2 text-xs text-[#B3261E] border-[#B3261E]/30 hover:bg-[#B3261E]/10 hover:border-[#B3261E]/30 dark:text-[#E05A4F] dark:border-[#E05A4F]/30 dark:hover:bg-[#B3261E]/20 ml-auto"
                         title="Delete user account"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
@@ -337,7 +337,7 @@ export function AdminUsersTable({
           <div className="hidden lg:block overflow-x-auto">
             <table className="w-full text-sm text-left">
               <thead>
-                <tr className="border-b border-slate-100 text-xs text-slate-500 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30">
+                <tr className="border-b border-[#DFDBD2] text-xs text-[#5C5A54] dark:border-[#2E2D28] bg-[#F6F4EF] dark:bg-[#22221E]">
                   {onSelectAll && (
                     <th className="w-10 px-3 py-3 text-center whitespace-nowrap">
                       <input
@@ -345,7 +345,7 @@ export function AdminUsersTable({
                         checked={data.length > 0 && selectedIds.length === data.length}
                         onChange={onSelectAll}
                         aria-label="Select all users"
-                        className="h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500 dark:border-slate-700 dark:bg-slate-800"
+                        className="h-4 w-4 rounded border-[#DFDBD2] text-brand-600 focus:ring-brand-500 dark:border-[#2E2D28] dark:bg-[#22221E]"
                       />
                     </th>
                   )}
@@ -358,18 +358,18 @@ export function AdminUsersTable({
                   <th className="px-4 py-3 font-semibold whitespace-nowrap">Orders</th>
                   <th className="px-4 py-3 font-semibold whitespace-nowrap">Last Login</th>
                   {/* Sticky Actions Header pinned to the right edge */}
-                  <th className="sticky right-0 z-20 bg-white dark:bg-slate-900 px-4 py-3 text-right font-semibold whitespace-nowrap shadow-[-8px_0_12px_-4px_rgba(0,0,0,0.06)] dark:shadow-[-8px_0_12px_-4px_rgba(0,0,0,0.4)]">
+                  <th className="sticky right-0 z-20 bg-white dark:bg-[#181815] px-4 py-3 text-right font-semibold whitespace-nowrap shadow-[-8px_0_12px_-4px_rgba(0,0,0,0.06)] dark:shadow-[-8px_0_12px_-4px_rgba(0,0,0,0.4)]">
                     Actions
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              <tbody className="divide-y divide-[#DFDBD2] dark:divide-[#2E2D28]">
                 {data.map((u) => {
                   const isSelected = selectedIds.includes(u.id);
                   return (
                     <tr
                       key={u.id}
-                      className={`group transition hover:bg-slate-50 dark:hover:bg-slate-800/60 ${
+                      className={`group transition hover:bg-[#F6F4EF] dark:hover:bg-[#22221E] ${
                         isSelected ? "bg-brand-50/40 dark:bg-brand-950/20" : ""
                       }`}
                     >
@@ -380,20 +380,20 @@ export function AdminUsersTable({
                             checked={isSelected}
                             onChange={() => onSelect(u.id)}
                             aria-label={`Select ${u.name}`}
-                            className="h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500 dark:border-slate-700 dark:bg-slate-800"
+                            className="h-4 w-4 rounded border-[#DFDBD2] text-brand-600 focus:ring-brand-500 dark:border-[#2E2D28] dark:bg-[#22221E]"
                           />
                         </td>
                       )}
                       <td className="px-4 py-3 whitespace-nowrap">
                         <div className="flex items-center gap-2.5">
-                          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-100 font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300 text-xs">
+                          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#EDEAE2] font-bold text-[#5C5A54] dark:bg-[#22221E] dark:text-[#D4CFC5] text-xs">
                             {u.name.slice(0, 2).toUpperCase()}
                           </div>
                           <div>
-                            <p className="font-semibold text-slate-900 dark:text-white leading-tight">
+                            <p className="font-semibold text-[#141413] dark:text-white leading-tight">
                               {u.name}
                             </p>
-                            <p className="text-xs text-slate-500 dark:text-slate-400">{u.email}</p>
+                            <p className="text-xs text-[#5C5A54] dark:text-[#9A968C]">{u.email}</p>
                           </div>
                         </div>
                       </td>
@@ -406,8 +406,8 @@ export function AdminUsersTable({
                               : u.status === "FROZEN"
                               ? "bg-brand-50 text-brand-700 dark:bg-brand-500/10 dark:text-brand-400 border border-brand-200 dark:border-brand-500/20"
                               : u.status === "PENDING_PAYMENT"
-                              ? "bg-amber-50 text-amber-700 dark:bg-amber-500/10 dark:text-amber-400 border border-amber-200 dark:border-amber-500/20"
-                              : "bg-red-50 text-red-700 dark:bg-red-500/10 dark:text-red-400"
+                              ? "bg-[#B8860B]/10 text-[#7A5900] dark:bg-[#B8860B]/15 dark:text-[#E5B842] border border-[#B8860B]/30 dark:border-[#E5B842]/30"
+                              : "bg-[#B3261E]/10 text-[#B3261E] dark:bg-[#B3261E]/20 dark:text-[#E05A4F]"
                           }`}
                         >
                           {u.status === "FROZEN" && <Snowflake className="h-3 w-3 animate-pulse" />}
@@ -427,17 +427,17 @@ export function AdminUsersTable({
                                   <CheckCircle2 className="h-2.5 w-2.5" /> Paid {formatGHS(u.registrationPayment.amount)}
                                 </span>
                               ) : u.registrationPayment.status === "PENDING" ? (
-                                <span className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-bold bg-amber-50 text-amber-700 dark:bg-amber-500/10 dark:text-amber-400 border border-amber-200 dark:border-amber-500/20">
+                                <span className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-bold bg-[#B8860B]/10 text-[#7A5900] dark:bg-[#B8860B]/15 dark:text-[#E5B842] border border-[#B8860B]/30 dark:border-[#E5B842]/30">
                                   <Clock className="h-2.5 w-2.5" /> Pending {formatGHS(u.registrationPayment.amount)}
                                 </span>
                               ) : (
-                                <span className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-bold bg-red-50 text-red-700 dark:bg-red-500/10 dark:text-red-400">
+                                <span className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-bold bg-[#B3261E]/10 text-[#B3261E] dark:bg-[#B3261E]/20 dark:text-[#E05A4F]">
                                   {u.registrationPayment.status}
                                 </span>
                               )}
                             </div>
                             {u.registrationPayment.reference && (
-                              <div className="flex items-center gap-1 text-[11px] font-mono text-slate-600 dark:text-slate-300">
+                              <div className="flex items-center gap-1 text-[11px] font-mono text-[#5C5A54] dark:text-[#D4CFC5]">
                                 <span
                                   className="truncate max-w-[125px]"
                                   title={u.registrationPayment.note || u.registrationPayment.reference}
@@ -449,7 +449,7 @@ export function AdminUsersTable({
                             )}
                           </div>
                         ) : (
-                          <span className="text-xs text-slate-400">Exempt / Free</span>
+                          <span className="text-xs text-[#5C5A54]">Exempt / Free</span>
                         )}
                       </td>
                       <td className="px-4 py-3 font-bold text-forest-500 dark:text-[#34966F] whitespace-nowrap">
@@ -468,7 +468,7 @@ export function AdminUsersTable({
                             <Ticket className="h-3 w-3" /> {u.signupCodeUsage.signupCode.code}
                           </span>
                         ) : (
-                          <span className="text-slate-400">—</span>
+                          <span className="text-[#5C5A54]">—</span>
                         )}
                       </td>
                       <td className="px-4 py-3 text-xs whitespace-nowrap">
@@ -486,19 +486,19 @@ export function AdminUsersTable({
                           u._count.orders
                         )}
                       </td>
-                      <td className="px-4 py-3 text-slate-500 text-xs whitespace-nowrap">
+                      <td className="px-4 py-3 text-[#5C5A54] text-xs whitespace-nowrap">
                         {u.lastLoginAt ? formatDateTime(u.lastLoginAt) : "Never"}
                       </td>
 
                       {/* Sticky Actions Column on Desktop */}
-                      <td className="sticky right-0 z-10 bg-white group-hover:bg-slate-50 dark:bg-slate-900 dark:group-hover:bg-slate-800 px-4 py-3 text-right shadow-[-8px_0_12px_-4px_rgba(0,0,0,0.06)] dark:shadow-[-8px_0_12px_-4px_rgba(0,0,0,0.4)] whitespace-nowrap">
+                      <td className="sticky right-0 z-10 bg-white group-hover:bg-[#F6F4EF] dark:bg-[#181815] dark:group-hover:bg-[#22221E] px-4 py-3 text-right shadow-[-8px_0_12px_-4px_rgba(0,0,0,0.06)] dark:shadow-[-8px_0_12px_-4px_rgba(0,0,0,0.4)] whitespace-nowrap">
                         <div className="flex justify-end gap-1.5 items-center">
                           {/* EDIT PROFILE BUTTON FIRST AND PROMINENT */}
                           <Button
                             size="sm"
                             variant="outline"
                             onClick={() => onEdit(u)}
-                            className="h-7 text-xs font-bold text-slate-800 bg-white hover:bg-slate-100 border-slate-300 shadow-2xs dark:bg-slate-800 dark:text-slate-100 dark:border-slate-700 dark:hover:bg-slate-700"
+                            className="h-7 text-xs font-bold text-[#141413] bg-white hover:bg-[#EDEAE2] border-[#DFDBD2] shadow-2xs dark:bg-[#22221E] dark:text-[#F2EFE9] dark:border-[#2E2D28] dark:hover:bg-[#2E2D28]"
                             title="Edit user profile"
                           >
                             <Pencil className="h-3 w-3 mr-1 text-brand-600 dark:text-brand-400" /> Edit
@@ -533,10 +533,10 @@ export function AdminUsersTable({
                               size="sm"
                               variant="outline"
                               onClick={() => onManualDebit(u)}
-                              className="h-7 text-xs text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/20 border-rose-200 dark:border-rose-900/40"
+                              className="h-7 text-xs text-[#B3261E] dark:text-[#E05A4F] hover:bg-[#B3261E]/10 dark:hover:bg-[#B3261E]/20 border-[#B3261E]/30 dark:border-[#E05A4F]/30"
                               title="Manual wallet debit"
                             >
-                              <MinusCircle className="h-3 w-3 text-rose-600 dark:text-rose-400" /> Debit
+                              <MinusCircle className="h-3 w-3 text-[#B3261E] dark:text-[#E05A4F]" /> Debit
                             </Button>
                           )}
                           {onActivate && u.status === "PENDING_PAYMENT" && (
@@ -558,7 +558,7 @@ export function AdminUsersTable({
                               onClick={() => onToggleFreeze(u)}
                               className={`h-7 text-xs ${
                                 u.status === "FROZEN"
-                                  ? "text-amber-600 border-amber-300 hover:bg-amber-50 dark:hover:bg-amber-500/10"
+                                  ? "text-[#8F6700] border-[#B8860B]/30 hover:bg-[#B8860B]/10 dark:hover:bg-[#B8860B]"
                                   : "text-brand-600 border-brand-300 hover:bg-brand-50 dark:hover:bg-brand-500/10"
                               }`}
                               title={u.status === "FROZEN" ? "Unfreeze user account" : "Freeze user account"}
@@ -572,7 +572,7 @@ export function AdminUsersTable({
                               size="sm"
                               variant="outline"
                               onClick={() => onDelete(u)}
-                              className="h-7 text-xs text-rose-600 border-rose-200 hover:bg-rose-50 hover:border-rose-300 dark:text-rose-400 dark:border-rose-900/50 dark:hover:bg-rose-950/30"
+                              className="h-7 text-xs text-[#B3261E] border-[#B3261E]/30 hover:bg-[#B3261E]/10 hover:border-[#B3261E]/30 dark:text-[#E05A4F] dark:border-[#E05A4F]/30 dark:hover:bg-[#B3261E]/20"
                               title="Delete user account"
                             >
                               <Trash2 className="h-3 w-3" />

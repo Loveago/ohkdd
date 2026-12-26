@@ -125,66 +125,66 @@ export default function AdminNotificationsPage() {
 
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="rounded-lg border border-slate-200 dark:border-[#2E2D28] bg-white dark:bg-[#181815] p-4 flex items-center gap-3">
-          <div className="h-10 w-10 rounded-xl bg-brand-500/10 text-[#C84B2A] dark:text-[#E2603C] flex items-center justify-center">
+        <div className="rounded-lg border border-[#DFDBD2] dark:border-[#2E2D28] bg-white dark:bg-[#181815] p-4 flex items-center gap-3">
+          <div className="h-10 w-10 rounded-lg bg-brand-500/10 text-[#C84B2A] dark:text-[#E2603C] flex items-center justify-center">
             <Megaphone className="h-5 w-5" />
           </div>
           <div>
-            <div className="text-xl font-black text-slate-900 dark:text-white font-mono">{totalCount}</div>
-            <div className="text-xs text-slate-500 dark:text-slate-400">Total Notifications Sent</div>
+            <div className="text-xl font-black text-[#141413] dark:text-white font-mono">{totalCount}</div>
+            <div className="text-xs text-[#5C5A54] dark:text-[#9A968C]">Total Notifications Sent</div>
           </div>
         </div>
 
-        <div className="rounded-lg border border-slate-200 dark:border-[#2E2D28] bg-white dark:bg-[#181815] p-4 flex items-center gap-3">
-          <div className="h-10 w-10 rounded-xl bg-amber-500/15 text-amber-500 flex items-center justify-center">
+        <div className="rounded-lg border border-[#DFDBD2] dark:border-[#2E2D28] bg-white dark:bg-[#181815] p-4 flex items-center gap-3">
+          <div className="h-10 w-10 rounded-lg bg-[#B8860B] text-[#8F6700] flex items-center justify-center">
             <Clock className="h-5 w-5" />
           </div>
           <div>
-            <div className="text-xl font-black text-slate-900 dark:text-white font-mono">{unreadCount}</div>
-            <div className="text-xs text-slate-500 dark:text-slate-400">Unread by Recipients</div>
+            <div className="text-xl font-black text-[#141413] dark:text-white font-mono">{unreadCount}</div>
+            <div className="text-xs text-[#5C5A54] dark:text-[#9A968C]">Unread by Recipients</div>
           </div>
         </div>
 
-        <div className="rounded-lg border border-slate-200 dark:border-[#2E2D28] bg-white dark:bg-[#181815] p-4 flex items-center gap-3">
-          <div className="h-10 w-10 rounded-xl bg-brand-500/10 text-[#C84B2A] dark:text-[#E2603C] flex items-center justify-center">
+        <div className="rounded-lg border border-[#DFDBD2] dark:border-[#2E2D28] bg-white dark:bg-[#181815] p-4 flex items-center gap-3">
+          <div className="h-10 w-10 rounded-lg bg-brand-500/10 text-[#C84B2A] dark:text-[#E2603C] flex items-center justify-center">
             <ShieldCheck className="h-5 w-5" />
           </div>
           <div>
             <div className="text-xl font-bold text-[#C84B2A] dark:text-[#E2603C] font-mono">Real-time</div>
-            <div className="text-xs text-slate-500 dark:text-slate-400">In-App Push Active</div>
+            <div className="text-xs text-[#5C5A54] dark:text-[#9A968C]">In-App Push Active</div>
           </div>
         </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Broadcast Form (5 cols) */}
-        <div className="lg:col-span-5 rounded-lg border border-slate-200 dark:border-[#2E2D28] bg-white dark:bg-[#181815] p-5 space-y-4">
-          <div className="flex items-center gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
+        <div className="lg:col-span-5 rounded-lg border border-[#DFDBD2] dark:border-[#2E2D28] bg-white dark:bg-[#181815] p-5 space-y-4">
+          <div className="flex items-center gap-2 pb-3 border-b border-[#DFDBD2] dark:border-[#2E2D28]">
             <Send className="h-4 w-4 text-[#C84B2A] dark:text-[#E2603C]" />
-            <h3 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider">
+            <h3 className="text-sm font-bold text-[#141413] dark:text-white uppercase tracking-wider">
               Compose Broadcast
             </h3>
           </div>
 
           <form onSubmit={handleBroadcast} className="space-y-4 text-xs">
             <div className="space-y-1.5">
-              <Label className="text-slate-700 dark:text-slate-300">Notification Title</Label>
+              <Label className="text-[#141413] dark:text-[#D4CFC5]">Notification Title</Label>
               <Input
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g. MTN Network Notice or Promo Alert"
-                className="bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white"
+                className="bg-[#F6F4EF] dark:bg-[#181815] border-[#DFDBD2] dark:border-[#2E2D28] text-[#141413] dark:text-white"
                 required
               />
             </div>
 
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1.5">
-                <Label className="text-slate-700 dark:text-slate-300">Severity / Type</Label>
+                <Label className="text-[#141413] dark:text-[#D4CFC5]">Severity / Type</Label>
                 <select
                   value={type}
                   onChange={(e) => setType(e.target.value)}
-                  className="w-full h-9 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 px-3 text-xs text-slate-900 dark:text-white outline-none focus:border-[#C84B2A] dark:focus:border-[#E2603C]"
+                  className="w-full h-9 rounded-lg border border-[#DFDBD2] dark:border-[#2E2D28] bg-[#F6F4EF] dark:bg-[#181815] px-3 text-xs text-[#141413] dark:text-white outline-none focus:border-[#C84B2A] dark:focus:border-[#E2603C]"
                 >
                   <option value="INFO">Information (Blue)</option>
                   <option value="SUCCESS">Success (Emerald)</option>
@@ -194,11 +194,11 @@ export default function AdminNotificationsPage() {
               </div>
 
               <div className="space-y-1.5">
-                <Label className="text-slate-700 dark:text-slate-300">Recipient Audience</Label>
+                <Label className="text-[#141413] dark:text-[#D4CFC5]">Recipient Audience</Label>
                 <select
                   value={targetRole}
                   onChange={(e) => setTargetRole(e.target.value)}
-                  className="w-full h-9 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 px-3 text-xs text-slate-900 dark:text-white outline-none focus:border-[#C84B2A] dark:focus:border-[#E2603C]"
+                  className="w-full h-9 rounded-lg border border-[#DFDBD2] dark:border-[#2E2D28] bg-[#F6F4EF] dark:bg-[#181815] px-3 text-xs text-[#141413] dark:text-white outline-none focus:border-[#C84B2A] dark:focus:border-[#E2603C]"
                 >
                   <option value="ALL">All Users & Resellers</option>
                   <option value="RESELLER">Resellers Only</option>
@@ -209,23 +209,23 @@ export default function AdminNotificationsPage() {
             </div>
 
             <div className="space-y-1.5">
-              <Label className="text-slate-700 dark:text-slate-300">Action Link (Optional URL)</Label>
+              <Label className="text-[#141413] dark:text-[#D4CFC5]">Action Link (Optional URL)</Label>
               <Input
                 value={link}
                 onChange={(e) => setLink(e.target.value)}
                 placeholder="/dashboard/billing or /dashboard/packages"
-                className="bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white"
+                className="bg-[#F6F4EF] dark:bg-[#181815] border-[#DFDBD2] dark:border-[#2E2D28] text-[#141413] dark:text-white"
               />
             </div>
 
             <div className="space-y-1.5">
-              <Label className="text-slate-700 dark:text-slate-300">Message Body</Label>
+              <Label className="text-[#141413] dark:text-[#D4CFC5]">Message Body</Label>
               <Textarea
                 rows={4}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Type the announcement details here..."
-                className="bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white"
+                className="bg-[#F6F4EF] dark:bg-[#181815] border-[#DFDBD2] dark:border-[#2E2D28] text-[#141413] dark:text-white"
                 required
               />
             </div>
@@ -251,15 +251,15 @@ export default function AdminNotificationsPage() {
         </div>
 
         {/* Recent Broadcasts List (7 cols) */}
-        <div className="lg:col-span-7 rounded-lg border border-slate-200 dark:border-[#2E2D28] bg-white dark:bg-[#181815] p-5 space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+        <div className="lg:col-span-7 rounded-lg border border-[#DFDBD2] dark:border-[#2E2D28] bg-white dark:bg-[#181815] p-5 space-y-4">
+          <div className="flex items-center justify-between pb-3 border-b border-[#DFDBD2] dark:border-[#2E2D28]">
             <div className="flex items-center gap-2">
               <Bell className="h-4 w-4 text-[#C84B2A] dark:text-[#E2603C]" />
-              <h3 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider">
+              <h3 className="text-sm font-bold text-[#141413] dark:text-white uppercase tracking-wider">
                 Recent Broadcasts &amp; Alerts
               </h3>
             </div>
-            <span className="text-[11px] text-slate-500 dark:text-slate-400 font-mono">
+            <span className="text-[11px] text-[#5C5A54] dark:text-[#9A968C] font-mono">
               {notifications.length} logged
             </span>
           </div>
@@ -269,7 +269,7 @@ export default function AdminNotificationsPage() {
               <Spinner className="h-6 w-6 text-[#C84B2A] dark:text-[#E2603C]" />
             </div>
           ) : notifications.length === 0 ? (
-            <div className="py-12 text-center text-xs text-slate-400">
+            <div className="py-12 text-center text-xs text-[#5C5A54]">
               No notifications dispatched yet. Use the form to send your first announcement.
             </div>
           ) : (
@@ -277,7 +277,7 @@ export default function AdminNotificationsPage() {
               {notifications.map((n) => (
                 <div
                   key={n.id}
-                  className="rounded-xl border border-slate-200 dark:border-slate-800/80 bg-slate-50 dark:bg-slate-900/60 p-3.5 text-xs space-y-2 hover:border-[#C84B2A]/40 dark:hover:border-[#E2603C]/40 transition-colors"
+                  className="rounded-lg border border-[#DFDBD2] dark:border-[#2E2D28] bg-[#F6F4EF] dark:bg-[#181815] p-3.5 text-xs space-y-2 hover:border-[#C84B2A]/40 dark:hover:border-[#E2603C]/40 transition-colors"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex items-center gap-2">
@@ -286,26 +286,26 @@ export default function AdminNotificationsPage() {
                           n.type === "SUCCESS"
                             ? "bg-forest-500"
                             : n.type === "WARNING"
-                            ? "bg-amber-400"
+                            ? "bg-[#B8860B]"
                             : n.type === "DANGER"
-                            ? "bg-rose-400"
+                            ? "bg-[#E05A4F]"
                             : "bg-brand-400"
                         }`}
                       />
-                      <span className="font-bold text-slate-900 dark:text-white">{n.title}</span>
-                      <span className="rounded bg-slate-200 dark:bg-slate-800 px-1.5 py-0.5 text-[10px] text-slate-600 dark:text-slate-400 font-mono">
+                      <span className="font-bold text-[#141413] dark:text-white">{n.title}</span>
+                      <span className="rounded bg-[#DFDBD2] dark:bg-[#22221E] px-1.5 py-0.5 text-[10px] text-[#5C5A54] dark:text-[#9A968C] font-mono">
                         {n.targetRole ? `AUDIENCE: ${n.targetRole}` : "BROADCAST: ALL"}
                       </span>
                     </div>
 
                     <div className="flex items-center gap-2">
-                      <span className="text-[10px] text-slate-400 font-mono">
+                      <span className="text-[10px] text-[#5C5A54] font-mono">
                         {formatDateTime(n.createdAt)}
                       </span>
                       <button
                         type="button"
                         onClick={() => handleDelete(n.id)}
-                        className="text-slate-400 hover:text-rose-500 p-1 transition-colors"
+                        className="text-[#5C5A54] hover:text-[#B3261E] p-1 transition-colors"
                         title="Delete"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
@@ -313,7 +313,7 @@ export default function AdminNotificationsPage() {
                     </div>
                   </div>
 
-                  <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-[11px]">{n.message}</p>
+                  <p className="text-[#5C5A54] dark:text-[#D4CFC5] leading-relaxed text-[11px]">{n.message}</p>
 
                   {n.link && (
                     <div className="pt-1">

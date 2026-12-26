@@ -90,7 +90,7 @@ export function AddNumberModal({
               </span>
             </div>
           )}
-          <p className="text-[11px] text-slate-500">
+          <p className="text-[11px] text-[#5C5A54]">
             Accepts native MTN (024, 025, 053, 054, 055, 059) and ported numbers (Telecel / AirtelTigo).
           </p>
         </div>

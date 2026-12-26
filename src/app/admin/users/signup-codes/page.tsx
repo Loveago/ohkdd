@@ -330,21 +330,21 @@ export default function AdminSignupCodesPage() {
       />
 
       {/* Global Signup Requirement Setting Banner */}
-      <div className="rounded-lg border border-slate-200/80 bg-white p-5 shadow-sm dark:border-white/5 dark:bg-[#181815]">
+      <div className="rounded-lg border border-[#DFDBD2] bg-white p-5 shadow-sm dark:border-[#2E2D28] dark:bg-[#181815]">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <span className="text-xs font-bold text-brand-600 dark:text-brand-400 uppercase tracking-wider flex items-center gap-1.5">
               <Settings className="h-3.5 w-3.5" /> Registration Policy
             </span>
-            <h3 className="text-base font-bold text-slate-900 dark:text-white mt-0.5">
+            <h3 className="text-base font-bold text-[#141413] dark:text-white mt-0.5">
               Signup Code Requirement
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+            <p className="text-xs text-[#5C5A54] dark:text-[#9A968C] mt-1">
               Controls whether new users need a code to register on okdata. Changes apply immediately.
             </p>
           </div>
 
-          <div className="flex items-center gap-1.5 rounded-xl border border-slate-200 p-1 dark:border-white/10 bg-slate-50 dark:bg-white/5">
+          <div className="flex items-center gap-1.5 rounded-lg border border-[#DFDBD2] p-1 dark:border-[#2E2D28] bg-[#F6F4EF] dark:bg-[#22221E]">
             {(["DISABLED", "OPTIONAL", "REQUIRED"] as const).map((m) => (
               <button
                 key={m}
@@ -354,7 +354,7 @@ export default function AdminSignupCodesPage() {
                 className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
                   mode === m
                     ? "bg-brand-600 text-white shadow-sm"
-                    : "text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
+                    : "text-[#5C5A54] hover:text-[#141413] dark:text-[#D4CFC5] dark:hover:text-white"
                 }`}
               >
                 {m}
@@ -397,7 +397,7 @@ export default function AdminSignupCodesPage() {
       </div>
 
       {/* Codes Table */}
-      <div className="overflow-hidden rounded-lg border border-slate-200/80 bg-white shadow-sm dark:border-white/5 dark:bg-[#181815]">
+      <div className="overflow-hidden rounded-lg border border-[#DFDBD2] bg-white shadow-sm dark:border-[#2E2D28] dark:bg-[#181815]">
         {loading ? (
           <div className="flex justify-center py-12">
             <Spinner className="h-6 w-6 text-brand-600" />
@@ -411,7 +411,7 @@ export default function AdminSignupCodesPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-slate-100 bg-slate-50/50 text-xs text-slate-500 dark:border-white/5 dark:bg-white/[0.02]">
+              <thead className="border-b border-[#DFDBD2] bg-[#F6F4EF] text-xs text-[#5C5A54] dark:border-[#2E2D28] dark:bg-white/[0.02]">
                 <tr>
                   <th className="px-4 py-3 font-semibold">Code</th>
                   <th className="px-4 py-3 font-semibold">Uses / Limit</th>
@@ -423,11 +423,11 @@ export default function AdminSignupCodesPage() {
                   <th className="px-4 py-3 text-right font-semibold">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-white/5">
+              <tbody className="divide-y divide-[#DFDBD2] dark:divide-[#2E2D28]">
                 {data.map((item) => {
                   const remaining = item.maxUses !== null ? Math.max(0, item.maxUses - item.usageCount) : "∞";
                   return (
-                    <tr key={item.id} className="hover:bg-slate-50/80 dark:hover:bg-white/[0.02]">
+                    <tr key={item.id} className="hover:bg-[#F6F4EF] dark:hover:bg-white/[0.02]">
                       <td className="px-4 py-3">
                         <span className="font-mono font-bold text-brand-600 dark:text-brand-400 text-sm">
                           {item.code}
@@ -445,20 +445,20 @@ export default function AdminSignupCodesPage() {
                             item.status === "ACTIVE"
                               ? "bg-forest-500/10 text-forest-500 dark:bg-forest-500/10 dark:text-[#34966F]"
                               : item.status === "EXHAUSTED"
-                              ? "bg-amber-50 text-amber-700 dark:bg-amber-500/10 dark:text-amber-400"
-                              : "bg-red-50 text-red-700 dark:bg-red-500/10 dark:text-red-400"
+                              ? "bg-[#B8860B]/10 text-[#7A5900] dark:bg-[#B8860B]/15 dark:text-[#E5B842]"
+                              : "bg-[#B3261E]/10 text-[#B3261E] dark:bg-[#B3261E]/20 dark:text-[#E05A4F]"
                           }`}
                         >
                           {item.status}
                         </span>
                       </td>
-                      <td className="px-4 py-3 text-xs text-slate-500">
+                      <td className="px-4 py-3 text-xs text-[#5C5A54]">
                         {item.expiresAt ? formatDateTime(item.expiresAt) : "Never"}
                       </td>
-                      <td className="px-4 py-3 text-xs text-slate-500 max-w-[150px] truncate" title={item.notes ?? ""}>
+                      <td className="px-4 py-3 text-xs text-[#5C5A54] max-w-[150px] truncate" title={item.notes ?? ""}>
                         {item.notes ?? "—"}
                       </td>
-                      <td className="px-4 py-3 text-xs text-slate-400">
+                      <td className="px-4 py-3 text-xs text-[#5C5A54]">
                         {formatDateTime(item.createdAt)}
                       </td>
                       <td className="px-4 py-3 text-right">
@@ -485,7 +485,7 @@ export default function AdminSignupCodesPage() {
                             size="sm"
                             variant="outline"
                             onClick={() => handleDelete(item)}
-                            className="h-7 text-xs text-red-600 hover:bg-red-50"
+                            className="h-7 text-xs text-[#B3261E] hover:bg-[#B3261E]/10"
                             title="Delete code"
                           >
                             <Trash2 className="h-3 w-3" />
@@ -501,8 +501,8 @@ export default function AdminSignupCodesPage() {
         )}
 
         {pages > 1 && (
-          <div className="flex items-center justify-between border-t border-slate-100 px-4 py-3 text-xs dark:border-white/5">
-            <span className="text-slate-500">
+          <div className="flex items-center justify-between border-t border-[#DFDBD2] px-4 py-3 text-xs dark:border-[#2E2D28]">
+            <span className="text-[#5C5A54]">
               Page {page} of {pages} ({total} codes)
             </span>
             <div className="flex gap-2">
@@ -540,7 +540,7 @@ export default function AdminSignupCodesPage() {
               onChange={(e) => setNewCode(e.target.value)}
               required
             />
-            <p className="text-[11px] text-slate-500">Case-insensitive. Automatically converted to uppercase.</p>
+            <p className="text-[11px] text-[#5C5A54]">Case-insensitive. Automatically converted to uppercase.</p>
           </div>
 
           <div className="space-y-1.5">
@@ -691,16 +691,16 @@ export default function AdminSignupCodesPage() {
               description="No user has registered using this code yet."
             />
           ) : (
-            <div className="divide-y divide-slate-100 dark:divide-white/5">
+            <div className="divide-y divide-[#DFDBD2] dark:divide-[#2E2D28]">
               {usages.map((u) => (
                 <div key={u.id} className="py-2.5 flex items-center justify-between text-xs">
                   <div>
-                    <p className="font-semibold text-slate-800 dark:text-slate-200">{u.user.name}</p>
-                    <p className="text-slate-500">{u.user.email}</p>
+                    <p className="font-semibold text-[#141413] dark:text-[#F2EFE9]">{u.user.name}</p>
+                    <p className="text-[#5C5A54]">{u.user.email}</p>
                   </div>
                   <div className="text-right">
-                    <span className="text-slate-400 block">{formatDateTime(u.usedAt)}</span>
-                    <span className="text-[10px] rounded bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5">
+                    <span className="text-[#5C5A54] block">{formatDateTime(u.usedAt)}</span>
+                    <span className="text-[10px] rounded bg-[#EDEAE2] dark:bg-[#22221E] px-1.5 py-0.5">
                       {u.user.role}
                     </span>
                   </div>

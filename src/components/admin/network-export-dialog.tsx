@@ -167,7 +167,7 @@ export function NetworkExportDialog({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm"
+        className="fixed inset-0 bg-[#10100E] backdrop-blur-[2px]"
         onClick={onClose}
         aria-hidden
       />
@@ -176,7 +176,7 @@ export function NetworkExportDialog({
       <div
         role="dialog"
         aria-modal="true"
-        className="relative z-10 flex max-h-[90vh] w-full max-w-md flex-col overflow-hidden rounded-lg border border-slate-200 bg-white shadow-2xl dark:border-white/10 dark:bg-[#181815]"
+        className="relative z-10 flex max-h-[90vh] w-full max-w-md flex-col overflow-hidden rounded-lg border border-[#DFDBD2] bg-white shadow-xs dark:border-[#2E2D28] dark:bg-[#181815]"
       >
         {/* Header */}
         <div className="flex items-start justify-between gap-4 p-6 pb-4">
@@ -187,18 +187,18 @@ export function NetworkExportDialog({
                 — {pendingCount} PENDING Orders
               </span>
             </h2>
-            <p className="mt-1.5 text-sm text-slate-500 dark:text-slate-400">
+            <p className="mt-1.5 text-sm text-[#5C5A54] dark:text-[#9A968C]">
               Export matching order lines to Excel and create a tracked batch. Use
               filters below to narrow by role, user, or volume (MB).
             </p>
-            <p className="mt-2 text-xs text-slate-400 dark:text-slate-500">
+            <p className="mt-2 text-xs text-[#5C5A54] dark:text-[#9A968C]">
               {pendingCount} pending · {pendingGb} GB · {formatGHS(pendingAmount)}.
               Filters may reduce the export.
             </p>
           </div>
           <button
             onClick={onClose}
-            className="mt-0.5 shrink-0 rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-white/5"
+            className="mt-0.5 shrink-0 rounded-md p-1 text-[#5C5A54] hover:bg-[#EDEAE2] hover:text-[#5C5A54] dark:hover:bg-[#22221E]"
             aria-label="Close"
           >
             <X className="h-4 w-4" />
@@ -208,11 +208,11 @@ export function NetworkExportDialog({
         {/* Scrollable body */}
         <div className="flex-1 overflow-y-auto px-6 pb-2">
           {/* Filters box */}
-          <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-white/5 dark:bg-white/[0.02]">
-            <p className="mb-0.5 text-sm font-semibold text-slate-700 dark:text-slate-200">
+          <div className="rounded-lg border border-[#DFDBD2] bg-[#F6F4EF] p-4 dark:border-[#2E2D28] dark:bg-white/[0.02]">
+            <p className="mb-0.5 text-sm font-semibold text-[#141413] dark:text-[#F2EFE9]">
               Filters
             </p>
-            <p className="mb-4 text-xs text-slate-400 dark:text-slate-500">
+            <p className="mb-4 text-xs text-[#5C5A54] dark:text-[#9A968C]">
               Optional. Volume values use the same units as order lines (MB).
               Exact volume overrides min/max if set.
             </p>
@@ -312,7 +312,7 @@ export function NetworkExportDialog({
           <div className="mt-5">
             <Label htmlFor="export-target-status" className="mb-1.5 block">
               Change status to{" "}
-              <span className="font-normal text-slate-400">(required)</span>
+              <span className="font-normal text-[#5C5A54]">(required)</span>
             </Label>
             <Select
               id="export-target-status"
@@ -328,7 +328,7 @@ export function NetworkExportDialog({
                 </option>
               ))}
             </Select>
-            <p className="mt-1.5 text-xs text-slate-400 dark:text-slate-500">
+            <p className="mt-1.5 text-xs text-[#5C5A54] dark:text-[#9A968C]">
               Defaults to <strong>Processing</strong>. Orders left unchanged when
               set to &quot;Pending (keep as-is)&quot;.
             </p>
@@ -336,7 +336,7 @@ export function NetworkExportDialog({
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-end gap-3 border-t border-slate-100 p-4 dark:border-white/5">
+        <div className="flex items-center justify-end gap-3 border-t border-[#DFDBD2] p-4 dark:border-[#2E2D28]">
           <Button variant="outline" onClick={onClose} disabled={exporting}>
             Cancel
           </Button>

@@ -23,7 +23,7 @@ const BATCH_STATUSES = ["PENDING", "PROCESSING", "COMPLETED", "FAILED", "CANCELL
 const STOREFRONT_STATUSES = ["PENDING", "PROCESSING", "COMPLETED", "AWAITING_PAYMENT", "FAILED", "REFUNDED"];
 
 const selectCls =
-  "h-9 rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-900 outline-none transition focus:border-brand-500 placeholder:text-slate-400 dark:border-white/10 dark:bg-[#181815] dark:text-slate-100 dark:placeholder:text-slate-500 caret-brand-600 dark:caret-brand-400 [&>option]:bg-white dark:[&>option]:bg-[#181815]";
+  "h-9 rounded-lg border border-[#DFDBD2] bg-white px-3 text-sm text-[#141413] outline-none transition focus:border-brand-500 placeholder:text-[#5C5A54]/70 dark:border-[#2E2D28] dark:bg-[#181815] dark:text-[#F2EFE9] dark:placeholder:text-[#9A968C]/60 caret-brand-600 dark:caret-brand-400 [&>option]:bg-white dark:[&>option]:bg-[#181815]";
 
 type ViewMode = "batches" | "single" | "storefront" | "api";
 
@@ -352,7 +352,7 @@ export default function AdminOrdersPage() {
           <div className="flex flex-wrap items-center gap-2.5">
             <span>{pageTitle}</span>
             {pendingOrdersCount > 0 && (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 border border-amber-500/30 px-2.5 py-0.5 text-xs font-bold text-amber-600 dark:text-amber-400">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#B8860B] border border-[#B8860B]/30 px-2.5 py-0.5 text-xs font-bold text-[#8F6700] dark:text-[#E5B842]">
                 <Clock className="h-3.5 w-3.5" />
                 {pendingOrdersCount} Pending
               </span>
@@ -363,22 +363,22 @@ export default function AdminOrdersPage() {
         actions={
           <div className="flex flex-wrap items-center gap-2">
             {displayTime && (
-              <span className="hidden text-xs text-slate-400 dark:text-slate-500 md:inline">
+              <span className="hidden text-xs text-[#5C5A54] dark:text-[#9A968C] md:inline">
                 Updated {displayTime.toLocaleTimeString()}
               </span>
             )}
             {intervalSeconds > 0 && (
-              <span className="hidden text-xs text-slate-400 dark:text-slate-500 sm:flex items-center gap-1 font-mono min-w-[50px]">
+              <span className="hidden text-xs text-[#5C5A54] dark:text-[#9A968C] sm:flex items-center gap-1 font-mono min-w-[50px]">
                 {isRefreshing ? (
                   <span className="flex items-center gap-1 text-brand-600 dark:text-brand-400 font-medium">
                     <RefreshCw className="h-3 w-3 animate-spin" />
                     Updating...
                   </span>
                 ) : isPaused ? (
-                  <span className="text-amber-500 font-medium">Paused</span>
+                  <span className="text-[#8F6700] font-medium">Paused</span>
                 ) : (
                   <>
-                    <Clock className="h-3 w-3 text-slate-400" />
+                    <Clock className="h-3 w-3 text-[#5C5A54]" />
                     {secondsRemaining}s
                   </>
                 )}
@@ -388,7 +388,7 @@ export default function AdminOrdersPage() {
               <button
                 type="button"
                 onClick={togglePause}
-                className="rounded-lg border border-slate-200 bg-white p-1.5 text-xs text-slate-600 transition hover:bg-slate-50 dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:bg-white/10 cursor-pointer"
+                className="rounded-lg border border-[#DFDBD2] bg-white p-1.5 text-xs text-[#5C5A54] transition hover:bg-[#F6F4EF] dark:border-[#2E2D28] dark:bg-[#22221E] dark:text-[#D4CFC5] dark:hover:bg-[#2E2D28] cursor-pointer"
                 title={isManuallyPaused ? "Resume auto-refresh" : "Pause auto-refresh"}
               >
                 {isManuallyPaused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
@@ -409,19 +409,19 @@ export default function AdminOrdersPage() {
             </Button>
             <Link
               href="/admin/order-api-logs"
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 dark:border-white/10 dark:bg-white/5 dark:text-slate-200 dark:hover:bg-white/10"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#DFDBD2] bg-white px-3 text-xs font-semibold text-[#141413] shadow-sm transition hover:bg-[#F6F4EF] dark:border-[#2E2D28] dark:bg-[#22221E] dark:text-[#F2EFE9] dark:hover:bg-[#2E2D28]"
               title="View provider dispatch logs and failures"
             >
               <Activity className="h-3.5 w-3.5 text-[#C84B2A] dark:text-[#E2603C]" />
               <span>Provider API Logs</span>
             </Link>
-            <div className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white p-1 text-xs font-semibold dark:border-white/10 dark:bg-white/5">
+            <div className="flex items-center gap-1.5 rounded-lg border border-[#DFDBD2] bg-white p-1 text-xs font-semibold dark:border-[#2E2D28] dark:bg-[#22221E]">
               <button
                 onClick={() => switchView("single")}
                 className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1 transition ${
                   viewMode === "single"
                     ? "bg-[#C84B2A] dark:bg-[#E2603C] text-white font-bold"
-                    : "text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
+                    : "text-[#5C5A54] hover:text-[#141413] dark:text-[#9A968C] dark:hover:text-[#F2EFE9]"
                 }`}
               >
                 <Search className="h-3.5 w-3.5" /> Single Orders
@@ -431,7 +431,7 @@ export default function AdminOrdersPage() {
                 className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1 transition ${
                   viewMode === "api"
                     ? "bg-[#C84B2A] dark:bg-[#E2603C] text-white font-bold"
-                    : "text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
+                    : "text-[#5C5A54] hover:text-[#141413] dark:text-[#9A968C] dark:hover:text-[#F2EFE9]"
                 }`}
               >
                 <Code2 className="h-3.5 w-3.5" /> API Orders
@@ -441,7 +441,7 @@ export default function AdminOrdersPage() {
                 className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1 transition ${
                   viewMode === "storefront"
                     ? "bg-[#C84B2A] dark:bg-[#E2603C] text-white font-bold"
-                    : "text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
+                    : "text-[#5C5A54] hover:text-[#141413] dark:text-[#9A968C] dark:hover:text-[#F2EFE9]"
                 }`}
               >
                 <Store className="h-3.5 w-3.5" /> Storefront
@@ -451,7 +451,7 @@ export default function AdminOrdersPage() {
                 className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1 transition ${
                   viewMode === "batches"
                     ? "bg-[#C84B2A] dark:bg-[#E2603C] text-white font-bold"
-                    : "text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
+                    : "text-[#5C5A54] hover:text-[#141413] dark:text-[#9A968C] dark:hover:text-[#F2EFE9]"
                 }`}
               >
                 <Layers className="h-3.5 w-3.5" /> Batches Archive
@@ -540,7 +540,7 @@ export default function AdminOrdersPage() {
 
           {/* Page size select */}
           <div className="flex items-center gap-1.5">
-            <span className="text-xs text-slate-500 dark:text-slate-400">Show:</span>
+            <span className="text-xs text-[#5C5A54] dark:text-[#9A968C]">Show:</span>
             <select
               className={selectCls}
               value={pageSize}
@@ -578,7 +578,7 @@ export default function AdminOrdersPage() {
 
       {/* Bulk action bar — Batches */}
       {viewMode === "batches" && selectedBatchIds.size > 0 && (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-brand-500/20 bg-brand-50/70 p-3 text-xs font-semibold text-brand-900 dark:bg-brand-500/10 dark:text-brand-200">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-brand-500/20 bg-brand-50/70 p-3 text-xs font-semibold text-brand-900 dark:bg-brand-500/10 dark:text-brand-200">
           <span>{selectedBatchIds.size} batch(es) selected</span>
           <div className="flex flex-wrap items-center gap-1.5">
             <Button size="sm" variant="outline" onClick={() => handleBulkBatchStatus("Pending")}>
@@ -596,7 +596,7 @@ export default function AdminOrdersPage() {
             <button
               type="button"
               onClick={() => setSelectedBatchIds(new Set())}
-              className="ml-2 text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
+              className="ml-2 text-[#5C5A54] hover:text-[#141413] dark:text-[#9A968C] dark:hover:text-[#F2EFE9]"
             >
               Clear
             </button>
@@ -606,7 +606,7 @@ export default function AdminOrdersPage() {
 
       {/* Bulk action bar — Single orders & API orders */}
       {(viewMode === "single" || viewMode === "api") && selectedOrderIds.size > 0 && (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-brand-500/20 bg-brand-50/70 p-3 text-xs font-semibold text-brand-900 dark:bg-brand-500/10 dark:text-brand-200">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-brand-500/20 bg-brand-50/70 p-3 text-xs font-semibold text-brand-900 dark:bg-brand-500/10 dark:text-brand-200">
           <div className="flex items-center gap-2">
             <span>{selectedOrderIds.size} order(s) selected</span>
             {(() => {
@@ -646,7 +646,7 @@ export default function AdminOrdersPage() {
             <button
               type="button"
               onClick={() => setSelectedOrderIds(new Set())}
-              className="ml-2 text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 cursor-pointer"
+              className="ml-2 text-[#5C5A54] hover:text-[#141413] dark:text-[#9A968C] dark:hover:text-[#F2EFE9] cursor-pointer"
             >
               Clear
             </button>

@@ -273,17 +273,17 @@ export default function AdminAffiliatesPage() {
   return (
     <div className="space-y-6">
       {/* ── HEADER ─────────────────────────────────────────────────────────── */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 dark:border-[#22221E] pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#DFDBD2] dark:border-[#22221E] pb-5">
         <div>
           <div className="flex items-center gap-2.5">
             <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-500/10 text-[#C84B2A] dark:text-[#E2603C] border border-[#C84B2A]/30 dark:border-[#E2603C]/30">
               <Share2 className="h-5 w-5" />
             </div>
             <div>
-              <h1 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">
+              <h1 className="text-xl sm:text-2xl font-black text-[#141413] dark:text-white tracking-tight">
                 Affiliate Network Management
               </h1>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-[#5C5A54] dark:text-[#9A968C]">
                 Track top referring agents, inspect sub-agent downlines, review wholesale pricing sheets, and process payouts.
               </p>
             </div>
@@ -297,7 +297,7 @@ export default function AdminAffiliatesPage() {
               loadAffiliates();
               if (activeTab === "withdrawals") loadWithdrawals();
             }}
-            className="flex items-center gap-1.5 rounded-xl border border-slate-200 dark:border-[#22221E] bg-white dark:bg-[#10100E] px-3.5 py-2 text-xs font-bold text-slate-700 dark:text-slate-200 hover:border-[#C84B2A] dark:hover:border-[#E2603C] transition cursor-pointer"
+            className="flex items-center gap-1.5 rounded-lg border border-[#DFDBD2] dark:border-[#22221E] bg-white dark:bg-[#10100E] px-3.5 py-2 text-xs font-bold text-[#141413] dark:text-[#F2EFE9] hover:border-[#C84B2A] dark:hover:border-[#E2603C] transition cursor-pointer"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin text-[#C84B2A] dark:text-[#E2603C]" : ""}`} />
             <span>Refresh</span>
@@ -308,67 +308,67 @@ export default function AdminAffiliatesPage() {
       {/* ── KPI STATS CARDS ─────────────────────────────────────────────────── */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {/* Main Referring Agents */}
-        <div className="rounded-lg border border-slate-200 dark:border-[#22221E] bg-white dark:bg-[#10100E] p-4 shadow-sm space-y-1">
-          <div className="flex items-center justify-between text-slate-400 text-xs font-bold">
+        <div className="rounded-lg border border-[#DFDBD2] dark:border-[#22221E] bg-white dark:bg-[#10100E] p-4 shadow-sm space-y-1">
+          <div className="flex items-center justify-between text-[#5C5A54] text-xs font-bold">
             <span>Main Affiliates</span>
             <Share2 className="h-4 w-4 text-[#C84B2A] dark:text-[#E2603C]" />
           </div>
-          <div className="text-2xl font-black text-slate-900 dark:text-white">
+          <div className="text-2xl font-black text-[#141413] dark:text-white">
             {stats.totalMainAffiliates}
           </div>
-          <p className="text-[11px] text-slate-500 font-medium">Agents with affiliate links/codes</p>
+          <p className="text-[11px] text-[#5C5A54] font-medium">Agents with affiliate links/codes</p>
         </div>
 
         {/* Total Sub-Agents */}
-        <div className="rounded-lg border border-slate-200 dark:border-[#22221E] bg-white dark:bg-[#10100E] p-4 shadow-sm space-y-1">
-          <div className="flex items-center justify-between text-slate-400 text-xs font-bold">
+        <div className="rounded-lg border border-[#DFDBD2] dark:border-[#22221E] bg-white dark:bg-[#10100E] p-4 shadow-sm space-y-1">
+          <div className="flex items-center justify-between text-[#5C5A54] text-xs font-bold">
             <span>Total Sub-Agents</span>
             <Users className="h-4 w-4 text-brand-400" />
           </div>
           <div className="text-2xl font-black text-brand-400 font-mono">
             {stats.totalSubAgents}
           </div>
-          <p className="text-[11px] text-slate-500 font-medium">Users referred under main agents</p>
+          <p className="text-[11px] text-[#5C5A54] font-medium">Users referred under main agents</p>
         </div>
 
         {/* Total Paid Commissions */}
-        <div className="rounded-lg border border-slate-200 dark:border-[#22221E] bg-white dark:bg-[#10100E] p-4 shadow-sm space-y-1">
-          <div className="flex items-center justify-between text-slate-400 text-xs font-bold">
+        <div className="rounded-lg border border-[#DFDBD2] dark:border-[#22221E] bg-white dark:bg-[#10100E] p-4 shadow-sm space-y-1">
+          <div className="flex items-center justify-between text-[#5C5A54] text-xs font-bold">
             <span>Total Commissions</span>
             <TrendingUp className="h-4 w-4 text-[#34966F]" />
           </div>
           <div className="text-2xl font-black text-[#C84B2A] dark:text-[#E2603C] font-mono">
             GH₵ {stats.totalCommissionsEarned.toFixed(2)}
           </div>
-          <p className="text-[11px] text-slate-500 font-medium">
+          <p className="text-[11px] text-[#5C5A54] font-medium">
             From {stats.totalCommissionsCount} sub-agent sales
           </p>
         </div>
 
         {/* Pending Payouts */}
-        <div className="rounded-lg border border-slate-200 dark:border-[#22221E] bg-white dark:bg-[#10100E] p-4 shadow-sm space-y-1">
-          <div className="flex items-center justify-between text-slate-400 text-xs font-bold">
+        <div className="rounded-lg border border-[#DFDBD2] dark:border-[#22221E] bg-white dark:bg-[#10100E] p-4 shadow-sm space-y-1">
+          <div className="flex items-center justify-between text-[#5C5A54] text-xs font-bold">
             <span>Pending Payouts</span>
-            <Banknote className="h-4 w-4 text-amber-400" />
+            <Banknote className="h-4 w-4 text-[#B8860B]" />
           </div>
-          <div className="text-2xl font-black text-amber-400 font-mono">
+          <div className="text-2xl font-black text-[#B8860B] font-mono">
             GH₵ {stats.pendingWithdrawalsAmount.toFixed(2)}
           </div>
-          <p className="text-[11px] text-slate-500 font-medium">
+          <p className="text-[11px] text-[#5C5A54] font-medium">
             {stats.pendingWithdrawalsCount} payout{stats.pendingWithdrawalsCount === 1 ? "" : "s"} awaiting approval
           </p>
         </div>
       </div>
 
       {/* ── NAVIGATION TABS ─────────────────────────────────────────────────── */}
-      <div className="flex items-center gap-1.5 border-b border-slate-200 dark:border-[#22221E] pb-2 overflow-x-auto">
+      <div className="flex items-center gap-1.5 border-b border-[#DFDBD2] dark:border-[#22221E] pb-2 overflow-x-auto">
         <button
           type="button"
           onClick={() => setActiveTab("hierarchy")}
-          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-black transition cursor-pointer whitespace-nowrap ${
+          className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-black transition cursor-pointer whitespace-nowrap ${
             activeTab === "hierarchy"
               ? "bg-[#C84B2A] dark:bg-[#E2603C] text-white"
-              : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-[#10100E]"
+              : "text-[#5C5A54] dark:text-[#9A968C] hover:text-[#141413] dark:hover:text-white hover:bg-[#EDEAE2] dark:hover:bg-[#10100E]"
           }`}
         >
           <Share2 className="h-4 w-4" />
@@ -381,10 +381,10 @@ export default function AdminAffiliatesPage() {
         <button
           type="button"
           onClick={() => setActiveTab("subagents")}
-          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-black transition cursor-pointer whitespace-nowrap ${
+          className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-black transition cursor-pointer whitespace-nowrap ${
             activeTab === "subagents"
               ? "bg-[#C84B2A] dark:bg-[#E2603C] text-white"
-              : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-[#10100E]"
+              : "text-[#5C5A54] dark:text-[#9A968C] hover:text-[#141413] dark:hover:text-white hover:bg-[#EDEAE2] dark:hover:bg-[#10100E]"
           }`}
         >
           <Users className="h-4 w-4" />
@@ -397,16 +397,16 @@ export default function AdminAffiliatesPage() {
         <button
           type="button"
           onClick={() => setActiveTab("withdrawals")}
-          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-black transition cursor-pointer whitespace-nowrap ${
+          className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-black transition cursor-pointer whitespace-nowrap ${
             activeTab === "withdrawals"
               ? "bg-[#C84B2A] dark:bg-[#E2603C] text-white"
-              : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-[#10100E]"
+              : "text-[#5C5A54] dark:text-[#9A968C] hover:text-[#141413] dark:hover:text-white hover:bg-[#EDEAE2] dark:hover:bg-[#10100E]"
           }`}
         >
           <Banknote className="h-4 w-4" />
           <span>Affiliate Payout Requests</span>
           {stats.pendingWithdrawalsCount > 0 && (
-            <span className="rounded-full bg-amber-500 text-slate-950 px-1.5 py-0.2 text-[10px] font-black animate-pulse">
+            <span className="rounded-full bg-[#B8860B] text-[#141413] px-1.5 py-0.2 text-[10px] font-black animate-pulse">
               {stats.pendingWithdrawalsCount}
             </span>
           )}
@@ -419,13 +419,13 @@ export default function AdminAffiliatesPage() {
           {/* Filters Bar */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="relative flex-1 max-w-md">
-              <Search className="h-4 w-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+              <Search className="h-4 w-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#5C5A54] pointer-events-none" />
               <input
                 type="text"
                 placeholder="Search main affiliate, email, affiliate code, or sub-agent..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-white dark:bg-[#10100E] border border-slate-200 dark:border-[#22221E] rounded-xl pl-9 pr-4 py-2 text-xs text-slate-900 dark:text-white placeholder:text-slate-500 outline-none focus:border-[#C84B2A] dark:focus:border-[#E2603C]"
+                className="w-full bg-white dark:bg-[#10100E] border border-[#DFDBD2] dark:border-[#22221E] rounded-lg pl-9 pr-4 py-2 text-xs text-[#141413] dark:text-white placeholder:text-[#5C5A54]/70 outline-none focus:border-[#C84B2A] dark:focus:border-[#E2603C]"
               />
             </div>
 
@@ -433,7 +433,7 @@ export default function AdminAffiliatesPage() {
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="bg-white dark:bg-[#10100E] border border-slate-200 dark:border-[#22221E] rounded-xl px-3 py-2 text-xs font-bold text-slate-700 dark:text-slate-200 outline-none focus:border-[#C84B2A] dark:focus:border-[#E2603C]"
+                className="bg-white dark:bg-[#10100E] border border-[#DFDBD2] dark:border-[#22221E] rounded-lg px-3 py-2 text-xs font-bold text-[#141413] dark:text-[#F2EFE9] outline-none focus:border-[#C84B2A] dark:focus:border-[#E2603C]"
               >
                 <option value="ALL">All Statuses</option>
                 <option value="ACTIVE">Active</option>
@@ -443,17 +443,17 @@ export default function AdminAffiliatesPage() {
           </div>
 
           {/* Table Container */}
-          <div className="rounded-lg border border-slate-200 dark:border-[#22221E] bg-white dark:bg-[#10100E] overflow-hidden shadow-sm">
+          <div className="rounded-lg border border-[#DFDBD2] dark:border-[#22221E] bg-white dark:bg-[#10100E] overflow-hidden shadow-sm">
             {loading ? (
               <div className="flex flex-col items-center justify-center p-12 space-y-3">
                 <Spinner className="h-8 w-8 text-[#C84B2A] dark:text-[#E2603C]" />
-                <p className="text-xs text-slate-400">Loading affiliate records…</p>
+                <p className="text-xs text-[#5C5A54]">Loading affiliate records…</p>
               </div>
             ) : affiliates.length === 0 ? (
               <div className="p-12 text-center space-y-2">
-                <Share2 className="h-10 w-10 text-slate-500 mx-auto opacity-40" />
+                <Share2 className="h-10 w-10 text-[#5C5A54] mx-auto opacity-40" />
                 <h3 className="text-sm font-bold text-white">No Affiliates Found</h3>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-[#5C5A54]">
                   {searchQuery ? "No agents matched your search criteria." : "No agents have created an affiliate link or recruited sub-agents yet."}
                 </p>
               </div>
@@ -461,7 +461,7 @@ export default function AdminAffiliatesPage() {
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse">
                   <thead>
-                    <tr className="border-b border-slate-200 dark:border-[#22221E] bg-slate-50 dark:bg-[#10100E] text-slate-400 uppercase text-[10px] font-black tracking-wider">
+                    <tr className="border-b border-[#DFDBD2] dark:border-[#22221E] bg-[#F6F4EF] dark:bg-[#10100E] text-[#5C5A54] uppercase text-[10px] font-black tracking-wider">
                       <th className="py-3 px-4">Main Agent</th>
                       <th className="py-3 px-4">Affiliate Code</th>
                       <th className="py-3 px-4">Sub-Agents</th>
@@ -471,22 +471,22 @@ export default function AdminAffiliatesPage() {
                       <th className="py-3 px-4 text-right">Downline Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-[#22221E]/60">
+                  <tbody className="divide-y divide-[#DFDBD2] dark:divide-[#22221E]/60">
                     {affiliates.map((aff) => (
                       <tr
                         key={aff.id}
-                        className="hover:bg-slate-50/80 dark:hover:bg-[#10100E]/60 transition"
+                        className="hover:bg-[#F6F4EF] dark:hover:bg-[#10100E]/60 transition"
                       >
                         {/* Main Agent Column */}
                         <td className="py-3 px-4">
-                          <div className="font-bold text-slate-900 dark:text-white">
+                          <div className="font-bold text-[#141413] dark:text-white">
                             {aff.name}
                           </div>
-                          <div className="text-[11px] text-slate-400 font-mono">
+                          <div className="text-[11px] text-[#5C5A54] font-mono">
                             {aff.email}
                           </div>
                           {aff.phone && (
-                            <div className="text-[10px] text-slate-500 font-mono">
+                            <div className="text-[10px] text-[#5C5A54] font-mono">
                               {aff.phone}
                             </div>
                           )}
@@ -502,7 +502,7 @@ export default function AdminAffiliatesPage() {
                               <button
                                 type="button"
                                 onClick={() => handleCopy(aff.affiliateCode!)}
-                                className="p-1 rounded text-slate-400 hover:text-white transition"
+                                className="p-1 rounded text-[#5C5A54] hover:text-white transition"
                                 title="Copy affiliate code"
                               >
                                 {copiedCode === aff.affiliateCode ? (
@@ -513,7 +513,7 @@ export default function AdminAffiliatesPage() {
                               </button>
                             </div>
                           ) : (
-                            <span className="text-slate-500 italic text-[11px]">No code</span>
+                            <span className="text-[#5C5A54] italic text-[11px]">No code</span>
                           )}
                         </td>
 
@@ -522,7 +522,7 @@ export default function AdminAffiliatesPage() {
                           <button
                             type="button"
                             onClick={() => openAffiliateDetail(aff.id, "downline")}
-                            className="inline-flex items-center gap-1.5 rounded-xl bg-brand-500/10 border border-brand-500/30 px-2.5 py-1 text-brand-400 font-bold hover:bg-brand-500/20 transition cursor-pointer"
+                            className="inline-flex items-center gap-1.5 rounded-lg bg-brand-500/10 border border-brand-500/30 px-2.5 py-1 text-brand-400 font-bold hover:bg-brand-500/20 transition cursor-pointer"
                           >
                             <Users className="h-3.5 w-3.5" />
                             <span>{aff.subAgentsCount} Sub-Agent{aff.subAgentsCount === 1 ? "" : "s"}</span>
@@ -530,7 +530,7 @@ export default function AdminAffiliatesPage() {
                         </td>
 
                         {/* Affiliate Wallet Balance */}
-                        <td className="py-3 px-4 font-mono font-bold text-slate-900 dark:text-white">
+                        <td className="py-3 px-4 font-mono font-bold text-[#141413] dark:text-white">
                           GH₵ {aff.affiliateBalance.toFixed(2)}
                         </td>
 
@@ -544,7 +544,7 @@ export default function AdminAffiliatesPage() {
                           <button
                             type="button"
                             onClick={() => openAffiliateDetail(aff.id, "pricing")}
-                            className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-400 hover:text-[#C84B2A] dark:hover:text-[#E2603C] transition"
+                            className="inline-flex items-center gap-1 text-[11px] font-bold text-[#5C5A54] hover:text-[#C84B2A] dark:hover:text-[#E2603C] transition"
                           >
                             <Package className="h-3.5 w-3.5" />
                             <span>{aff.customPricesCount} custom rate{aff.customPricesCount === 1 ? "" : "s"}</span>
@@ -557,7 +557,7 @@ export default function AdminAffiliatesPage() {
                             <button
                               type="button"
                               onClick={() => setTrackedUserId(aff.id)}
-                              className="px-2.5 py-1 rounded-lg bg-brand-500/10 border border-brand-500/30 text-brand-300 hover:bg-brand-500 hover:text-slate-950 font-bold text-xs transition inline-flex items-center gap-1 cursor-pointer"
+                              className="px-2.5 py-1 rounded-lg bg-brand-500/10 border border-brand-500/30 text-brand-300 hover:bg-brand-500 hover:text-[#141413] font-bold text-xs transition inline-flex items-center gap-1 cursor-pointer"
                               title="Track user sales, wallet & orders"
                             >
                               <TrendingUp className="h-3 w-3" />
@@ -566,7 +566,7 @@ export default function AdminAffiliatesPage() {
                             <button
                               type="button"
                               onClick={() => openAffiliateDetail(aff.id, "downline")}
-                              className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-[#22221E] hover:bg-[#C84B2A] dark:hover:bg-[#E2603C] hover:text-white font-bold text-xs text-slate-300 transition cursor-pointer"
+                              className="px-2.5 py-1 rounded-lg bg-[#EDEAE2] dark:bg-[#22221E] hover:bg-[#C84B2A] dark:hover:bg-[#E2603C] hover:text-white font-bold text-xs text-[#9A968C] transition cursor-pointer"
                             >
                               Inspect Downline
                             </button>
@@ -585,12 +585,12 @@ export default function AdminAffiliatesPage() {
       {/* ── TAB 2: ALL SUB-AGENTS DIRECTORY ─────────────────────────────────── */}
       {activeTab === "subagents" && (
         <div className="space-y-4">
-          <div className="rounded-lg border border-slate-200 dark:border-[#22221E] bg-white dark:bg-[#10100E] overflow-hidden shadow-sm">
+          <div className="rounded-lg border border-[#DFDBD2] dark:border-[#22221E] bg-white dark:bg-[#10100E] overflow-hidden shadow-sm">
             {allSubAgents.length === 0 ? (
               <div className="p-12 text-center space-y-2">
-                <Users className="h-10 w-10 text-slate-500 mx-auto opacity-40" />
+                <Users className="h-10 w-10 text-[#5C5A54] mx-auto opacity-40" />
                 <h3 className="text-sm font-bold text-white">No Sub-Agents Recorded</h3>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-[#5C5A54]">
                   When new agents sign up using an affiliate referral code, they will be listed here.
                 </p>
               </div>
@@ -598,7 +598,7 @@ export default function AdminAffiliatesPage() {
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse">
                   <thead>
-                    <tr className="border-b border-slate-200 dark:border-[#22221E] bg-slate-50 dark:bg-[#10100E] text-slate-400 uppercase text-[10px] font-black tracking-wider">
+                    <tr className="border-b border-[#DFDBD2] dark:border-[#22221E] bg-[#F6F4EF] dark:bg-[#10100E] text-[#5C5A54] uppercase text-[10px] font-black tracking-wider">
                       <th className="py-3 px-4">Sub-Agent Account</th>
                       <th className="py-3 px-4">Parent Referrer Agent</th>
                       <th className="py-3 px-4">Joined Date</th>
@@ -608,16 +608,16 @@ export default function AdminAffiliatesPage() {
                       <th className="py-3 px-4 text-right">Action</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-[#22221E]/60">
+                  <tbody className="divide-y divide-[#DFDBD2] dark:divide-[#22221E]/60">
                     {allSubAgents.map((sub) => (
                       <tr
                         key={sub.id}
-                        className="hover:bg-slate-50/80 dark:hover:bg-[#10100E]/60 transition"
+                        className="hover:bg-[#F6F4EF] dark:hover:bg-[#10100E]/60 transition"
                       >
                         <td className="py-3 px-4">
-                          <div className="font-bold text-slate-900 dark:text-white">{sub.name}</div>
-                          <div className="text-[11px] text-slate-400 font-mono">{sub.email}</div>
-                          {sub.phone && <div className="text-[10px] text-slate-500 font-mono">{sub.phone}</div>}
+                          <div className="font-bold text-[#141413] dark:text-white">{sub.name}</div>
+                          <div className="text-[11px] text-[#5C5A54] font-mono">{sub.email}</div>
+                          {sub.phone && <div className="text-[10px] text-[#5C5A54] font-mono">{sub.phone}</div>}
                         </td>
 
                         <td className="py-3 px-4">
@@ -631,14 +631,14 @@ export default function AdminAffiliatesPage() {
                               <ArrowUpRight className="h-3 w-3" />
                             </div>
                             {sub.parentAffiliateCode && (
-                              <span className="font-mono text-[10px] text-slate-400 bg-slate-800 px-1.5 py-0.2 rounded">
+                              <span className="font-mono text-[10px] text-[#5C5A54] bg-[#22221E] px-1.5 py-0.2 rounded">
                                 {sub.parentAffiliateCode}
                               </span>
                             )}
                           </button>
                         </td>
 
-                        <td className="py-3 px-4 text-slate-400 font-mono text-[11px]">
+                        <td className="py-3 px-4 text-[#5C5A54] font-mono text-[11px]">
                           {new Date(sub.createdAt).toLocaleDateString()}
                         </td>
 
@@ -647,7 +647,7 @@ export default function AdminAffiliatesPage() {
                             className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
                               sub.status === "ACTIVE"
                                 ? "bg-forest-500/15 text-[#34966F] border border-forest-500/30"
-                                : "bg-rose-500/15 text-rose-400 border border-rose-500/30"
+                                : "bg-[#B3261E] text-[#B3261E] border border-[#B3261E]/30"
                             }`}
                           >
                             {sub.status}
@@ -666,7 +666,7 @@ export default function AdminAffiliatesPage() {
                           <button
                             type="button"
                             onClick={() => setTrackedUserId(sub.id)}
-                            className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-[#22221E] hover:bg-[#C84B2A] dark:hover:bg-[#E2603C] hover:text-white font-bold text-xs text-slate-300 transition inline-flex items-center gap-1.5 cursor-pointer"
+                            className="px-2.5 py-1 rounded-lg bg-[#EDEAE2] dark:bg-[#22221E] hover:bg-[#C84B2A] dark:hover:bg-[#E2603C] hover:text-white font-bold text-xs text-[#9A968C] transition inline-flex items-center gap-1.5 cursor-pointer"
                             title="Track user sales, wallet & orders"
                           >
                             <TrendingUp className="h-3 w-3" />
@@ -686,17 +686,17 @@ export default function AdminAffiliatesPage() {
       {/* ── TAB 3: AFFILIATE PAYOUT REQUESTS ─────────────────────────────────── */}
       {activeTab === "withdrawals" && (
         <div className="space-y-4">
-          <div className="rounded-lg border border-slate-200 dark:border-[#22221E] bg-white dark:bg-[#10100E] overflow-hidden shadow-sm">
+          <div className="rounded-lg border border-[#DFDBD2] dark:border-[#22221E] bg-white dark:bg-[#10100E] overflow-hidden shadow-sm">
             {loadingWithdrawals ? (
               <div className="flex flex-col items-center justify-center p-12 space-y-3">
                 <Spinner className="h-8 w-8 text-[#C84B2A] dark:text-[#E2603C]" />
-                <p className="text-xs text-slate-400">Loading payout records…</p>
+                <p className="text-xs text-[#5C5A54]">Loading payout records…</p>
               </div>
             ) : withdrawalsList.length === 0 ? (
               <div className="p-12 text-center space-y-2">
-                <Banknote className="h-10 w-10 text-slate-500 mx-auto opacity-40" />
+                <Banknote className="h-10 w-10 text-[#5C5A54] mx-auto opacity-40" />
                 <h3 className="text-sm font-bold text-white">No Payout Requests</h3>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-[#5C5A54]">
                   When agents request withdrawals from their affiliate wallets, they will be shown here.
                 </p>
               </div>
@@ -704,7 +704,7 @@ export default function AdminAffiliatesPage() {
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse">
                   <thead>
-                    <tr className="border-b border-slate-200 dark:border-[#22221E] bg-slate-50 dark:bg-[#10100E] text-slate-400 uppercase text-[10px] font-black tracking-wider">
+                    <tr className="border-b border-[#DFDBD2] dark:border-[#22221E] bg-[#F6F4EF] dark:bg-[#10100E] text-[#5C5A54] uppercase text-[10px] font-black tracking-wider">
                       <th className="py-3 px-4">Affiliate Agent</th>
                       <th className="py-3 px-4">Amount</th>
                       <th className="py-3 px-4">Payout Destination</th>
@@ -713,15 +713,15 @@ export default function AdminAffiliatesPage() {
                       <th className="py-3 px-4 text-right">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-[#22221E]/60">
+                  <tbody className="divide-y divide-[#DFDBD2] dark:divide-[#22221E]/60">
                     {withdrawalsList.map((w) => (
                       <tr
                         key={w.id}
-                        className="hover:bg-slate-50/80 dark:hover:bg-[#10100E]/60 transition"
+                        className="hover:bg-[#F6F4EF] dark:hover:bg-[#10100E]/60 transition"
                       >
                         <td className="py-3 px-4">
-                          <div className="font-bold text-slate-900 dark:text-white">{w.user?.name}</div>
-                          <div className="text-[11px] text-slate-400 font-mono">{w.user?.email}</div>
+                          <div className="font-bold text-[#141413] dark:text-white">{w.user?.name}</div>
+                          <div className="text-[11px] text-[#5C5A54] font-mono">{w.user?.email}</div>
                         </td>
 
                         <td className="py-3 px-4 font-mono font-bold text-lg text-[#C84B2A] dark:text-[#E2603C]">
@@ -736,10 +736,10 @@ export default function AdminAffiliatesPage() {
                             </span>
                           ) : (
                             <div>
-                              <div className="font-bold text-slate-200">
+                              <div className="font-bold text-[#F2EFE9]">
                                 {w.network} · {w.momoNumber}
                               </div>
-                              <div className="text-[11px] text-slate-400">
+                              <div className="text-[11px] text-[#5C5A54]">
                                 {w.accountName}
                               </div>
                             </div>
@@ -752,15 +752,15 @@ export default function AdminAffiliatesPage() {
                               w.status === "APPROVED"
                                 ? "bg-forest-500/15 text-[#34966F] border border-forest-500/30"
                                 : w.status === "PENDING"
-                                ? "bg-amber-500/15 text-amber-300 border border-amber-500/30 animate-pulse"
-                                : "bg-rose-500/15 text-rose-400 border border-rose-500/30"
+                                ? "bg-[#B8860B] text-[#B8860B] border border-[#B8860B]/30 animate-pulse"
+                                : "bg-[#B3261E] text-[#B3261E] border border-[#B3261E]/30"
                             }`}
                           >
                             {w.status}
                           </span>
                         </td>
 
-                        <td className="py-3 px-4 text-slate-400 font-mono text-[11px]">
+                        <td className="py-3 px-4 text-[#5C5A54] font-mono text-[11px]">
                           {new Date(w.createdAt).toLocaleString()}
                         </td>
 
@@ -783,13 +783,13 @@ export default function AdminAffiliatesPage() {
                                   setWithdrawalActionId(w.id);
                                   setActionType("REJECT");
                                 }}
-                                className="px-2.5 py-1 rounded-lg bg-rose-600/80 hover:bg-rose-600 font-bold text-xs text-white transition cursor-pointer"
+                                className="px-2.5 py-1 rounded-lg bg-[#B3261E] hover:bg-[#B3261E] font-bold text-xs text-white transition cursor-pointer"
                               >
                                 Reject
                               </button>
                             </div>
                           ) : (
-                            <span className="text-slate-500 font-mono text-[11px]">Processed</span>
+                            <span className="text-[#5C5A54] font-mono text-[11px]">Processed</span>
                           )}
                         </td>
                       </tr>
@@ -804,19 +804,19 @@ export default function AdminAffiliatesPage() {
 
       {/* ── DETAIL DRAWER / MODAL FOR MAIN AFFILIATE ─────────────────────────── */}
       {selectedAffiliateId && (
-        <div className="fixed inset-0 z-50 flex items-center justify-end bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="w-full max-w-2xl h-full bg-white dark:bg-[#10100E] border-l border-slate-200 dark:border-[#22221E] shadow-2xl flex flex-col justify-between overflow-hidden">
+        <div className="fixed inset-0 z-50 flex items-center justify-end bg-black/60 backdrop-blur-[2px] animate-in fade-in duration-200">
+          <div className="w-full max-w-2xl h-full bg-white dark:bg-[#10100E] border-l border-[#DFDBD2] dark:border-[#22221E] shadow-xs flex flex-col justify-between overflow-hidden">
             {/* Drawer Header */}
-            <div className="p-4 sm:p-5 border-b border-slate-200 dark:border-[#22221E] bg-slate-50/80 dark:bg-[#10100E] flex items-center justify-between">
+            <div className="p-4 sm:p-5 border-b border-[#DFDBD2] dark:border-[#22221E] bg-[#F6F4EF] dark:bg-[#10100E] flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-500/10 text-[#C84B2A] dark:text-[#E2603C] border border-[#C84B2A]/30 dark:border-[#E2603C]/30">
                   <Share2 className="h-5 w-5" />
                 </div>
                 <div>
-                  <h3 className="text-base font-black text-slate-900 dark:text-white">
+                  <h3 className="text-base font-black text-[#141413] dark:text-white">
                     {detailData?.affiliate.name || "Affiliate Details"}
                   </h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 font-mono">
+                  <p className="text-xs text-[#5C5A54] dark:text-[#9A968C] font-mono">
                     {detailData?.affiliate.email} · Code:{" "}
                     <strong className="text-[#C84B2A] dark:text-[#E2603C] font-mono">
                       {detailData?.affiliate.affiliateCode || "N/A"}
@@ -831,21 +831,21 @@ export default function AdminAffiliatesPage() {
                   setSelectedAffiliateId(null);
                   setDetailData(null);
                 }}
-                className="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-[#22221E] transition cursor-pointer"
+                className="p-1.5 rounded-lg text-[#5C5A54] hover:text-[#141413] dark:hover:text-white hover:bg-[#EDEAE2] dark:hover:bg-[#22221E] transition cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
             {/* Modal Subnav */}
-            <div className="px-5 pt-3 border-b border-slate-200 dark:border-[#22221E] flex items-center gap-2 bg-slate-100/70 dark:bg-[#10100E]">
+            <div className="px-5 pt-3 border-b border-[#DFDBD2] dark:border-[#22221E] flex items-center gap-2 bg-[#EDEAE2] dark:bg-[#10100E]">
               <button
                 type="button"
                 onClick={() => setActiveModalTab("downline")}
                 className={`px-3 py-1.5 text-xs font-bold rounded-t-lg transition border-b-2 cursor-pointer ${
                   activeModalTab === "downline"
                     ? "border-[#C84B2A] text-[#C84B2A] dark:border-[#E2603C] dark:text-[#E2603C] bg-white dark:bg-[#E2603C]/10"
-                    : "border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                    : "border-transparent text-[#5C5A54] dark:text-[#9A968C] hover:text-[#141413] dark:hover:text-white"
                 }`}
               >
                 Sub-Agents ({detailData?.affiliate.subAgentsCount || 0})
@@ -856,7 +856,7 @@ export default function AdminAffiliatesPage() {
                 className={`px-3 py-1.5 text-xs font-bold rounded-t-lg transition border-b-2 cursor-pointer ${
                   activeModalTab === "pricing"
                     ? "border-[#C84B2A] text-[#C84B2A] dark:border-[#E2603C] dark:text-[#E2603C] bg-white dark:bg-[#E2603C]/10"
-                    : "border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                    : "border-transparent text-[#5C5A54] dark:text-[#9A968C] hover:text-[#141413] dark:hover:text-white"
                 }`}
               >
                 Wholesale Price Sheet ({detailData?.affiliate.pricingSheet.length || 0})
@@ -867,7 +867,7 @@ export default function AdminAffiliatesPage() {
                 className={`px-3 py-1.5 text-xs font-bold rounded-t-lg transition border-b-2 cursor-pointer ${
                   activeModalTab === "commissions"
                     ? "border-[#C84B2A] text-[#C84B2A] dark:border-[#E2603C] dark:text-[#E2603C] bg-white dark:bg-[#E2603C]/10"
-                    : "border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                    : "border-transparent text-[#5C5A54] dark:text-[#9A968C] hover:text-[#141413] dark:hover:text-white"
                 }`}
               >
                 Commissions Log ({detailData?.affiliate.commissions.length || 0})
@@ -879,10 +879,10 @@ export default function AdminAffiliatesPage() {
               {loadingDetail ? (
                 <div className="flex flex-col items-center justify-center p-12 space-y-3">
                   <Spinner className="h-8 w-8 text-[#C84B2A] dark:text-[#E2603C]" />
-                  <p className="text-xs text-slate-500 dark:text-slate-400">Loading downline data…</p>
+                  <p className="text-xs text-[#5C5A54] dark:text-[#9A968C]">Loading downline data…</p>
                 </div>
               ) : !detailData ? (
-                <div className="p-8 text-center text-slate-500 dark:text-slate-400 text-xs">
+                <div className="p-8 text-center text-[#5C5A54] dark:text-[#9A968C] text-xs">
                   Could not load affiliate records.
                 </div>
               ) : (
@@ -891,16 +891,16 @@ export default function AdminAffiliatesPage() {
                   {activeModalTab === "downline" && (
                     <div className="space-y-3">
                       <div className="flex items-center justify-between text-xs">
-                        <span className="font-bold text-slate-700 dark:text-slate-300">
+                        <span className="font-bold text-[#141413] dark:text-[#D4CFC5]">
                           Users Referred by {detailData.affiliate.name}
                         </span>
-                        <span className="text-slate-500 font-mono">
+                        <span className="text-[#5C5A54] font-mono">
                           {detailData.affiliate.subAgents.length} user{detailData.affiliate.subAgents.length === 1 ? "" : "s"}
                         </span>
                       </div>
 
                       {detailData.affiliate.subAgents.length === 0 ? (
-                        <div className="rounded-xl border border-slate-200 dark:border-[#22221E] p-8 text-center text-xs text-slate-500 dark:text-slate-400">
+                        <div className="rounded-lg border border-[#DFDBD2] dark:border-[#22221E] p-8 text-center text-xs text-[#5C5A54] dark:text-[#9A968C]">
                           This agent has not registered any sub-agents yet.
                         </div>
                       ) : (
@@ -908,36 +908,36 @@ export default function AdminAffiliatesPage() {
                           {detailData.affiliate.subAgents.map((sub) => (
                             <div
                               key={sub.id}
-                              className="rounded-xl border border-slate-200 dark:border-[#22221E] bg-slate-50/80 dark:bg-[#10100E] p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                              className="rounded-lg border border-[#DFDBD2] dark:border-[#22221E] bg-[#F6F4EF] dark:bg-[#10100E] p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                             >
                               <div>
-                                <div className="font-bold text-slate-900 dark:text-white text-xs flex items-center gap-2">
+                                <div className="font-bold text-[#141413] dark:text-white text-xs flex items-center gap-2">
                                   <span>{sub.name}</span>
                                   <span className="px-1.5 py-0.2 rounded text-[9px] font-black uppercase tracking-wider bg-brand-500/10 text-[#C84B2A] dark:text-[#E2603C] border border-[#C84B2A]/30 dark:border-[#E2603C]/30">
                                     {sub.role}
                                   </span>
                                 </div>
-                                <div className="text-[11px] text-slate-500 dark:text-slate-400 font-mono">
+                                <div className="text-[11px] text-[#5C5A54] dark:text-[#9A968C] font-mono">
                                   {sub.email} {sub.phone && `· ${sub.phone}`}
                                 </div>
-                                <div className="text-[10px] text-slate-500 mt-1">
+                                <div className="text-[10px] text-[#5C5A54] mt-1">
                                   Joined: {new Date(sub.createdAt).toLocaleDateString()}
                                 </div>
                               </div>
 
                               <div className="flex items-center gap-4 text-xs font-mono">
                                 <div>
-                                  <span className="text-[10px] uppercase text-slate-500 block">Balance</span>
-                                  <span className="font-bold text-slate-900 dark:text-white">GH₵ {sub.balance.toFixed(2)}</span>
+                                  <span className="text-[10px] uppercase text-[#5C5A54] block">Balance</span>
+                                  <span className="font-bold text-[#141413] dark:text-white">GH₵ {sub.balance.toFixed(2)}</span>
                                 </div>
                                 <div>
-                                  <span className="text-[10px] uppercase text-slate-500 block">Orders</span>
+                                  <span className="text-[10px] uppercase text-[#5C5A54] block">Orders</span>
                                   <span className="font-bold text-brand-600 dark:text-brand-400">{sub.ordersCount}</span>
                                 </div>
                                 <button
                                   type="button"
                                   onClick={() => setTrackedUserId(sub.id)}
-                                  className="p-2 rounded-lg bg-slate-200 dark:bg-[#22221E] hover:bg-[#C84B2A] dark:hover:bg-[#E2603C] hover:text-white transition text-slate-700 dark:text-slate-300 cursor-pointer"
+                                  className="p-2 rounded-lg bg-[#DFDBD2] dark:bg-[#22221E] hover:bg-[#C84B2A] dark:hover:bg-[#E2603C] hover:text-white transition text-[#141413] dark:text-[#D4CFC5] cursor-pointer"
                                   title="Track sales & wallet transactions"
                                 >
                                   <TrendingUp className="h-3.5 w-3.5" />
@@ -953,36 +953,36 @@ export default function AdminAffiliatesPage() {
                   {/* TAB 2: PRICING SHEET */}
                   {activeModalTab === "pricing" && (
                     <div className="space-y-3">
-                      <div className="text-xs text-slate-600 dark:text-slate-400">
-                        These are the custom wholesale rates configured by <strong className="text-slate-900 dark:text-white">{detailData.affiliate.name}</strong> for their sub-agents.
+                      <div className="text-xs text-[#5C5A54] dark:text-[#9A968C]">
+                        These are the custom wholesale rates configured by <strong className="text-[#141413] dark:text-white">{detailData.affiliate.name}</strong> for their sub-agents.
                       </div>
 
                       {detailData.affiliate.pricingSheet.length === 0 ? (
-                        <div className="rounded-xl border border-slate-200 dark:border-[#22221E] p-8 text-center text-xs text-slate-500 dark:text-slate-400">
+                        <div className="rounded-lg border border-[#DFDBD2] dark:border-[#22221E] p-8 text-center text-xs text-[#5C5A54] dark:text-[#9A968C]">
                           This agent has not configured custom prices yet. Sub-agents are billed at standard wholesale rates.
                         </div>
                       ) : (
-                        <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-[#22221E] bg-white dark:bg-[#10100E]">
+                        <div className="overflow-x-auto rounded-lg border border-[#DFDBD2] dark:border-[#22221E] bg-white dark:bg-[#10100E]">
                           <table className="w-full text-left text-xs border-collapse">
                             <thead>
-                              <tr className="border-b border-slate-200 dark:border-[#22221E] bg-slate-50 dark:bg-[#10100E] text-slate-600 dark:text-slate-400 uppercase text-[10px] font-black">
+                              <tr className="border-b border-[#DFDBD2] dark:border-[#22221E] bg-[#F6F4EF] dark:bg-[#10100E] text-[#5C5A54] dark:text-[#9A968C] uppercase text-[10px] font-black">
                                 <th className="p-3">Package</th>
                                 <th className="p-3">Agent Cost</th>
                                 <th className="p-3">Sub-Agent Price</th>
                                 <th className="p-3 text-right">Profit / Margin</th>
                               </tr>
                             </thead>
-                            <tbody className="divide-y divide-slate-100 dark:divide-[#22221E]/60 font-mono">
+                            <tbody className="divide-y divide-[#DFDBD2] dark:divide-[#22221E]/60 font-mono">
                               {detailData.affiliate.pricingSheet.map((p) => (
-                                <tr key={p.packageId} className="hover:bg-slate-50 dark:hover:bg-[#10100E]">
+                                <tr key={p.packageId} className="hover:bg-[#F6F4EF] dark:hover:bg-[#10100E]">
                                   <td className="p-3">
-                                    <div className="font-bold text-slate-900 dark:text-white">{p.packageName}</div>
-                                    <div className="text-[10px] text-slate-500">{p.network} · {p.gbAmount} GB</div>
+                                    <div className="font-bold text-[#141413] dark:text-white">{p.packageName}</div>
+                                    <div className="text-[10px] text-[#5C5A54]">{p.network} · {p.gbAmount} GB</div>
                                   </td>
-                                  <td className="p-3 text-slate-600 dark:text-slate-400">
+                                  <td className="p-3 text-[#5C5A54] dark:text-[#9A968C]">
                                     GH₵ {p.agentBaseCost.toFixed(2)}
                                   </td>
-                                  <td className="p-3 text-slate-900 dark:text-white font-bold">
+                                  <td className="p-3 text-[#141413] dark:text-white font-bold">
                                     GH₵ {p.subAgentWholesalePrice.toFixed(2)}
                                   </td>
                                   <td className="p-3 text-right font-bold text-[#C84B2A] dark:text-[#E2603C]">
@@ -1000,12 +1000,12 @@ export default function AdminAffiliatesPage() {
                   {/* TAB 3: COMMISSIONS LOG */}
                   {activeModalTab === "commissions" && (
                     <div className="space-y-3">
-                      <div className="text-xs text-slate-600 dark:text-slate-400">
-                        Real-time sales commission records credited to <strong className="text-slate-900 dark:text-white">{detailData.affiliate.name}</strong>.
+                      <div className="text-xs text-[#5C5A54] dark:text-[#9A968C]">
+                        Real-time sales commission records credited to <strong className="text-[#141413] dark:text-white">{detailData.affiliate.name}</strong>.
                       </div>
 
                       {detailData.affiliate.commissions.length === 0 ? (
-                        <div className="rounded-xl border border-slate-200 dark:border-[#22221E] p-8 text-center text-xs text-slate-500 dark:text-slate-400">
+                        <div className="rounded-lg border border-[#DFDBD2] dark:border-[#22221E] p-8 text-center text-xs text-[#5C5A54] dark:text-[#9A968C]">
                           No commissions recorded yet.
                         </div>
                       ) : (
@@ -1013,16 +1013,16 @@ export default function AdminAffiliatesPage() {
                           {detailData.affiliate.commissions.map((c) => (
                             <div
                               key={c.id}
-                              className="rounded-xl border border-slate-200 dark:border-[#22221E] bg-slate-50/80 dark:bg-[#10100E] p-3 flex items-center justify-between text-xs"
+                              className="rounded-lg border border-[#DFDBD2] dark:border-[#22221E] bg-[#F6F4EF] dark:bg-[#10100E] p-3 flex items-center justify-between text-xs"
                             >
                               <div>
-                                <div className="font-bold text-slate-900 dark:text-white">
+                                <div className="font-bold text-[#141413] dark:text-white">
                                   From {c.sourceUserName} ({c.sourceUserEmail})
                                 </div>
-                                <div className="text-[10px] text-slate-500 font-mono">
+                                <div className="text-[10px] text-[#5C5A54] font-mono">
                                   Sub-agent paid: GH₵{c.subAgentCost.toFixed(2)} · Agent cost: GH₵{c.agentCost.toFixed(2)}
                                 </div>
-                                <div className="text-[10px] text-slate-500 font-mono">
+                                <div className="text-[10px] text-[#5C5A54] font-mono">
                                   {new Date(c.createdAt).toLocaleString()}
                                 </div>
                               </div>
@@ -1041,9 +1041,9 @@ export default function AdminAffiliatesPage() {
             </div>
 
             {/* Drawer Footer */}
-            <div className="p-4 border-t border-slate-200 dark:border-[#22221E] flex items-center justify-between bg-slate-50 dark:bg-[#10100E]">
+            <div className="p-4 border-t border-[#DFDBD2] dark:border-[#22221E] flex items-center justify-between bg-[#F6F4EF] dark:bg-[#10100E]">
               <div className="font-mono text-xs">
-                <span className="text-slate-500 dark:text-slate-400">Affiliate Balance: </span>
+                <span className="text-[#5C5A54] dark:text-[#9A968C]">Affiliate Balance: </span>
                 <strong className="text-[#C84B2A] dark:text-[#E2603C] font-black">
                   GH₵ {detailData?.affiliate.affiliateBalance.toFixed(2) || "0.00"}
                 </strong>
@@ -1052,7 +1052,7 @@ export default function AdminAffiliatesPage() {
               <button
                 type="button"
                 onClick={() => setTrackedUserId(selectedAffiliateId)}
-                className="px-4 py-2 rounded-xl bg-[#C84B2A] hover:bg-[#A93A1E] dark:bg-[#E2603C] dark:hover:bg-[#A93A1E] text-white font-bold text-xs transition inline-flex items-center gap-1.5 cursor-pointer"
+                className="px-4 py-2 rounded-lg bg-[#C84B2A] hover:bg-[#A93A1E] dark:bg-[#E2603C] dark:hover:bg-[#A93A1E] text-white font-bold text-xs transition inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <TrendingUp className="h-3.5 w-3.5" />
                 <span>Track User Activity</span>
@@ -1064,35 +1064,35 @@ export default function AdminAffiliatesPage() {
 
       {/* ── APPROVE / REJECT WITHDRAWAL CONFIRMATION MODAL ───────────────────── */}
       {withdrawalActionId && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="w-full max-w-sm rounded-lg border border-slate-200 dark:border-[#22221E] bg-white dark:bg-[#10100E] p-5 shadow-2xl space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-200 dark:border-[#22221E] pb-3">
-              <h3 className="text-sm font-black text-slate-900 dark:text-white">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-[2px] animate-in fade-in duration-200">
+          <div className="w-full max-w-sm rounded-lg border border-[#DFDBD2] dark:border-[#22221E] bg-white dark:bg-[#10100E] p-5 shadow-xs space-y-4">
+            <div className="flex items-center justify-between border-b border-[#DFDBD2] dark:border-[#22221E] pb-3">
+              <h3 className="text-sm font-black text-[#141413] dark:text-white">
                 {actionType === "APPROVE" ? "Confirm Payout Approval" : "Reject Payout Request"}
               </h3>
               <button
                 type="button"
                 onClick={() => setWithdrawalActionId(null)}
-                className="p-1 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white cursor-pointer"
+                className="p-1 rounded-lg text-[#5C5A54] hover:text-[#141413] dark:hover:text-white cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <p className="text-xs text-slate-600 dark:text-slate-400">
+            <p className="text-xs text-[#5C5A54] dark:text-[#9A968C]">
               {actionType === "APPROVE"
                 ? "Are you sure you want to approve and mark this affiliate payout as completed?"
                 : "Enter an optional note explaining the rejection. The funds will be refunded to the agent's affiliate balance."}
             </p>
 
             <div className="space-y-1">
-              <label className="text-[11px] font-bold text-slate-600 dark:text-slate-400">Admin Note (Optional)</label>
+              <label className="text-[11px] font-bold text-[#5C5A54] dark:text-[#9A968C]">Admin Note (Optional)</label>
               <textarea
                 rows={2}
                 placeholder="e.g. Paid via MoMo Bulk Transfer #984392"
                 value={actionNote}
                 onChange={(e) => setActionNote(e.target.value)}
-                className="w-full bg-slate-50 dark:bg-[#10100E] border border-slate-200 dark:border-[#22221E] rounded-xl p-2.5 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-600 outline-none focus:border-[#C84B2A] dark:focus:border-[#E2603C] resize-none"
+                className="w-full bg-[#F6F4EF] dark:bg-[#10100E] border border-[#DFDBD2] dark:border-[#22221E] rounded-lg p-2.5 text-xs text-[#141413] dark:text-white placeholder:text-[#5C5A54]/70 dark:placeholder:text-[#5C5A54] outline-none focus:border-[#C84B2A] dark:focus:border-[#E2603C] resize-none"
               />
             </div>
 
@@ -1100,7 +1100,7 @@ export default function AdminAffiliatesPage() {
               <button
                 type="button"
                 onClick={() => setWithdrawalActionId(null)}
-                className="flex-1 py-2.5 rounded-xl border border-slate-200 dark:border-[#22221E] bg-slate-100 dark:bg-[#10100E] text-xs font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-[#22221E] cursor-pointer"
+                className="flex-1 py-2.5 rounded-lg border border-[#DFDBD2] dark:border-[#22221E] bg-[#EDEAE2] dark:bg-[#10100E] text-xs font-bold text-[#141413] dark:text-[#D4CFC5] hover:bg-[#DFDBD2] dark:hover:bg-[#22221E] cursor-pointer"
               >
                 Cancel
               </button>
@@ -1109,10 +1109,10 @@ export default function AdminAffiliatesPage() {
                 type="button"
                 disabled={processingAction}
                 onClick={handleExecutePayoutAction}
-                className={`flex-1 py-2.5 rounded-xl text-xs font-black text-white flex items-center justify-center gap-2 cursor-pointer ${
+                className={`flex-1 py-2.5 rounded-lg text-xs font-black text-white flex items-center justify-center gap-2 cursor-pointer ${
                   actionType === "APPROVE"
                     ? "bg-forest-500 hover:bg-forest-500"
-                    : "bg-rose-600 hover:bg-rose-500"
+                    : "bg-[#B3261E] hover:bg-[#B3261E]"
                 }`}
               >
                 {processingAction ? (

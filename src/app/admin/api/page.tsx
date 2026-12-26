@@ -359,8 +359,8 @@ export default function AdminApiManagementPage() {
           description="Manage developer applications, API keys, global order processing, rate limits, and webhook health."
         />
         {settings && (
-          <div className="flex items-center gap-2 rounded-xl bg-slate-100 p-1.5 dark:bg-slate-800 text-xs">
-            <span className="text-slate-500 font-semibold px-1">Order Processing:</span>
+          <div className="flex items-center gap-2 rounded-lg bg-[#EDEAE2] p-1.5 dark:bg-[#22221E] text-xs">
+            <span className="text-[#5C5A54] font-semibold px-1">Order Processing:</span>
             <Button
               size="sm"
               variant={settings.orderProcessingHalted ? "destructive" : "default"}
@@ -375,7 +375,7 @@ export default function AdminApiManagementPage() {
       </div>
 
       {/* Navigation Sub-Tabs with Smooth Chevrons & Mobile Quick Select */}
-      <div className="space-y-2 border-b border-slate-200/80 pb-3 dark:border-slate-800">
+      <div className="space-y-2 border-b border-[#DFDBD2] pb-3 dark:border-[#2E2D28]">
         {/* Mobile quick-jump select */}
         <div className="sm:hidden relative flex items-center">
           <div className="pointer-events-none absolute left-3.5 flex items-center text-brand-600 dark:text-brand-400">
@@ -386,7 +386,7 @@ export default function AdminApiManagementPage() {
           <select
             value={activeTab}
             onChange={(e) => setActiveTab(e.target.value as AdminTab)}
-            className="h-10 w-full appearance-none rounded-xl border-2 border-brand-600/70 bg-white pl-10 pr-10 text-xs font-bold uppercase tracking-wider text-slate-900 shadow-sm focus:outline-none dark:border-brand-500/70 dark:bg-slate-900 dark:text-white"
+            className="h-10 w-full appearance-none rounded-lg border-2 border-brand-600/70 bg-white pl-10 pr-10 text-xs font-bold uppercase tracking-wider text-[#141413] shadow-sm focus:outline-none dark:border-brand-500/70 dark:bg-[#181815] dark:text-white"
           >
             {tabs.map((tab) => (
               <option key={tab.key} value={tab.key}>
@@ -404,7 +404,7 @@ export default function AdminApiManagementPage() {
             label: t.label,
             icon: t.icon,
             badge: t.key === "applications" && m.pendingApplications > 0 ? m.pendingApplications : undefined,
-            badgeCls: "bg-amber-500 text-white",
+            badgeCls: "bg-[#B8860B] text-white",
           }))}
           activeTab={activeTab}
           onChange={(newTab) => setActiveTab(newTab as AdminTab)}
@@ -455,11 +455,11 @@ export default function AdminApiManagementPage() {
 
               {/* Pending applications quick glance */}
               {overview?.recentApplications && overview.recentApplications.length > 0 && (
-                <div className="rounded-lg border border-amber-200 bg-amber-50/40 p-5 dark:border-amber-900 dark:bg-amber-950/10">
-                  <div className="flex items-center justify-between border-b border-amber-200 pb-3 dark:border-amber-900">
+                <div className="rounded-lg border border-[#B8860B]/30 bg-[#B8860B]/10 p-5 dark:border-[#E5B842]/30 dark:bg-[#B8860B]/15">
+                  <div className="flex items-center justify-between border-b border-[#B8860B]/30 pb-3 dark:border-[#E5B842]/30">
                     <div className="flex items-center gap-2">
-                      <AlertTriangle className="h-5 w-5 text-amber-600" />
-                      <h3 className="text-sm font-bold text-amber-900 dark:text-amber-300">
+                      <AlertTriangle className="h-5 w-5 text-[#8F6700]" />
+                      <h3 className="text-sm font-bold text-[#7A5900] dark:text-[#E5B842]">
                         Pending Developer Applications Requiring Review
                       </h3>
                     </div>
@@ -471,12 +471,12 @@ export default function AdminApiManagementPage() {
                       Review All
                     </Button>
                   </div>
-                  <div className="mt-3 divide-y divide-amber-100 dark:divide-amber-900/50">
+                  <div className="mt-3 divide-y divide-[#DFDBD2] dark:divide-[#DFDBD2]">
                     {overview.recentApplications.map((app: any) => (
                       <div key={app.id} className="flex items-center justify-between py-2 text-xs">
                         <div>
                           <p className="font-bold">{app.businessName}</p>
-                          <p className="text-[11px] text-slate-500">
+                          <p className="text-[11px] text-[#5C5A54]">
                             Applicant: {app.user?.name} ({app.user?.email}) • Volume: {app.expectedMonthlyVolume}
                           </p>
                         </div>
@@ -496,8 +496,8 @@ export default function AdminApiManagementPage() {
               )}
 
               {/* Recent Request Stream */}
-              <div className="rounded-lg border border-slate-200/80 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-                <div className="flex items-center justify-between border-b border-slate-100 pb-3 dark:border-slate-800">
+              <div className="rounded-lg border border-[#DFDBD2] bg-white p-5 shadow-sm dark:border-[#2E2D28] dark:bg-[#181815]">
+                <div className="flex items-center justify-between border-b border-[#DFDBD2] pb-3 dark:border-[#2E2D28]">
                   <h3 className="text-sm font-bold">Recent API Traffic Stream</h3>
                   <button
                     onClick={() => setActiveTab("logs")}
@@ -507,12 +507,12 @@ export default function AdminApiManagementPage() {
                   </button>
                 </div>
                 {!overview?.recentLogs || overview.recentLogs.length === 0 ? (
-                  <p className="py-8 text-center text-xs text-slate-400">No requests logged yet.</p>
+                  <p className="py-8 text-center text-xs text-[#5C5A54]">No requests logged yet.</p>
                 ) : (
                   <div className="mt-3 overflow-x-auto">
                     <table className="w-full text-left text-xs font-mono">
                       <thead>
-                        <tr className="border-b border-slate-100 text-slate-400 dark:border-slate-800 font-sans">
+                        <tr className="border-b border-[#DFDBD2] text-[#5C5A54] dark:border-[#2E2D28] font-sans">
                           <th className="pb-2 font-semibold">Method & Status</th>
                           <th className="pb-2 font-semibold">Endpoint</th>
                           <th className="pb-2 font-semibold">User</th>
@@ -520,24 +520,24 @@ export default function AdminApiManagementPage() {
                           <th className="pb-2 text-right font-semibold font-sans">Timestamp</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                      <tbody className="divide-y divide-[#DFDBD2] dark:divide-[#2E2D28]">
                         {overview.recentLogs.map((l: any) => (
-                          <tr key={l.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                          <tr key={l.id} className="hover:bg-[#F6F4EF] dark:hover:bg-[#22221E]">
                             <td className="py-2">
                               <span
                                 className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${
                                   l.success
                                     ? "bg-forest-500/10 text-forest-500 dark:bg-forest-500/10 dark:text-[#34966F]"
-                                    : "bg-red-50 text-red-700 dark:bg-red-500/10 dark:text-red-400"
+                                    : "bg-[#B3261E]/10 text-[#B3261E] dark:bg-[#B3261E]/20 dark:text-[#E05A4F]"
                                 }`}
                               >
                                 {l.method} {l.status}
                               </span>
                             </td>
-                            <td className="py-2 text-slate-800 dark:text-slate-200">{l.endpoint}</td>
-                            <td className="py-2 text-slate-500 font-sans">{l.userEmail || "Key user"}</td>
-                            <td className="py-2 text-slate-400 font-sans">{l.responseTimeMs ? `${l.responseTimeMs}ms` : "—"}</td>
-                            <td className="py-2 text-right text-slate-400 font-sans text-[11px]">
+                            <td className="py-2 text-[#141413] dark:text-[#F2EFE9]">{l.endpoint}</td>
+                            <td className="py-2 text-[#5C5A54] font-sans">{l.userEmail || "Key user"}</td>
+                            <td className="py-2 text-[#5C5A54] font-sans">{l.responseTimeMs ? `${l.responseTimeMs}ms` : "—"}</td>
+                            <td className="py-2 text-right text-[#5C5A54] font-sans text-[11px]">
                               {formatDateTime(l.createdAt)}
                             </td>
                           </tr>
@@ -553,10 +553,10 @@ export default function AdminApiManagementPage() {
           {/* TAB 2: APPLICATIONS */}
           {activeTab === "applications" && (
             <div className="space-y-6">
-              <div className="rounded-lg border border-slate-200/80 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
-                <div className="border-b border-slate-100 p-5 dark:border-slate-800">
+              <div className="rounded-lg border border-[#DFDBD2] bg-white shadow-sm dark:border-[#2E2D28] dark:bg-[#181815]">
+                <div className="border-b border-[#DFDBD2] p-5 dark:border-[#2E2D28]">
                   <h3 className="text-sm font-bold">API Access Applications</h3>
-                  <p className="text-xs text-slate-500">Review applicants and grant production scopes and limits.</p>
+                  <p className="text-xs text-[#5C5A54]">Review applicants and grant production scopes and limits.</p>
                 </div>
 
                 {applications.length === 0 ? (
@@ -565,7 +565,7 @@ export default function AdminApiManagementPage() {
                   <div className="overflow-x-auto">
                     <table className="w-full text-left text-xs">
                       <thead>
-                        <tr className="border-b border-slate-100 text-slate-400 dark:border-slate-800">
+                        <tr className="border-b border-[#DFDBD2] text-[#5C5A54] dark:border-[#2E2D28]">
                           <th className="px-4 py-3 font-semibold">Applicant</th>
                           <th className="px-4 py-3 font-semibold">Business Name</th>
                           <th className="px-4 py-3 font-semibold">Website</th>
@@ -575,14 +575,14 @@ export default function AdminApiManagementPage() {
                           <th className="px-4 py-3 text-right font-semibold">Actions</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                      <tbody className="divide-y divide-[#DFDBD2] dark:divide-[#2E2D28]">
                         {applications.map((app) => (
-                          <tr key={app.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                          <tr key={app.id} className="hover:bg-[#F6F4EF] dark:hover:bg-[#22221E]">
                             <td className="px-4 py-3">
                               <p className="font-semibold">{app.user?.name}</p>
-                              <p className="text-[11px] text-slate-400">{app.user?.email}</p>
+                              <p className="text-[11px] text-[#5C5A54]">{app.user?.email}</p>
                             </td>
-                            <td className="px-4 py-3 font-semibold text-slate-800 dark:text-slate-200">
+                            <td className="px-4 py-3 font-semibold text-[#141413] dark:text-[#F2EFE9]">
                               {app.businessName}
                             </td>
                             <td className="px-4 py-3">
@@ -595,10 +595,10 @@ export default function AdminApiManagementPage() {
                                 {app.websiteUrl.replace(/^https?:\/\//, "")} <ExternalLink className="h-3 w-3" />
                               </a>
                             </td>
-                            <td className="px-4 py-3 text-slate-500">
+                            <td className="px-4 py-3 text-[#5C5A54]">
                               {formatDateTime(app.createdAt)}
                             </td>
-                            <td className="px-4 py-3 font-mono text-slate-600 dark:text-slate-300">
+                            <td className="px-4 py-3 font-mono text-[#5C5A54] dark:text-[#D4CFC5]">
                               {app.expectedMonthlyVolume}
                             </td>
                             <td className="px-4 py-3">
@@ -628,7 +628,7 @@ export default function AdminApiManagementPage() {
                                     size="sm"
                                     variant="outline"
                                     onClick={() => openReviewModal(app, "REJECT")}
-                                    className="h-6 px-2 text-red-600 hover:text-red-700 text-[11px]"
+                                    className="h-6 px-2 text-[#B3261E] hover:text-[#B3261E] text-[11px]"
                                   >
                                     Reject
                                   </Button>
@@ -638,7 +638,7 @@ export default function AdminApiManagementPage() {
                                     size="sm"
                                     variant="outline"
                                     onClick={() => openReviewModal(app, "SUSPEND")}
-                                    className="h-6 px-2 text-amber-600 hover:text-amber-700 text-[11px]"
+                                    className="h-6 px-2 text-[#8F6700] hover:text-[#7A5900] text-[11px]"
                                   >
                                     Suspend
                                   </Button>
@@ -658,7 +658,7 @@ export default function AdminApiManagementPage() {
                                     size="sm"
                                     variant="outline"
                                     onClick={() => openReviewModal(app, "REVOKE")}
-                                    className="h-6 px-2 text-red-600 hover:text-red-700 text-[11px]"
+                                    className="h-6 px-2 text-[#B3261E] hover:text-[#B3261E] text-[11px]"
                                   >
                                     Revoke
                                   </Button>
@@ -667,7 +667,7 @@ export default function AdminApiManagementPage() {
                                   size="sm"
                                   variant="ghost"
                                   onClick={() => openReviewModal(app, "ADD_NOTES")}
-                                  className="h-6 px-1.5 text-slate-500 text-[11px]"
+                                  className="h-6 px-1.5 text-[#5C5A54] text-[11px]"
                                 >
                                   Notes
                                 </Button>
@@ -686,18 +686,18 @@ export default function AdminApiManagementPage() {
           {/* TAB 3: API USERS */}
           {activeTab === "users" && (
             <div className="space-y-6">
-              <div className="rounded-lg border border-slate-200/80 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
-                <div className="border-b border-slate-100 p-5 dark:border-slate-800">
+              <div className="rounded-lg border border-[#DFDBD2] bg-white shadow-sm dark:border-[#2E2D28] dark:bg-[#181815]">
+                <div className="border-b border-[#DFDBD2] p-5 dark:border-[#2E2D28]">
                   <h3 className="text-sm font-bold">Registered Users & API Status</h3>
                 </div>
                 <div className="p-5">
-                  <p className="text-xs text-slate-500 mb-4">
+                  <p className="text-xs text-[#5C5A54] mb-4">
                     List of all users with active roles and developer platform applications.
                   </p>
                   <div className="overflow-x-auto">
                     <table className="w-full text-left text-xs">
                       <thead>
-                        <tr className="border-b border-slate-100 text-slate-400 dark:border-slate-800">
+                        <tr className="border-b border-[#DFDBD2] text-[#5C5A54] dark:border-[#2E2D28]">
                           <th className="pb-3 font-semibold">User</th>
                           <th className="pb-3 font-semibold">Role</th>
                           <th className="pb-3 font-semibold">Status</th>
@@ -705,17 +705,17 @@ export default function AdminApiManagementPage() {
                           <th className="pb-3 font-semibold">Date Joined</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                      <tbody className="divide-y divide-[#DFDBD2] dark:divide-[#2E2D28]">
                         {(overview?.allUsers || []).map((u: any) => (
-                          <tr key={u.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                          <tr key={u.id} className="hover:bg-[#F6F4EF] dark:hover:bg-[#22221E]">
                             <td className="py-2.5">
-                              <p className="font-semibold text-slate-800 dark:text-slate-200">{u.name}</p>
-                              <p className="text-[11px] text-slate-400">{u.email}</p>
+                              <p className="font-semibold text-[#141413] dark:text-[#F2EFE9]">{u.name}</p>
+                              <p className="text-[11px] text-[#5C5A54]">{u.email}</p>
                             </td>
                             <td className="py-2.5 font-bold text-brand-600">{u.role}</td>
                             <td className="py-2.5"><StatusBadge status={u.status} /></td>
                             <td className="py-2.5 font-semibold">{formatGHS(u.balance)}</td>
-                            <td className="py-2.5 text-slate-400">{formatDateTime(u.createdAt)}</td>
+                            <td className="py-2.5 text-[#5C5A54]">{formatDateTime(u.createdAt)}</td>
                           </tr>
                         ))}
                       </tbody>
@@ -729,15 +729,15 @@ export default function AdminApiManagementPage() {
           {/* TAB 4: CREDENTIALS */}
           {activeTab === "credentials" && (
             <div className="space-y-6">
-              <div className="rounded-lg border border-slate-200/80 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
-                <div className="border-b border-slate-100 p-5 dark:border-slate-800">
+              <div className="rounded-lg border border-[#DFDBD2] bg-white shadow-sm dark:border-[#2E2D28] dark:bg-[#181815]">
+                <div className="border-b border-[#DFDBD2] p-5 dark:border-[#2E2D28]">
                   <h3 className="text-sm font-bold">All API Credentials</h3>
-                  <p className="text-xs text-slate-500">Every active and revoked API key in the system.</p>
+                  <p className="text-xs text-[#5C5A54]">Every active and revoked API key in the system.</p>
                 </div>
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
                     <thead>
-                      <tr className="border-b border-slate-100 text-slate-400 dark:border-slate-800">
+                      <tr className="border-b border-[#DFDBD2] text-[#5C5A54] dark:border-[#2E2D28]">
                         <th className="px-4 py-3 font-semibold">Owner</th>
                         <th className="px-4 py-3 font-semibold">Key Name</th>
                         <th className="px-4 py-3 font-semibold">Key Prefix</th>
@@ -747,21 +747,21 @@ export default function AdminApiManagementPage() {
                         <th className="px-4 py-3 text-right font-semibold">Action</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800 font-mono">
+                    <tbody className="divide-y divide-[#DFDBD2] dark:divide-[#2E2D28] font-mono">
                       {credentials.map((c) => (
-                        <tr key={c.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40 font-sans">
+                        <tr key={c.id} className="hover:bg-[#F6F4EF] dark:hover:bg-[#22221E] font-sans">
                           <td className="px-4 py-3">
                             <p className="font-semibold">{c.user?.name}</p>
-                            <p className="text-[11px] text-slate-400 font-mono">{c.user?.email}</p>
+                            <p className="text-[11px] text-[#5C5A54] font-mono">{c.user?.email}</p>
                           </td>
-                          <td className="px-4 py-3 font-semibold text-slate-800 dark:text-slate-200">
+                          <td className="px-4 py-3 font-semibold text-[#141413] dark:text-[#F2EFE9]">
                             {c.name}
                           </td>
-                          <td className="px-4 py-3 font-mono text-slate-500">
+                          <td className="px-4 py-3 font-mono text-[#5C5A54]">
                             {c.keyPrefix}••••••••
                           </td>
                           <td className="px-4 py-3">
-                            <span className="rounded px-1.5 py-0.5 text-[10px] font-bold bg-slate-100 dark:bg-slate-800">
+                            <span className="rounded px-1.5 py-0.5 text-[10px] font-bold bg-[#EDEAE2] dark:bg-[#22221E]">
                               {c.environment}
                             </span>
                           </td>
@@ -793,23 +793,23 @@ export default function AdminApiManagementPage() {
           {/* TAB 5: ORDERS */}
           {activeTab === "orders" && (
             <div className="space-y-6">
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-200/80 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#DFDBD2] bg-white p-4 shadow-sm dark:border-[#2E2D28] dark:bg-[#181815]">
                 <div className="flex flex-wrap items-center gap-3">
                   <div className="relative">
-                    <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+                    <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#5C5A54]" />
                     <input
                       type="text"
                       placeholder="Search recipient, ref, or email..."
                       value={orderSearch}
                       onChange={(e) => setOrderSearch(e.target.value)}
-                      className="h-9 w-64 rounded-xl border border-slate-200 bg-white pl-8 pr-3 text-xs text-slate-900 placeholder:text-slate-400 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500"
+                      className="h-9 w-64 rounded-lg border border-[#DFDBD2] bg-white pl-8 pr-3 text-xs text-[#141413] placeholder:text-[#5C5A54]/70 dark:border-[#2E2D28] dark:bg-[#22221E] dark:text-[#F2EFE9] dark:placeholder:text-[#9A968C]/60"
                     />
                   </div>
 
                   <select
                     value={orderSourceFilter}
                     onChange={(e) => setOrderSourceFilter(e.target.value)}
-                    className="h-9 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                    className="h-9 rounded-lg border border-[#DFDBD2] bg-white px-3 text-xs font-semibold text-[#141413] dark:border-[#2E2D28] dark:bg-[#22221E] dark:text-[#F2EFE9]"
                   >
                     <option value="ALL">All Sources (WEB, STOREFRONT, API)</option>
                     <option value="API">API Only</option>
@@ -823,11 +823,11 @@ export default function AdminApiManagementPage() {
                 </Button>
               </div>
 
-              <div className="rounded-lg border border-slate-200/80 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+              <div className="rounded-lg border border-[#DFDBD2] bg-white shadow-sm dark:border-[#2E2D28] dark:bg-[#181815]">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
                     <thead>
-                      <tr className="border-b border-slate-100 text-slate-400 dark:border-slate-800">
+                      <tr className="border-b border-[#DFDBD2] text-[#5C5A54] dark:border-[#2E2D28]">
                         <th className="px-4 py-3 font-semibold">Order ID</th>
                         <th className="px-4 py-3 font-semibold">Source</th>
                         <th className="px-4 py-3 font-semibold">User & Key</th>
@@ -839,9 +839,9 @@ export default function AdminApiManagementPage() {
                         <th className="px-4 py-3 text-right font-semibold">Action</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                    <tbody className="divide-y divide-[#DFDBD2] dark:divide-[#2E2D28]">
                       {orders.map((o) => (
-                        <tr key={o.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                        <tr key={o.id} className="hover:bg-[#F6F4EF] dark:hover:bg-[#22221E]">
                           <td className="px-4 py-3 font-mono font-bold text-brand-600">
                             {o.orderCode}
                           </td>
@@ -852,7 +852,7 @@ export default function AdminApiManagementPage() {
                                   ? "bg-brand-500/10 text-brand-600"
                                   : o.source === "STOREFRONT"
                                   ? "bg-brand-500/10 text-brand-600"
-                                  : "bg-slate-100 text-slate-600 dark:bg-slate-800"
+                                  : "bg-[#EDEAE2] text-[#5C5A54] dark:bg-[#22221E]"
                               }`}
                             >
                               {o.source}
@@ -861,10 +861,10 @@ export default function AdminApiManagementPage() {
                           <td className="px-4 py-3">
                             <p className="font-semibold">{o.user?.email}</p>
                             {o.apiCredential && (
-                              <p className="font-mono text-[11px] text-slate-400">{o.apiCredential.name}</p>
+                              <p className="font-mono text-[11px] text-[#5C5A54]">{o.apiCredential.name}</p>
                             )}
                           </td>
-                          <td className="px-4 py-3 font-mono text-slate-500">
+                          <td className="px-4 py-3 font-mono text-[#5C5A54]">
                             {o.externalReference || "—"}
                           </td>
                           <td className="px-4 py-3">
@@ -895,11 +895,11 @@ export default function AdminApiManagementPage() {
           {/* TAB 6: WEBHOOKS */}
           {activeTab === "webhooks" && (
             <div className="space-y-6">
-              <div className="rounded-lg border border-slate-200/80 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
-                <div className="flex items-center justify-between border-b border-slate-100 p-5 dark:border-slate-800">
+              <div className="rounded-lg border border-[#DFDBD2] bg-white shadow-sm dark:border-[#2E2D28] dark:bg-[#181815]">
+                <div className="flex items-center justify-between border-b border-[#DFDBD2] p-5 dark:border-[#2E2D28]">
                   <div>
                     <h3 className="text-sm font-bold">All Registered Webhooks</h3>
-                    <p className="text-xs text-slate-500">Configured webhook destinations for automated order events</p>
+                    <p className="text-xs text-[#5C5A54]">Configured webhook destinations for automated order events</p>
                   </div>
                   <Button size="sm" variant="outline" onClick={handleProcessDueRetries} className="gap-1.5 text-xs">
                     <RotateCw className="h-3.5 w-3.5" /> Process Due Retries
@@ -908,7 +908,7 @@ export default function AdminApiManagementPage() {
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
                     <thead>
-                      <tr className="border-b border-slate-100 text-slate-400 dark:border-slate-800">
+                      <tr className="border-b border-[#DFDBD2] text-[#5C5A54] dark:border-[#2E2D28]">
                         <th className="px-4 py-3 font-semibold">User</th>
                         <th className="px-4 py-3 font-semibold">Endpoint URL</th>
                         <th className="px-4 py-3 font-semibold">Events</th>
@@ -916,15 +916,15 @@ export default function AdminApiManagementPage() {
                         <th className="px-4 py-3 font-semibold">Total Deliveries</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                    <tbody className="divide-y divide-[#DFDBD2] dark:divide-[#2E2D28]">
                       {(webhooksData?.webhooks || []).map((w: any) => (
-                        <tr key={w.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                        <tr key={w.id} className="hover:bg-[#F6F4EF] dark:hover:bg-[#22221E]">
                           <td className="px-4 py-3">
                             <p className="font-semibold">{w.user?.name}</p>
-                            <p className="text-[11px] text-slate-400">{w.user?.email}</p>
+                            <p className="text-[11px] text-[#5C5A54]">{w.user?.email}</p>
                           </td>
                           <td className="px-4 py-3 font-mono text-brand-600">{w.url}</td>
-                          <td className="px-4 py-3 text-slate-500 font-mono text-[11px]">{w.events}</td>
+                          <td className="px-4 py-3 text-[#5C5A54] font-mono text-[11px]">{w.events}</td>
                           <td className="px-4 py-3"><StatusBadge status={w.active ? "ACTIVE" : "DISABLED"} /></td>
                           <td className="px-4 py-3 font-mono">{w._count?.deliveries || 0}</td>
                         </tr>
@@ -935,14 +935,14 @@ export default function AdminApiManagementPage() {
               </div>
 
               {/* Delivery logs */}
-              <div className="rounded-lg border border-slate-200/80 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
-                <div className="border-b border-slate-100 p-5 dark:border-slate-800">
+              <div className="rounded-lg border border-[#DFDBD2] bg-white shadow-sm dark:border-[#2E2D28] dark:bg-[#181815]">
+                <div className="border-b border-[#DFDBD2] p-5 dark:border-[#2E2D28]">
                   <h3 className="text-sm font-bold">Recent Webhook Deliveries Across Platform</h3>
                 </div>
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
                     <thead>
-                      <tr className="border-b border-slate-100 text-slate-400 dark:border-slate-800">
+                      <tr className="border-b border-[#DFDBD2] text-[#5C5A54] dark:border-[#2E2D28]">
                         <th className="px-4 py-3 font-semibold">Recipient User</th>
                         <th className="px-4 py-3 font-semibold">Event</th>
                         <th className="px-4 py-3 font-semibold">Status</th>
@@ -952,15 +952,15 @@ export default function AdminApiManagementPage() {
                         <th className="px-4 py-3 text-right font-semibold">Action</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800 font-mono">
+                    <tbody className="divide-y divide-[#DFDBD2] dark:divide-[#2E2D28] font-mono">
                       {(webhooksData?.deliveries || []).map((d: any) => (
-                        <tr key={d.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40 font-sans">
+                        <tr key={d.id} className="hover:bg-[#F6F4EF] dark:hover:bg-[#22221E] font-sans">
                           <td className="px-4 py-3 font-semibold">{d.webhook?.user?.email}</td>
                           <td className="px-4 py-3 font-mono">{d.event}</td>
                           <td className="px-4 py-3"><StatusBadge status={d.status} /></td>
                           <td className="px-4 py-3 font-mono">{d.statusCode || "—"}</td>
-                          <td className="px-4 py-3 text-red-500 text-[11px]">{d.error || "—"}</td>
-                          <td className="px-4 py-3 text-slate-400 text-[11px]">{formatDateTime(d.createdAt)}</td>
+                          <td className="px-4 py-3 text-[#B3261E] text-[11px]">{d.error || "—"}</td>
+                          <td className="px-4 py-3 text-[#5C5A54] text-[11px]">{formatDateTime(d.createdAt)}</td>
                           <td className="px-4 py-3 text-right">
                             {d.status === "FAILED" && (
                               <Button
@@ -985,15 +985,15 @@ export default function AdminApiManagementPage() {
           {/* TAB 7: LOGS */}
           {activeTab === "logs" && (
             <div className="space-y-6">
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-200/80 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#DFDBD2] bg-white p-4 shadow-sm dark:border-[#2E2D28] dark:bg-[#181815]">
                 <div className="relative flex-1 max-w-sm">
-                  <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+                  <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#5C5A54]" />
                   <input
                     type="text"
                     placeholder="Search request ID, IP, or user..."
                     value={logSearch}
                     onChange={(e) => setLogSearch(e.target.value)}
-                    className="h-9 w-full rounded-xl border border-slate-200 bg-white pl-8 pr-3 text-xs text-slate-900 placeholder:text-slate-400 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500"
+                    className="h-9 w-full rounded-lg border border-[#DFDBD2] bg-white pl-8 pr-3 text-xs text-[#141413] placeholder:text-[#5C5A54]/70 dark:border-[#2E2D28] dark:bg-[#22221E] dark:text-[#F2EFE9] dark:placeholder:text-[#9A968C]/60"
                   />
                 </div>
                 <Button variant="outline" size="sm" onClick={() => loadTab("logs")} className="h-9">
@@ -1001,11 +1001,11 @@ export default function AdminApiManagementPage() {
                 </Button>
               </div>
 
-              <div className="rounded-lg border border-slate-200/80 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+              <div className="rounded-lg border border-[#DFDBD2] bg-white shadow-sm dark:border-[#2E2D28] dark:bg-[#181815]">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs font-mono">
                     <thead>
-                      <tr className="border-b border-slate-100 text-slate-400 dark:border-slate-800 font-sans">
+                      <tr className="border-b border-[#DFDBD2] text-[#5C5A54] dark:border-[#2E2D28] font-sans">
                         <th className="px-4 py-3 font-semibold">Method & Status</th>
                         <th className="px-4 py-3 font-semibold">Endpoint</th>
                         <th className="px-4 py-3 font-semibold">User</th>
@@ -1014,27 +1014,27 @@ export default function AdminApiManagementPage() {
                         <th className="px-4 py-3 text-right font-semibold font-sans">Timestamp</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                    <tbody className="divide-y divide-[#DFDBD2] dark:divide-[#2E2D28]">
                       {logs.map((l) => (
-                        <tr key={l.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                        <tr key={l.id} className="hover:bg-[#F6F4EF] dark:hover:bg-[#22221E]">
                           <td className="px-4 py-3">
                             <span
                               className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${
                                 l.success
                                   ? "bg-forest-500/10 text-forest-500 dark:bg-forest-500/10 dark:text-[#34966F]"
-                                  : "bg-red-50 text-red-700 dark:bg-red-500/10 dark:text-red-400"
+                                  : "bg-[#B3261E]/10 text-[#B3261E] dark:bg-[#B3261E]/20 dark:text-[#E05A4F]"
                               }`}
                             >
                               {l.method} {l.status}
                             </span>
                           </td>
-                          <td className="px-4 py-3 font-semibold text-slate-800 dark:text-slate-200">{l.endpoint}</td>
-                          <td className="px-4 py-3 font-sans text-slate-500">
+                          <td className="px-4 py-3 font-semibold text-[#141413] dark:text-[#F2EFE9]">{l.endpoint}</td>
+                          <td className="px-4 py-3 font-sans text-[#5C5A54]">
                             {l.credential?.user?.email || l.apiKey?.user?.email || "Unknown"}
                           </td>
-                          <td className="px-4 py-3 text-slate-400 text-[11px]">{l.requestId || "—"}</td>
-                          <td className="px-4 py-3 text-slate-400">{l.ip || "—"}</td>
-                          <td className="px-4 py-3 text-right text-slate-400 text-[11px] font-sans">
+                          <td className="px-4 py-3 text-[#5C5A54] text-[11px]">{l.requestId || "—"}</td>
+                          <td className="px-4 py-3 text-[#5C5A54]">{l.ip || "—"}</td>
+                          <td className="px-4 py-3 text-right text-[#5C5A54] text-[11px] font-sans">
                             {formatDateTime(l.createdAt)}
                           </td>
                         </tr>
@@ -1049,17 +1049,17 @@ export default function AdminApiManagementPage() {
           {/* TAB 8: RATE LIMITS & TAB 9: SETTINGS */}
           {(activeTab === "settings" || activeTab === "ratelimits") && (
             <div className="space-y-6 max-w-2xl">
-              <div className="rounded-lg border border-slate-200/80 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+              <div className="rounded-lg border border-[#DFDBD2] bg-white p-6 shadow-sm dark:border-[#2E2D28] dark:bg-[#181815]">
                 <h3 className="text-base font-bold">API Global Control & Maintenance</h3>
-                <p className="mt-1 text-xs text-slate-500">
+                <p className="mt-1 text-xs text-[#5C5A54]">
                   Manage the global order processing gate for all API clients.
                 </p>
 
                 <div className="mt-6 space-y-4">
-                  <div className="flex items-center justify-between rounded-xl border p-4 dark:border-slate-800">
+                  <div className="flex items-center justify-between rounded-lg border p-4 dark:border-[#2E2D28]">
                     <div>
                       <p className="text-xs font-bold">API Order Creation</p>
-                      <p className="text-[11px] text-slate-500">
+                      <p className="text-[11px] text-[#5C5A54]">
                         When paused, POST /v1/orders returns ORDER_PROCESSING_UNAVAILABLE (503). Status checks continue working.
                       </p>
                     </div>
@@ -1074,20 +1074,20 @@ export default function AdminApiManagementPage() {
                   </div>
 
                   {/* Carrier Network Availability */}
-                  <div className="rounded-xl border p-4 dark:border-slate-800 space-y-3">
+                  <div className="rounded-lg border p-4 dark:border-[#2E2D28] space-y-3">
                     <div>
-                      <p className="text-xs font-bold text-slate-800 dark:text-slate-200">
+                      <p className="text-xs font-bold text-[#141413] dark:text-[#F2EFE9]">
                         Carrier Network Availability Controls
                       </p>
-                      <p className="text-[11px] text-slate-500">
+                      <p className="text-[11px] text-[#5C5A54]">
                         Enable or disable individual networks for the API. When disabled, orders for that network will be immediately rejected with 503 ORDER_PROCESSING_UNAVAILABLE and reflected on /v1/networks/status.
                       </p>
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-                      <div className="flex items-center justify-between rounded-lg bg-slate-50 p-3 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700">
+                      <div className="flex items-center justify-between rounded-lg bg-[#F6F4EF] p-3 dark:bg-[#22221E] border border-[#DFDBD2] dark:border-[#2E2D28]">
                         <div>
                           <p className="text-xs font-bold">MTN</p>
-                          <p className="text-[10px] text-slate-500 font-mono">
+                          <p className="text-[10px] text-[#5C5A54] font-mono">
                             {settings?.networkMtnEnabled !== false ? "AVAILABLE" : "DISABLED"}
                           </p>
                         </div>
@@ -1101,10 +1101,10 @@ export default function AdminApiManagementPage() {
                         </Button>
                       </div>
 
-                      <div className="flex items-center justify-between rounded-lg bg-slate-50 p-3 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700">
+                      <div className="flex items-center justify-between rounded-lg bg-[#F6F4EF] p-3 dark:bg-[#22221E] border border-[#DFDBD2] dark:border-[#2E2D28]">
                         <div>
                           <p className="text-xs font-bold">Telecel</p>
-                          <p className="text-[10px] text-slate-500 font-mono">
+                          <p className="text-[10px] text-[#5C5A54] font-mono">
                             {settings?.networkTelecelEnabled !== false ? "AVAILABLE" : "DISABLED"}
                           </p>
                         </div>
@@ -1118,10 +1118,10 @@ export default function AdminApiManagementPage() {
                         </Button>
                       </div>
 
-                      <div className="flex items-center justify-between rounded-lg bg-slate-50 p-3 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700">
+                      <div className="flex items-center justify-between rounded-lg bg-[#F6F4EF] p-3 dark:bg-[#22221E] border border-[#DFDBD2] dark:border-[#2E2D28]">
                         <div>
                           <p className="text-xs font-bold">AirtelTigo</p>
-                          <p className="text-[10px] text-slate-500 font-mono">
+                          <p className="text-[10px] text-[#5C5A54] font-mono">
                             {settings?.networkAirteltigoEnabled !== false ? "AVAILABLE" : "DISABLED"}
                           </p>
                         </div>
@@ -1138,12 +1138,12 @@ export default function AdminApiManagementPage() {
                   </div>
 
                   {/* Editable Rate Limits & Daily Quotas */}
-                  <form onSubmit={handleSaveApiSettings} className="rounded-xl border border-slate-200/80 bg-slate-50/50 p-4 dark:border-slate-800 dark:bg-slate-800/40 space-y-4">
+                  <form onSubmit={handleSaveApiSettings} className="rounded-lg border border-[#DFDBD2] bg-[#F6F4EF] p-4 dark:border-[#2E2D28] dark:bg-[#22221E] space-y-4">
                     <div>
-                      <h4 className="text-xs font-bold text-slate-900 dark:text-slate-100">
+                      <h4 className="text-xs font-bold text-[#141413] dark:text-[#F2EFE9]">
                         Default Rate Limits & Volume Controls
                       </h4>
-                      <p className="text-[11px] text-slate-500">
+                      <p className="text-[11px] text-[#5C5A54]">
                         Configure baseline quotas applied to API clients unless custom limits are approved.
                       </p>
                     </div>
@@ -1161,7 +1161,7 @@ export default function AdminApiManagementPage() {
                           required
                           className="text-xs"
                         />
-                        <p className="text-[10px] text-slate-400">Allowed range: 5 – 1,000</p>
+                        <p className="text-[10px] text-[#5C5A54]">Allowed range: 5 – 1,000</p>
                       </div>
 
                       <div className="space-y-1.5">
@@ -1176,7 +1176,7 @@ export default function AdminApiManagementPage() {
                           required
                           className="text-xs"
                         />
-                        <p className="text-[10px] text-slate-400">Allowed range: 100 – 100,000</p>
+                        <p className="text-[10px] text-[#5C5A54]">Allowed range: 100 – 100,000</p>
                       </div>
 
                       <div className="space-y-1.5">
@@ -1191,7 +1191,7 @@ export default function AdminApiManagementPage() {
                           required
                           className="text-xs"
                         />
-                        <p className="text-[10px] text-slate-400">Max orders per API batch: 1 – 5,000</p>
+                        <p className="text-[10px] text-[#5C5A54]">Max orders per API batch: 1 – 5,000</p>
                       </div>
 
                       <div className="space-y-1.5">
@@ -1207,7 +1207,7 @@ export default function AdminApiManagementPage() {
                           required
                           className="text-xs"
                         />
-                        <p className="text-[10px] text-slate-400">HTTP timeout: 1,000 – 60,000 ms</p>
+                        <p className="text-[10px] text-[#5C5A54]">HTTP timeout: 1,000 – 60,000 ms</p>
                       </div>
 
                       <div className="space-y-1.5 sm:col-span-2">
@@ -1222,7 +1222,7 @@ export default function AdminApiManagementPage() {
                           required
                           className="text-xs max-w-xs"
                         />
-                        <p className="text-[10px] text-slate-400">Exponential backoff retry attempts: 1 – 10</p>
+                        <p className="text-[10px] text-[#5C5A54]">Exponential backoff retry attempts: 1 – 10</p>
                       </div>
                     </div>
 
@@ -1245,10 +1245,10 @@ export default function AdminApiManagementPage() {
           {/* TAB 10: DOCS */}
           {activeTab === "docs" && (
             <div className="space-y-6">
-              <div className="flex items-center justify-between rounded-lg border border-slate-200/80 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+              <div className="flex items-center justify-between rounded-lg border border-[#DFDBD2] bg-white p-5 shadow-sm dark:border-[#2E2D28] dark:bg-[#181815]">
                 <div>
                   <h3 className="text-base font-bold">OpenAPI 3.1.0 Specification</h3>
-                  <p className="text-xs text-slate-500">Public contract for automated SDK and documentation generation.</p>
+                  <p className="text-xs text-[#5C5A54]">Public contract for automated SDK and documentation generation.</p>
                 </div>
                 <a href="/v1/openapi.json" target="_blank" download="openapi.json">
                   <Button variant="outline" size="sm" className="gap-2">
@@ -1263,61 +1263,61 @@ export default function AdminApiManagementPage() {
 
       {/* Application Inspect Modal */}
       {selectedApp && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-lg rounded-lg bg-white p-6 shadow-2xl dark:bg-slate-900 border border-slate-200 dark:border-slate-800 max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3 dark:border-slate-800">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-[2px]">
+          <div className="w-full max-w-lg rounded-lg bg-white p-6 shadow-xs dark:bg-[#181815] border border-[#DFDBD2] dark:border-[#2E2D28] max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between border-b border-[#DFDBD2] pb-3 dark:border-[#2E2D28]">
               <h3 className="text-base font-bold">{selectedApp.businessName}</h3>
               <Button variant="ghost" size="sm" onClick={() => setSelectedApp(null)}>✕</Button>
             </div>
 
             <div className="mt-4 space-y-3 text-xs">
-              <div className="grid grid-cols-2 gap-3 rounded-xl bg-slate-50 p-4 dark:bg-slate-800/60">
+              <div className="grid grid-cols-2 gap-3 rounded-lg bg-[#F6F4EF] p-4 dark:bg-[#22221E]">
                 <div>
-                  <p className="text-slate-400">Applicant</p>
+                  <p className="text-[#5C5A54]">Applicant</p>
                   <p className="font-bold">{selectedApp.user?.name} ({selectedApp.user?.email})</p>
                 </div>
                 <div>
-                  <p className="text-slate-400">Website</p>
+                  <p className="text-[#5C5A54]">Website</p>
                   <a href={selectedApp.websiteUrl} target="_blank" rel="noreferrer" className="text-brand-600 font-bold hover:underline">
                     {selectedApp.websiteUrl}
                   </a>
                 </div>
                 <div>
-                  <p className="text-slate-400">Application Type</p>
+                  <p className="text-[#5C5A54]">Application Type</p>
                   <p className="font-bold">{selectedApp.applicationType}</p>
                 </div>
                 <div>
-                  <p className="text-slate-400">Expected Volume</p>
+                  <p className="text-[#5C5A54]">Expected Volume</p>
                   <p className="font-bold">{selectedApp.expectedMonthlyVolume}</p>
                 </div>
                 <div>
-                  <p className="text-slate-400">Contact Phone</p>
+                  <p className="text-[#5C5A54]">Contact Phone</p>
                   <p className="font-bold">{selectedApp.contactPhone}</p>
                 </div>
                 <div>
-                  <p className="text-slate-400">Current Status</p>
+                  <p className="text-[#5C5A54]">Current Status</p>
                   <div className="mt-0.5"><StatusBadge status={selectedApp.status} /></div>
                 </div>
               </div>
 
               <div>
-                <p className="font-bold text-slate-700 dark:text-slate-300">Usage Description:</p>
-                <p className="mt-1 rounded-xl border border-slate-100 p-3 bg-white dark:border-slate-800 dark:bg-slate-800/40 text-slate-600 dark:text-slate-300">
+                <p className="font-bold text-[#141413] dark:text-[#D4CFC5]">Usage Description:</p>
+                <p className="mt-1 rounded-lg border border-[#DFDBD2] p-3 bg-white dark:border-[#2E2D28] dark:bg-[#22221E] text-[#5C5A54] dark:text-[#D4CFC5]">
                   {selectedApp.usageDescription}
                 </p>
               </div>
 
               {selectedApp.adminNotes && (
                 <div>
-                  <p className="font-bold text-slate-700 dark:text-slate-300">Admin Notes:</p>
-                  <p className="mt-1 rounded-xl border border-amber-200 bg-amber-50/40 p-3 text-amber-800 dark:border-amber-900 dark:text-amber-300">
+                  <p className="font-bold text-[#141413] dark:text-[#D4CFC5]">Admin Notes:</p>
+                  <p className="mt-1 rounded-lg border border-[#B8860B]/30 bg-[#B8860B]/10 p-3 text-[#7A5900] dark:border-[#E5B842]/30 dark:text-[#E5B842]">
                     {selectedApp.adminNotes}
                   </p>
                 </div>
               )}
             </div>
 
-            <div className="mt-6 flex justify-end gap-2 border-t border-slate-100 pt-3 dark:border-slate-800 flex-wrap">
+            <div className="mt-6 flex justify-end gap-2 border-t border-[#DFDBD2] pt-3 dark:border-[#2E2D28] flex-wrap">
               <Button size="sm" variant="outline" onClick={() => setSelectedApp(null)}>Close</Button>
               {selectedApp.status !== "APPROVED" && (
                 <Button
@@ -1336,7 +1336,7 @@ export default function AdminApiManagementPage() {
                 <Button
                   size="sm"
                   variant="outline"
-                  className="text-red-600 hover:text-red-700"
+                  className="text-[#B3261E] hover:text-[#B3261E]"
                   onClick={() => {
                     const app = selectedApp;
                     setSelectedApp(null);
@@ -1350,7 +1350,7 @@ export default function AdminApiManagementPage() {
                 <Button
                   size="sm"
                   variant="outline"
-                  className="text-amber-600 hover:text-amber-700"
+                  className="text-[#8F6700] hover:text-[#7A5900]"
                   onClick={() => {
                     const app = selectedApp;
                     setSelectedApp(null);
@@ -1378,7 +1378,7 @@ export default function AdminApiManagementPage() {
                 <Button
                   size="sm"
                   variant="outline"
-                  className="text-red-600 hover:text-red-700"
+                  className="text-[#B3261E] hover:text-[#B3261E]"
                   onClick={() => {
                     const app = selectedApp;
                     setSelectedApp(null);
@@ -1406,12 +1406,12 @@ export default function AdminApiManagementPage() {
 
       {/* Review & Configuration Modal */}
       {reviewActionModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-md rounded-lg bg-white p-6 shadow-2xl dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-[2px]">
+          <div className="w-full max-w-md rounded-lg bg-white p-6 shadow-xs dark:bg-[#181815] border border-[#DFDBD2] dark:border-[#2E2D28]">
             <h3 className="text-base font-bold">
               {reviewActionModal.action === "APPROVE" ? "Approve & Configure API Access" : `${reviewActionModal.action} Application`}
             </h3>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-[#5C5A54]">
               {reviewActionModal.app.businessName} ({reviewActionModal.app.user?.email})
             </p>
 
@@ -1420,48 +1420,48 @@ export default function AdminApiManagementPage() {
                 <>
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="font-semibold text-slate-600 dark:text-slate-300">Rate Limit (req/min)</label>
+                      <label className="font-semibold text-[#5C5A54] dark:text-[#D4CFC5]">Rate Limit (req/min)</label>
                       <input
                         type="number"
                         min={5}
                         max={1000}
                         value={configuredRateLimit}
                         onChange={(e) => setConfiguredRateLimit(parseInt(e.target.value, 10))}
-                        className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-1.5 text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                        className="mt-1 w-full rounded-lg border border-[#DFDBD2] px-3 py-1.5 text-[#141413] dark:border-[#2E2D28] dark:bg-[#22221E] dark:text-[#F2EFE9]"
                       />
                     </div>
                     <div>
-                      <label className="font-semibold text-slate-600 dark:text-slate-300">Daily Request Limit</label>
+                      <label className="font-semibold text-[#5C5A54] dark:text-[#D4CFC5]">Daily Request Limit</label>
                       <input
                         type="number"
                         min={100}
                         value={configuredDailyLimit}
                         onChange={(e) => setConfiguredDailyLimit(parseInt(e.target.value, 10))}
-                        className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-1.5 text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                        className="mt-1 w-full rounded-lg border border-[#DFDBD2] px-3 py-1.5 text-[#141413] dark:border-[#2E2D28] dark:bg-[#22221E] dark:text-[#F2EFE9]"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="font-semibold text-slate-600 dark:text-slate-300">Max Order Volume</label>
+                      <label className="font-semibold text-[#5C5A54] dark:text-[#D4CFC5]">Max Order Volume</label>
                       <input
                         type="number"
                         min={10}
                         max={100000}
                         value={configuredMaxVolume}
                         onChange={(e) => setConfiguredMaxVolume(parseInt(e.target.value, 10))}
-                        className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-1.5 text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                        className="mt-1 w-full rounded-lg border border-[#DFDBD2] px-3 py-1.5 text-[#141413] dark:border-[#2E2D28] dark:bg-[#22221E] dark:text-[#F2EFE9]"
                       />
                     </div>
                     <div>
-                      <label className="font-semibold text-slate-600 dark:text-slate-300">Webhook Permissions</label>
+                      <label className="font-semibold text-[#5C5A54] dark:text-[#D4CFC5]">Webhook Permissions</label>
                       <label className="mt-2.5 flex items-center gap-1.5 cursor-pointer">
                         <input
                           type="checkbox"
                           checked={webhookPerms}
                           onChange={(e) => setWebhookPerms(e.target.checked)}
-                          className="rounded border-slate-300 text-brand-600"
+                          className="rounded border-[#DFDBD2] text-brand-600"
                         />
                         <span>Permitted</span>
                       </label>
@@ -1469,23 +1469,23 @@ export default function AdminApiManagementPage() {
                   </div>
 
                   <div>
-                    <label className="font-semibold text-slate-600 dark:text-slate-300">Allowed Scopes</label>
+                    <label className="font-semibold text-[#5C5A54] dark:text-[#D4CFC5]">Allowed Scopes</label>
                     <input
                       type="text"
                       value={configuredScopes}
                       onChange={(e) => setConfiguredScopes(e.target.value)}
-                      className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-1.5 font-mono text-[11px] text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                      className="mt-1 w-full rounded-lg border border-[#DFDBD2] px-3 py-1.5 font-mono text-[11px] text-[#141413] dark:border-[#2E2D28] dark:bg-[#22221E] dark:text-[#F2EFE9]"
                     />
                   </div>
 
                   <div>
-                    <label className="font-semibold text-slate-600 dark:text-slate-300">IP Restrictions (Optional)</label>
+                    <label className="font-semibold text-[#5C5A54] dark:text-[#D4CFC5]">IP Restrictions (Optional)</label>
                     <input
                       type="text"
                       placeholder="e.g. 197.251.1.2, 102.176.4.5"
                       value={configuredIps}
                       onChange={(e) => setConfiguredIps(e.target.value)}
-                      className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-1.5 font-mono text-[11px] text-slate-900 placeholder:text-slate-400 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500"
+                      className="mt-1 w-full rounded-lg border border-[#DFDBD2] px-3 py-1.5 font-mono text-[11px] text-[#141413] placeholder:text-[#5C5A54]/70 dark:border-[#2E2D28] dark:bg-[#22221E] dark:text-[#F2EFE9] dark:placeholder:text-[#9A968C]/60"
                     />
                   </div>
 
@@ -1495,7 +1495,7 @@ export default function AdminApiManagementPage() {
                         type="checkbox"
                         checked={prodAccess}
                         onChange={(e) => setProdAccess(e.target.checked)}
-                        className="rounded border-slate-300 text-brand-600"
+                        className="rounded border-[#DFDBD2] text-brand-600"
                       />
                       <span>Production Access</span>
                     </label>
@@ -1504,7 +1504,7 @@ export default function AdminApiManagementPage() {
                         type="checkbox"
                         checked={sandboxAccess}
                         onChange={(e) => setSandboxAccess(e.target.checked)}
-                        className="rounded border-slate-300 text-brand-600"
+                        className="rounded border-[#DFDBD2] text-brand-600"
                       />
                       <span>Sandbox Access</span>
                     </label>
@@ -1513,13 +1513,13 @@ export default function AdminApiManagementPage() {
               )}
 
               <div>
-                <label className="font-semibold text-slate-600 dark:text-slate-300">Admin Notes / Decision Reason</label>
+                <label className="font-semibold text-[#5C5A54] dark:text-[#D4CFC5]">Admin Notes / Decision Reason</label>
                 <textarea
                   rows={2}
                   value={adminNotes}
                   onChange={(e) => setAdminNotes(e.target.value)}
                   placeholder="Optional internal or feedback note..."
-                  className="mt-1 w-full rounded-xl border border-slate-200 p-2 text-xs text-slate-900 placeholder:text-slate-400 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500"
+                  className="mt-1 w-full rounded-lg border border-[#DFDBD2] p-2 text-xs text-[#141413] placeholder:text-[#5C5A54]/70 dark:border-[#2E2D28] dark:bg-[#22221E] dark:text-[#F2EFE9] dark:placeholder:text-[#9A968C]/60"
                 />
               </div>
 
@@ -1538,51 +1538,51 @@ export default function AdminApiManagementPage() {
 
       {/* Order Relationship Inspection Modal */}
       {selectedOrder && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-lg rounded-lg bg-white p-6 shadow-2xl dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3 dark:border-slate-800">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-[2px]">
+          <div className="w-full max-w-lg rounded-lg bg-white p-6 shadow-xs dark:bg-[#181815] border border-[#DFDBD2] dark:border-[#2E2D28]">
+            <div className="flex items-center justify-between border-b border-[#DFDBD2] pb-3 dark:border-[#2E2D28]">
               <h3 className="text-base font-bold">API Order: {selectedOrder.orderCode}</h3>
               <Button variant="ghost" size="sm" onClick={() => setSelectedOrder(null)}>✕</Button>
             </div>
 
             <div className="mt-4 space-y-3 text-xs">
-              <div className="grid grid-cols-2 gap-3 rounded-xl bg-slate-50 p-4 dark:bg-slate-800/60 font-mono">
+              <div className="grid grid-cols-2 gap-3 rounded-lg bg-[#F6F4EF] p-4 dark:bg-[#22221E] font-mono">
                 <div>
-                  <p className="text-slate-400">Source</p>
+                  <p className="text-[#5C5A54]">Source</p>
                   <p className="font-bold text-brand-600">{selectedOrder.source}</p>
                 </div>
                 <div>
-                  <p className="text-slate-400">External Ref</p>
+                  <p className="text-[#5C5A54]">External Ref</p>
                   <p className="font-bold">{selectedOrder.externalReference || "None"}</p>
                 </div>
                 <div>
-                  <p className="text-slate-400">User Account</p>
-                  <p className="font-bold text-slate-800 dark:text-slate-200">{selectedOrder.user?.email}</p>
+                  <p className="text-[#5C5A54]">User Account</p>
+                  <p className="font-bold text-[#141413] dark:text-[#F2EFE9]">{selectedOrder.user?.email}</p>
                 </div>
                 <div>
-                  <p className="text-slate-400">Credential</p>
-                  <p className="font-bold text-slate-800 dark:text-slate-200">
+                  <p className="text-[#5C5A54]">Credential</p>
+                  <p className="font-bold text-[#141413] dark:text-[#F2EFE9]">
                     {selectedOrder.apiCredential ? `${selectedOrder.apiCredential.name} (${selectedOrder.apiCredential.keyPrefix}…)` : "Web / Direct"}
                   </p>
                 </div>
                 <div>
-                  <p className="text-slate-400">Recipient</p>
+                  <p className="text-[#5C5A54]">Recipient</p>
                   <p className="font-bold">{selectedOrder.recipient}</p>
                 </div>
                 <div>
-                  <p className="text-slate-400">Bundle</p>
+                  <p className="text-[#5C5A54]">Bundle</p>
                   <p className="font-bold">{selectedOrder.network} {selectedOrder.package}</p>
                 </div>
               </div>
 
               {selectedOrder.history && selectedOrder.history.length > 0 && (
                 <div className="pt-2">
-                  <p className="font-bold text-slate-700 dark:text-slate-300">Status History Timeline:</p>
+                  <p className="font-bold text-[#141413] dark:text-[#D4CFC5]">Status History Timeline:</p>
                   <div className="mt-1 space-y-1.5 border-l-2 border-brand-500 pl-3">
                     {selectedOrder.history.map((h: any, i: number) => (
                       <div key={i} className="text-[11px]">
                         <span className="font-bold text-brand-600">{h.status}</span> — {h.note || "No note"}
-                        <span className="text-slate-400 ml-2">({formatDateTime(h.createdAt)})</span>
+                        <span className="text-[#5C5A54] ml-2">({formatDateTime(h.createdAt)})</span>
                       </div>
                     ))}
                   </div>

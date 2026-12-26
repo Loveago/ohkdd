@@ -114,21 +114,21 @@ export function NumberDetailsModal({
           <Spinner className="h-6 w-6 text-brand-600" />
         </div>
       ) : !data ? (
-        <p className="py-8 text-center text-xs text-slate-500">No data found for this number.</p>
+        <p className="py-8 text-center text-xs text-[#5C5A54]">No data found for this number.</p>
       ) : (
         <div className="space-y-5">
           {/* Header Card */}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-slate-50 p-4 dark:bg-slate-800/50">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-[#F6F4EF] p-4 dark:bg-[#22221E]">
             <div>
               <div className="flex items-center gap-2">
-                <span className="font-mono text-base font-bold text-slate-900 dark:text-white">
+                <span className="font-mono text-base font-bold text-[#141413] dark:text-white">
                   {data.number}
                 </span>
-                <span className="rounded bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800 dark:bg-amber-500/20 dark:text-amber-300">
+                <span className="rounded bg-[#B8860B]/10 px-2 py-0.5 text-xs font-semibold text-[#7A5900] dark:bg-[#B8860B]/15 dark:text-[#E5B842]">
                   {data.network}
                 </span>
               </div>
-              <p className="mt-0.5 text-xs text-slate-500">
+              <p className="mt-0.5 text-xs text-[#5C5A54]">
                 {data.accepted ? "Whitelisted — Can purchase MTN packages" : "Not whitelisted"}
               </p>
             </div>
@@ -138,7 +138,7 @@ export function NumberDetailsModal({
                 <Button
                   variant="outline"
                   size="sm"
-                  className="h-8 text-xs text-red-600 border-red-200 hover:bg-red-50"
+                  className="h-8 text-xs text-[#B3261E] border-[#B3261E]/30 hover:bg-[#B3261E]/10"
                   onClick={handleRemoveWhitelist}
                   disabled={actionInProgress}
                 >
@@ -167,96 +167,96 @@ export function NumberDetailsModal({
           </div>
 
           {/* Whitelist Status Section */}
-          <div className="rounded-lg border border-slate-100 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-            <h4 className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-500">
+          <div className="rounded-lg border border-[#DFDBD2] bg-white p-4 shadow-sm dark:border-[#2E2D28] dark:bg-[#181815]">
+            <h4 className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#5C5A54]">
               <ShieldCheck className="h-4 w-4 text-brand-600" />
               Accepted Whitelist Status
             </h4>
             {data.accepted ? (
               <div className="mt-3 grid grid-cols-2 gap-3 text-xs sm:grid-cols-4">
                 <div>
-                  <p className="text-slate-500">Status</p>
+                  <p className="text-[#5C5A54]">Status</p>
                   <p className="font-semibold text-forest-500">✓ Accepted</p>
                 </div>
                 <div>
-                  <p className="text-slate-500">Source</p>
-                  <p className="font-medium text-slate-800 dark:text-slate-200">{data.accepted.source}</p>
+                  <p className="text-[#5C5A54]">Source</p>
+                  <p className="font-medium text-[#141413] dark:text-[#F2EFE9]">{data.accepted.source}</p>
                 </div>
                 <div>
-                  <p className="text-slate-500">Batch Reference</p>
-                  <p className="font-mono text-slate-800 dark:text-slate-200">
+                  <p className="text-[#5C5A54]">Batch Reference</p>
+                  <p className="font-mono text-[#141413] dark:text-[#F2EFE9]">
                     {data.accepted.batch?.batchReference || "—"}
                   </p>
                 </div>
                 <div>
-                  <p className="text-slate-500">Verified Date</p>
-                  <p className="text-slate-800 dark:text-slate-200">
+                  <p className="text-[#5C5A54]">Verified Date</p>
+                  <p className="text-[#141413] dark:text-[#F2EFE9]">
                     {formatDateTime(data.accepted.verifiedAt)}
                   </p>
                 </div>
               </div>
             ) : (
-              <p className="mt-2 text-xs text-slate-500">
+              <p className="mt-2 text-xs text-[#5C5A54]">
                 This number is currently NOT in the Accepted MTN whitelist.
               </p>
             )}
           </div>
 
           {/* Blocked / Unverified Activity Section */}
-          <div className="rounded-lg border border-slate-100 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-            <h4 className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-500">
+          <div className="rounded-lg border border-[#DFDBD2] bg-white p-4 shadow-sm dark:border-[#2E2D28] dark:bg-[#181815]">
+            <h4 className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#5C5A54]">
               <ShoppingBag className="h-4 w-4 text-brand-600" />
               Order Usage & Review Record
             </h4>
             {data.blocked ? (
               <div className="mt-3 grid grid-cols-2 gap-3 text-xs sm:grid-cols-4">
                 <div>
-                  <p className="text-slate-500">Review Status</p>
-                  <span className="font-semibold text-slate-800 dark:text-slate-200">
+                  <p className="text-[#5C5A54]">Review Status</p>
+                  <span className="font-semibold text-[#141413] dark:text-[#F2EFE9]">
                     {data.blocked.status}
                   </span>
                 </div>
                 <div>
-                  <p className="text-slate-500">Total Orders Placed</p>
-                  <p className="font-bold text-slate-800 dark:text-slate-200">
+                  <p className="text-[#5C5A54]">Total Orders Placed</p>
+                  <p className="font-bold text-[#141413] dark:text-[#F2EFE9]">
                     {data.blocked.orderCount}
                   </p>
                 </div>
                 <div>
-                  <p className="text-slate-500">First Ordered</p>
-                  <p className="text-slate-800 dark:text-slate-200">
+                  <p className="text-[#5C5A54]">First Ordered</p>
+                  <p className="text-[#141413] dark:text-[#F2EFE9]">
                     {formatDateTime(data.blocked.firstSeenAt)}
                   </p>
                 </div>
                 <div>
-                  <p className="text-slate-500">Last Ordered</p>
-                  <p className="text-slate-800 dark:text-slate-200">
+                  <p className="text-[#5C5A54]">Last Ordered</p>
+                  <p className="text-[#141413] dark:text-[#F2EFE9]">
                     {formatDateTime(data.blocked.lastSeenAt)}
                   </p>
                 </div>
                 {data.blocked.user && (
-                  <div className="col-span-2 sm:col-span-4 pt-1 text-slate-500">
-                    User: <strong className="text-slate-800 dark:text-slate-200">{data.blocked.user.name}</strong> ({data.blocked.user.email})
+                  <div className="col-span-2 sm:col-span-4 pt-1 text-[#5C5A54]">
+                    User: <strong className="text-[#141413] dark:text-[#F2EFE9]">{data.blocked.user.name}</strong> ({data.blocked.user.email})
                   </div>
                 )}
               </div>
             ) : (
-              <p className="mt-2 text-xs text-slate-500">
+              <p className="mt-2 text-xs text-[#5C5A54]">
                 No orders recorded while verification enforcement was disabled.
               </p>
             )}
           </div>
 
           {/* User Verification Requests History */}
-          <div className="rounded-lg border border-slate-100 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-            <h4 className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-500">
+          <div className="rounded-lg border border-[#DFDBD2] bg-white p-4 shadow-sm dark:border-[#2E2D28] dark:bg-[#181815]">
+            <h4 className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#5C5A54]">
               <Layers className="h-4 w-4 text-brand-600" />
               Verification Requests History ({data.requests?.length ?? 0})
             </h4>
             {data.requests && data.requests.length > 0 ? (
-              <div className="mt-3 overflow-hidden rounded-xl border border-slate-100 dark:border-slate-800">
+              <div className="mt-3 overflow-hidden rounded-lg border border-[#DFDBD2] dark:border-[#2E2D28]">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-slate-50 text-slate-500 dark:bg-slate-800/50">
+                  <thead className="bg-[#F6F4EF] text-[#5C5A54] dark:bg-[#22221E]">
                     <tr>
                       <th className="px-3 py-2">Submitted By</th>
                       <th className="px-3 py-2">Status</th>
@@ -265,10 +265,10 @@ export function NumberDetailsModal({
                       <th className="px-3 py-2">Notes</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tbody className="divide-y divide-[#DFDBD2] dark:divide-[#2E2D28]">
                     {data.requests.map((r: any) => (
                       <tr key={r.id}>
-                        <td className="px-3 py-2 text-slate-800 dark:text-slate-200">
+                        <td className="px-3 py-2 text-[#141413] dark:text-[#F2EFE9]">
                           {r.user?.name || r.user?.email || "Unknown"}
                         </td>
                         <td className="px-3 py-2">
@@ -277,22 +277,22 @@ export function NumberDetailsModal({
                               r.status === "VERIFIED"
                                 ? "bg-forest-500/10 text-forest-500"
                                 : r.status === "REJECTED"
-                                ? "bg-red-50 text-red-700"
+                                ? "bg-[#B3261E]/10 text-[#B3261E]"
                                 : r.status === "PROCESSING"
                                 ? "bg-brand-50 text-brand-700"
-                                : "bg-amber-50 text-amber-700"
+                                : "bg-[#B8860B]/10 text-[#7A5900]"
                             }`}
                           >
                             {r.status}
                           </span>
                         </td>
-                        <td className="px-3 py-2 text-slate-500">
+                        <td className="px-3 py-2 text-[#5C5A54]">
                           {formatDateTime(r.submittedAt || r.createdAt)}
                         </td>
-                        <td className="px-3 py-2 font-mono text-[11px] text-slate-500">
+                        <td className="px-3 py-2 font-mono text-[11px] text-[#5C5A54]">
                           {r.batch?.batchReference || "—"}
                         </td>
-                        <td className="px-3 py-2 text-slate-500">
+                        <td className="px-3 py-2 text-[#5C5A54]">
                           {r.rejectionReason || "—"}
                         </td>
                       </tr>
@@ -301,7 +301,7 @@ export function NumberDetailsModal({
                 </table>
               </div>
             ) : (
-              <p className="mt-2 text-xs text-slate-500">
+              <p className="mt-2 text-xs text-[#5C5A54]">
                 No user verification requests recorded for this number.
               </p>
             )}

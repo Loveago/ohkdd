@@ -148,7 +148,7 @@ export function ClaimsTable() {
       </div>
 
       {/* Table */}
-      <div className="overflow-hidden rounded-lg border border-slate-200/80 bg-white shadow-sm dark:border-white/5 dark:bg-[#181815]">
+      <div className="overflow-hidden rounded-lg border border-[#DFDBD2] bg-white shadow-sm dark:border-[#2E2D28] dark:bg-[#181815]">
         {loading ? (
           <div className="flex justify-center py-12">
             <Spinner className="h-6 w-6 text-brand-600" />
@@ -162,7 +162,7 @@ export function ClaimsTable() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-slate-100 bg-slate-50/50 text-xs text-slate-500 dark:border-white/5 dark:bg-white/[0.02]">
+              <thead className="border-b border-[#DFDBD2] bg-[#F6F4EF] text-xs text-[#5C5A54] dark:border-[#2E2D28] dark:bg-white/[0.02]">
                 <tr>
                   <th className="px-4 py-3 font-semibold">User</th>
                   <th className="px-4 py-3 font-semibold">Transaction ID</th>
@@ -173,23 +173,23 @@ export function ClaimsTable() {
                   <th className="px-4 py-3 text-right font-semibold">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-white/5">
+              <tbody className="divide-y divide-[#DFDBD2] dark:divide-[#2E2D28]">
                 {data.map((claim) => (
-                  <tr key={claim.id} className="hover:bg-slate-50/80 dark:hover:bg-white/[0.02]">
+                  <tr key={claim.id} className="hover:bg-[#F6F4EF] dark:hover:bg-white/[0.02]">
                     <td className="px-4 py-3">
-                      <p className="font-semibold text-slate-900 dark:text-white">{claim.user.name}</p>
-                      <p className="text-xs text-slate-500 dark:text-slate-400">{claim.user.email}</p>
+                      <p className="font-semibold text-[#141413] dark:text-white">{claim.user.name}</p>
+                      <p className="text-xs text-[#5C5A54] dark:text-[#9A968C]">{claim.user.email}</p>
                     </td>
-                    <td className="px-4 py-3 font-mono font-bold text-slate-900 dark:text-white">
+                    <td className="px-4 py-3 font-mono font-bold text-[#141413] dark:text-white">
                       {claim.transactionReference}
                     </td>
                     <td className="px-4 py-3 font-bold text-forest-500 dark:text-[#34966F]">
                       {formatGHS(claim.claimedAmount)}
                     </td>
-                    <td className="px-4 py-3 font-semibold text-slate-700 dark:text-slate-200">
+                    <td className="px-4 py-3 font-semibold text-[#141413] dark:text-[#F2EFE9]">
                       {claim.network}
                     </td>
-                    <td className="px-4 py-3 text-xs text-slate-500 dark:text-slate-400">
+                    <td className="px-4 py-3 text-xs text-[#5C5A54] dark:text-[#9A968C]">
                       {formatDateTime(claim.createdAt)}
                     </td>
                     <td className="px-4 py-3">
@@ -198,8 +198,8 @@ export function ClaimsTable() {
                           claim.status === "APPROVED"
                             ? "bg-forest-500/10 text-forest-500 dark:bg-forest-500/10 dark:text-[#34966F]"
                             : claim.status === "PENDING"
-                            ? "bg-amber-50 text-amber-700 dark:bg-amber-500/10 dark:text-amber-400"
-                            : "bg-red-50 text-red-700 dark:bg-red-500/10 dark:text-red-400"
+                            ? "bg-[#B8860B]/10 text-[#7A5900] dark:bg-[#B8860B]/15 dark:text-[#E5B842]"
+                            : "bg-[#B3261E]/10 text-[#B3261E] dark:bg-[#B3261E]/20 dark:text-[#E05A4F]"
                         }`}
                       >
                         {claim.status}
@@ -233,7 +233,7 @@ export function ClaimsTable() {
                                 setSelectedClaim(claim);
                                 setRejectDialogOpen(true);
                               }}
-                              className="h-7 text-xs text-red-600 hover:bg-red-50"
+                              className="h-7 text-xs text-[#B3261E] hover:bg-[#B3261E]/10"
                             >
                               <X className="h-3 w-3" /> Reject
                             </Button>
@@ -249,8 +249,8 @@ export function ClaimsTable() {
         )}
 
         {pages > 1 && (
-          <div className="flex items-center justify-between border-t border-slate-100 px-4 py-3 text-xs dark:border-white/5">
-            <span className="text-slate-500">
+          <div className="flex items-center justify-between border-t border-[#DFDBD2] px-4 py-3 text-xs dark:border-[#2E2D28]">
+            <span className="text-[#5C5A54]">
               Page {page} of {pages} ({total} claims)
             </span>
             <div className="flex gap-2">
@@ -283,14 +283,14 @@ export function ClaimsTable() {
           title="Claim Investigation & Details"
         >
           <div className="space-y-4 text-sm">
-            <div className="rounded-xl border border-slate-100 bg-slate-50 p-4 dark:border-white/5 dark:bg-white/5">
+            <div className="rounded-lg border border-[#DFDBD2] bg-[#F6F4EF] p-4 dark:border-[#2E2D28] dark:bg-[#22221E]">
               <div className="flex justify-between items-center">
                 <div>
-                  <p className="text-sm font-bold text-slate-900 dark:text-white">{selectedClaim.user.name}</p>
-                  <p className="text-xs text-slate-500">{selectedClaim.user.email}</p>
+                  <p className="text-sm font-bold text-[#141413] dark:text-white">{selectedClaim.user.name}</p>
+                  <p className="text-xs text-[#5C5A54]">{selectedClaim.user.email}</p>
                 </div>
                 <div className="text-right">
-                  <span className="text-xs text-slate-500">Wallet Balance</span>
+                  <span className="text-xs text-[#5C5A54]">Wallet Balance</span>
                   <p className="font-bold text-forest-500 dark:text-[#34966F]">
                     {formatGHS(selectedClaim.user.balance)}
                   </p>
@@ -298,39 +298,39 @@ export function ClaimsTable() {
               </div>
             </div>
 
-            <dl className="divide-y divide-slate-100 text-xs dark:divide-white/5">
+            <dl className="divide-y divide-[#DFDBD2] text-xs dark:divide-[#2E2D28]">
               <div className="flex justify-between py-2">
-                <dt className="text-slate-500">Transaction ID</dt>
-                <dd className="font-mono font-bold text-slate-900 dark:text-white">
+                <dt className="text-[#5C5A54]">Transaction ID</dt>
+                <dd className="font-mono font-bold text-[#141413] dark:text-white">
                   {selectedClaim.transactionReference}
                 </dd>
               </div>
               <div className="flex justify-between py-2">
-                <dt className="text-slate-500">Claimed Amount</dt>
-                <dd className="font-bold text-slate-900 dark:text-white">
+                <dt className="text-[#5C5A54]">Claimed Amount</dt>
+                <dd className="font-bold text-[#141413] dark:text-white">
                   {formatGHS(selectedClaim.claimedAmount)}
                 </dd>
               </div>
               <div className="flex justify-between py-2">
-                <dt className="text-slate-500">MoMo Network</dt>
-                <dd className="font-semibold text-slate-800 dark:text-slate-200">
+                <dt className="text-[#5C5A54]">MoMo Network</dt>
+                <dd className="font-semibold text-[#141413] dark:text-[#F2EFE9]">
                   {selectedClaim.network}
                 </dd>
               </div>
               <div className="flex justify-between py-2">
-                <dt className="text-slate-500">Sender Phone</dt>
-                <dd className="font-mono text-slate-800 dark:text-slate-200">
+                <dt className="text-[#5C5A54]">Sender Phone</dt>
+                <dd className="font-mono text-[#141413] dark:text-[#F2EFE9]">
                   {selectedClaim.senderPhone ?? "Not provided"}
                 </dd>
               </div>
               <div className="flex justify-between py-2">
-                <dt className="text-slate-500">Claim Date</dt>
-                <dd className="text-slate-700 dark:text-slate-300">
+                <dt className="text-[#5C5A54]">Claim Date</dt>
+                <dd className="text-[#141413] dark:text-[#D4CFC5]">
                   {formatDateTime(selectedClaim.createdAt)}
                 </dd>
               </div>
               {selectedClaim.rejectionReason && (
-                <div className="flex justify-between py-2 text-red-600">
+                <div className="flex justify-between py-2 text-[#B3261E]">
                   <dt>Rejection Reason</dt>
                   <dd className="font-medium text-right max-w-[220px]">
                     {selectedClaim.rejectionReason}
@@ -340,7 +340,7 @@ export function ClaimsTable() {
             </dl>
 
             {selectedClaim.status === "PENDING" && (
-              <div className="flex gap-2 pt-2 border-t border-slate-100 dark:border-white/5">
+              <div className="flex gap-2 pt-2 border-t border-[#DFDBD2] dark:border-[#2E2D28]">
                 <Button
                   className="flex-1 bg-forest-500 hover:bg-forest-500"
                   disabled={actionBusy}
@@ -350,7 +350,7 @@ export function ClaimsTable() {
                 </Button>
                 <Button
                   variant="outline"
-                  className="flex-1 text-red-600"
+                  className="flex-1 text-[#B3261E]"
                   disabled={actionBusy}
                   onClick={() => setRejectDialogOpen(true)}
                 >
@@ -370,7 +370,7 @@ export function ClaimsTable() {
           title="Reject Claim"
         >
           <div className="space-y-4 text-sm">
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-[#5C5A54]">
               Enter a safe reason for rejecting this claim. This reason will be recorded in the audit trail.
             </p>
             <div className="space-y-1.5">
@@ -393,7 +393,7 @@ export function ClaimsTable() {
               <Button
                 variant="default"
                 size="sm"
-                className="bg-red-600 hover:bg-red-700 text-white"
+                className="bg-[#B3261E] hover:bg-[#B3261E] text-white"
                 disabled={actionBusy}
                 onClick={handleReject}
               >

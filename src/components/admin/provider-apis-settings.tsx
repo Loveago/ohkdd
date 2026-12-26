@@ -219,20 +219,20 @@ export function ProviderApisSettings({ settings, setSettings, onSave, saving }: 
   return (
     <div className="space-y-6">
       {/* 1. Master Switch Card */}
-      <div className="rounded-lg border border-slate-200/80 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 space-y-5">
+      <div className="rounded-lg border border-[#DFDBD2] bg-white p-6 shadow-sm dark:border-[#2E2D28] dark:bg-[#181815] space-y-5">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
               <span
                 className={`inline-flex h-2.5 w-2.5 rounded-full ${
-                  isRoutingEnabled ? "bg-forest-500 animate-pulse" : "bg-slate-400"
+                  isRoutingEnabled ? "bg-forest-500 animate-pulse" : "bg-[#5C5A54]"
                 }`}
               />
-              <h3 className="text-base font-semibold text-slate-900 dark:text-white">
+              <h3 className="text-base font-semibold text-[#141413] dark:text-white">
                 Automated Order Processing (Provider APIs)
               </h3>
             </div>
-            <p className="text-xs text-slate-500 dark:text-slate-400 max-w-2xl leading-relaxed">
+            <p className="text-xs text-[#5C5A54] dark:text-[#9A968C] max-w-2xl leading-relaxed">
               When <strong>ON</strong>, orders placed for assigned networks are immediately dispatched
               to Tskconnect and status updates are tracked automatically.
               When <strong>OFF</strong>, orders remain in PENDING status for manual file export.
@@ -251,7 +251,7 @@ export function ProviderApisSettings({ settings, setSettings, onSave, saving }: 
                 }))
               }
               className={`relative h-7 w-12 shrink-0 rounded-full transition-colors ${
-                isRoutingEnabled ? "bg-brand-600" : "bg-slate-300 dark:bg-slate-700"
+                isRoutingEnabled ? "bg-brand-600" : "bg-[#DFDBD2] dark:bg-[#2E2D28]"
               }`}
             >
               <span
@@ -263,7 +263,7 @@ export function ProviderApisSettings({ settings, setSettings, onSave, saving }: 
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 pt-4 border-t border-slate-100 dark:border-slate-800">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 pt-4 border-t border-[#DFDBD2] dark:border-[#2E2D28]">
           <div className="space-y-1.5">
             <Label>Public App Base URL (for Webhooks & Callbacks)</Label>
             <Input
@@ -272,7 +272,7 @@ export function ProviderApisSettings({ settings, setSettings, onSave, saving }: 
               value={settings.app_base_url ?? ""}
               onChange={(e) => setSettings((s) => ({ ...s, app_base_url: e.target.value }))}
             />
-            <p className="text-[11px] text-slate-400">
+            <p className="text-[11px] text-[#5C5A54]">
               Used as the base domain when notifying provider APIs where to deliver status webhooks.
             </p>
           </div>
@@ -293,7 +293,7 @@ export function ProviderApisSettings({ settings, setSettings, onSave, saving }: 
                 variant="outline"
                 size="sm"
                 onClick={applyManualAllPreset}
-                className="text-xs text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:bg-slate-50"
+                className="text-xs text-[#5C5A54] dark:text-[#9A968C] border-[#DFDBD2] dark:border-[#2E2D28] hover:bg-[#F6F4EF]"
               >
                 <FileSpreadsheet className="h-3.5 w-3.5 mr-1" /> Manual Export All
               </Button>
@@ -309,22 +309,22 @@ export function ProviderApisSettings({ settings, setSettings, onSave, saving }: 
                 <RefreshCw className={`h-3.5 w-3.5 mr-1 ${syncing ? "animate-spin" : ""}`} /> Sync In-Flight Orders
               </Button>
             </div>
-            <p className="text-[11px] text-slate-400">
+            <p className="text-[11px] text-[#5C5A54]">
               Quick presets: <strong>Route All → Tskconnect API</strong>, or <strong>Manual Export All</strong>.
             </p>
           </div>
         </div>
 
         {/* Background Status Poller Setting */}
-        <div className="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 p-3.5 rounded-xl bg-slate-50/80 dark:bg-slate-800/40 space-y-3">
+        <div className="mt-4 pt-4 border-t border-[#DFDBD2] dark:border-[#2E2D28] p-3.5 rounded-lg bg-[#F6F4EF] dark:bg-[#22221E] space-y-3">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="space-y-0.5">
-              <div className="text-xs font-semibold text-slate-900 dark:text-white flex items-center gap-2">
+              <div className="text-xs font-semibold text-[#141413] dark:text-white flex items-center gap-2">
                 <RefreshCw
                   className={`h-4 w-4 ${
                     settings.provider_sync_poller_enabled !== "false"
                       ? "text-brand-600"
-                      : "text-slate-400"
+                      : "text-[#5C5A54]"
                   }`}
                 />
                 Automated Status Poller (Background Puller)
@@ -332,7 +332,7 @@ export function ProviderApisSettings({ settings, setSettings, onSave, saving }: 
                   className={`text-[10px] font-medium px-2 py-0.5 rounded-full ${
                     settings.provider_sync_poller_enabled !== "false"
                       ? "bg-forest-500/10 text-forest-500 dark:bg-forest-500/60 dark:text-[#34966F]"
-                      : "bg-slate-200 text-slate-600 dark:bg-slate-700 dark:text-slate-300"
+                      : "bg-[#DFDBD2] text-[#5C5A54] dark:bg-[#2E2D28] dark:text-[#D4CFC5]"
                   }`}
                 >
                   {settings.provider_sync_poller_enabled !== "false"
@@ -340,7 +340,7 @@ export function ProviderApisSettings({ settings, setSettings, onSave, saving }: 
                     : "Paused"}
                 </span>
               </div>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 max-w-xl leading-relaxed">
+              <p className="text-[11px] text-[#5C5A54] dark:text-[#9A968C] max-w-xl leading-relaxed">
                 When <strong>ON</strong>, the background puller automatically checks Tskconnect every {parseInt(settings.provider_sync_poller_interval_seconds || "30", 10) || 30} seconds for in-flight orders in case the webhook fails or is delayed.
               </p>
             </div>
@@ -358,7 +358,7 @@ export function ProviderApisSettings({ settings, setSettings, onSave, saving }: 
               className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${
                 settings.provider_sync_poller_enabled !== "false"
                   ? "bg-brand-600"
-                  : "bg-slate-300 dark:bg-slate-700"
+                  : "bg-[#DFDBD2] dark:bg-[#2E2D28]"
               }`}
             >
               <span
@@ -372,10 +372,10 @@ export function ProviderApisSettings({ settings, setSettings, onSave, saving }: 
           </div>
 
           {settings.provider_sync_poller_enabled !== "false" && (
-            <div className="pt-2.5 border-t border-slate-200/60 dark:border-slate-700/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+            <div className="pt-2.5 border-t border-[#DFDBD2] dark:border-[#2E2D28] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
               <div className="space-y-0.5">
-                <span className="font-medium text-slate-700 dark:text-slate-300">Polling Interval:</span>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                <span className="font-medium text-[#141413] dark:text-[#D4CFC5]">Polling Interval:</span>
+                <p className="text-[11px] text-[#5C5A54] dark:text-[#9A968C]">
                   Timer frequency for pulling in-flight orders from provider API.
                 </p>
               </div>
@@ -393,7 +393,7 @@ export function ProviderApisSettings({ settings, setSettings, onSave, saving }: 
                     className={`px-2.5 py-1 text-xs rounded-lg font-medium transition-colors ${
                       (parseInt(settings.provider_sync_poller_interval_seconds || "30", 10) || 30) === sec
                         ? "bg-brand-600 text-white shadow-sm"
-                        : "bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700"
+                        : "bg-white dark:bg-[#22221E] border border-[#DFDBD2] dark:border-[#2E2D28] text-[#141413] dark:text-[#D4CFC5] hover:bg-[#F6F4EF] dark:hover:bg-[#2E2D28]"
                     }`}
                   >
                     {sec}s {sec === 30 ? "(Default)" : ""}
@@ -412,9 +412,9 @@ export function ProviderApisSettings({ settings, setSettings, onSave, saving }: 
                         provider_sync_poller_interval_seconds: val,
                       }));
                     }}
-                    className="w-16 px-2 py-1 text-xs text-center rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-brand-500"
+                    className="w-16 px-2 py-1 text-xs text-center rounded-lg border border-[#DFDBD2] dark:border-[#2E2D28] bg-white dark:bg-[#22221E] text-[#141413] dark:text-[#F2EFE9] focus:outline-none focus:ring-1 focus:ring-brand-500"
                   />
-                  <span className="text-[11px] text-slate-500">sec</span>
+                  <span className="text-[11px] text-[#5C5A54]">sec</span>
                 </div>
               </div>
             </div>
@@ -425,21 +425,21 @@ export function ProviderApisSettings({ settings, setSettings, onSave, saving }: 
       {/* Quick Link to Order API Logs */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 rounded-lg border border-brand-200/80 bg-brand-50/60 p-4 shadow-sm dark:border-brand-900/40 dark:bg-brand-950/20">
         <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-600 text-white shadow-sm">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-600 text-white shadow-sm">
             <Activity className="h-5 w-5" />
           </div>
           <div>
-            <h4 className="text-xs font-bold text-slate-900 dark:text-white">
+            <h4 className="text-xs font-bold text-[#141413] dark:text-white">
               Order API Logs & Diagnostics
             </h4>
-            <p className="text-[11px] text-slate-600 dark:text-slate-400">
+            <p className="text-[11px] text-[#5C5A54] dark:text-[#9A968C]">
               Inspect provider API request/response payloads, HTTP error codes, and why order dispatches failed.
             </p>
           </div>
         </div>
         <Link
           href="/admin/order-api-logs"
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-brand-600 px-3.5 py-1.5 text-xs font-bold text-white shadow-sm transition hover:bg-brand-700"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-brand-600 px-3.5 py-1.5 text-xs font-bold text-white shadow-sm transition hover:bg-brand-700"
         >
           View Order API Logs →
         </Link>
@@ -448,23 +448,23 @@ export function ProviderApisSettings({ settings, setSettings, onSave, saving }: 
       {/* Test Feedback Banner */}
       {testResult && (
         <div
-          className={`p-4 rounded-xl border flex items-start gap-3 text-xs ${
+          className={`p-4 rounded-lg border flex items-start gap-3 text-xs ${
             testResult.success
               ? "bg-forest-500/80 border-forest-500/30 text-forest-500 dark:bg-forest-500/40 dark:border-forest-500/30 dark:text-[#34966F]"
-              : "bg-rose-50/80 border-rose-200 text-rose-900 dark:bg-rose-950/40 dark:border-rose-800 dark:text-rose-200"
+              : "bg-[#B3261E]/10 border-[#B3261E]/30 text-[#B3261E] dark:bg-[#B3261E]/20 dark:border-[#E05A4F]/30 dark:text-[#E05A4F]"
           }`}
         >
           {testResult.success ? (
             <CheckCircle2 className="h-4 w-4 text-forest-500 shrink-0 mt-0.5" />
           ) : (
-            <AlertTriangle className="h-4 w-4 text-rose-600 shrink-0 mt-0.5" />
+            <AlertTriangle className="h-4 w-4 text-[#B3261E] shrink-0 mt-0.5" />
           )}
           <div className="flex-1 overflow-hidden break-all">
             <strong>{testResult.provider}:</strong> {testResult.message}
           </div>
           <button
             onClick={() => setTestResult(null)}
-            className="text-slate-400 hover:text-slate-600 font-bold ml-2"
+            className="text-[#5C5A54] hover:text-[#5C5A54] font-bold ml-2"
           >
             ✕
           </button>
@@ -472,22 +472,22 @@ export function ProviderApisSettings({ settings, setSettings, onSave, saving }: 
       )}
 
       {/* 2. Network Routing Matrix */}
-      <div className="rounded-lg border border-slate-200/80 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 space-y-4">
+      <div className="rounded-lg border border-[#DFDBD2] bg-white p-6 shadow-sm dark:border-[#2E2D28] dark:bg-[#181815] space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <div className="h-8 w-8 rounded-lg bg-brand-50 dark:bg-brand-950/60 flex items-center justify-center text-brand-600">
               <Sliders className="h-4 w-4" />
             </div>
             <div>
-              <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+              <h3 className="text-sm font-semibold text-[#141413] dark:text-white">
                 Network-to-Provider Routing Matrix
               </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              <p className="text-xs text-[#5C5A54] dark:text-[#9A968C] mt-0.5">
                 Assign which provider dispenses each carrier network. Select Tskconnect API or Manual File Export per network.
               </p>
             </div>
           </div>
-          <span className="text-xs font-mono text-slate-400 dark:text-slate-500">
+          <span className="text-xs font-mono text-[#5C5A54] dark:text-[#9A968C]">
             {networkRows.length} Networks Configured
           </span>
         </div>
@@ -495,25 +495,25 @@ export function ProviderApisSettings({ settings, setSettings, onSave, saving }: 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="border-b border-slate-100 dark:border-slate-800 text-slate-400 uppercase tracking-wider">
+              <tr className="border-b border-[#DFDBD2] dark:border-[#2E2D28] text-[#5C5A54] uppercase tracking-wider">
                 <th className="py-2.5 px-3 font-medium">Network / Bundle Type</th>
                 <th className="py-2.5 px-3 font-medium text-center">Tskconnect API</th>
                 <th className="py-2.5 px-3 font-medium text-center">Manual File Export</th>
                 <th className="py-2.5 px-3 font-medium text-right">Active Mode</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+            <tbody className="divide-y divide-[#DFDBD2] dark:divide-[#2E2D28]">
               {networkRows.map((row) => {
                 const settingKey = `provider_route_${row.key}`;
                 const rawVal = settings[settingKey];
                 const currentVal = rawVal === "MANUAL" ? "MANUAL" : "TSKCONNECT";
 
                 return (
-                  <tr key={row.key} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30">
-                    <td className="py-3 px-3 font-medium text-slate-800 dark:text-slate-200">
+                  <tr key={row.key} className="hover:bg-[#F6F4EF] dark:hover:bg-[#22221E]">
+                    <td className="py-3 px-3 font-medium text-[#141413] dark:text-[#F2EFE9]">
                       <div className="flex items-center gap-2">
                         <span className="font-semibold">{row.label}</span>
-                        <span className="text-[10px] text-slate-400 font-mono">({row.key})</span>
+                        <span className="text-[10px] text-[#5C5A54] font-mono">({row.key})</span>
                       </div>
                     </td>
 
@@ -545,16 +545,16 @@ export function ProviderApisSettings({ settings, setSettings, onSave, saving }: 
                           value="MANUAL"
                           checked={currentVal === "MANUAL"}
                           onChange={() => setSettings((s) => ({ ...s, [settingKey]: "MANUAL" }))}
-                          className="text-slate-600 focus:ring-slate-500"
+                          className="text-[#5C5A54] focus:ring-[#C84B2A]"
                         />
-                        <span className="text-slate-600 dark:text-slate-400 text-xs">Manual Export</span>
+                        <span className="text-[#5C5A54] dark:text-[#9A968C] text-xs">Manual Export</span>
                       </label>
                     </td>
 
                     {/* 3. Active Mode Pill */}
                     <td className="py-3 px-3 text-right">
                       {!isRoutingEnabled ? (
-                        <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400">
+                        <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-[#EDEAE2] text-[#5C5A54] dark:bg-[#22221E] dark:text-[#9A968C]">
                           Export Manual (Routing Off)
                         </span>
                       ) : currentVal === "TSKCONNECT" ? (
@@ -562,7 +562,7 @@ export function ProviderApisSettings({ settings, setSettings, onSave, saving }: 
                           ⚡ Tskconnect API
                         </span>
                       ) : (
-                        <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400">
+                        <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-[#EDEAE2] text-[#5C5A54] dark:bg-[#22221E] dark:text-[#9A968C]">
                           📁 Manual Export
                         </span>
                       )}
@@ -574,39 +574,39 @@ export function ProviderApisSettings({ settings, setSettings, onSave, saving }: 
           </table>
         </div>
 
-        <div className="mt-2 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+        <div className="mt-2 p-3 rounded-lg bg-[#F6F4EF] dark:bg-[#22221E] border border-[#DFDBD2] dark:border-[#2E2D28] flex items-center justify-between text-xs text-[#5C5A54] dark:text-[#9A968C]">
           <div className="flex items-center gap-2">
             <span className="inline-flex h-2 w-2 rounded-full bg-forest-500 animate-pulse" />
             <span>Select whether MTN, Telecel, or AirtelTigo orders use <strong>Tskconnect API</strong> or <strong>Manual File Export</strong>.</span>
           </div>
-          <span className="text-[11px] text-slate-400 italic">Direct automated delivery</span>
+          <span className="text-[11px] text-[#5C5A54] italic">Direct automated delivery</span>
         </div>
       </div>
 
       {/* 3. Tskconnect Developer API Gateway Configuration */}
-      <div className="rounded-lg border border-slate-200/80 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 space-y-6">
+      <div className="rounded-lg border border-[#DFDBD2] bg-white p-6 shadow-sm dark:border-[#2E2D28] dark:bg-[#181815] space-y-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-xl bg-forest-500/10 dark:bg-forest-500/60 flex items-center justify-center text-forest-500 shadow-sm">
+            <div className="h-10 w-10 rounded-lg bg-forest-500/10 dark:bg-forest-500/60 flex items-center justify-center text-forest-500 shadow-sm">
               <Zap className="h-5 w-5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="text-base font-semibold text-slate-900 dark:text-white">
+                <h3 className="text-base font-semibold text-[#141413] dark:text-white">
                   Tskconnect Developer API Gateway
                 </h3>
                 <span className="px-2 py-0.5 text-[10px] font-semibold rounded-full bg-forest-500/10 text-forest-500 dark:bg-forest-500/80 dark:text-[#34966F]">
                   v1.0.0 REST
                 </span>
               </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-[#5C5A54] dark:text-[#9A968C]">
                 Official telecom integration for dispensing Ghanaian data bundles across MTN, Telecel, and AirtelTigo.
               </p>
             </div>
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="text-xs font-medium text-slate-600 dark:text-slate-400">Enable Tskconnect:</span>
+            <span className="text-xs font-medium text-[#5C5A54] dark:text-[#9A968C]">Enable Tskconnect:</span>
             <button
               type="button"
               role="switch"
@@ -618,7 +618,7 @@ export function ProviderApisSettings({ settings, setSettings, onSave, saving }: 
                 }))
               }
               className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${
-                isTskconnectEnabled ? "bg-forest-500" : "bg-slate-300 dark:bg-slate-700"
+                isTskconnectEnabled ? "bg-forest-500" : "bg-[#DFDBD2] dark:bg-[#2E2D28]"
               }`}
             >
               <span
@@ -630,12 +630,12 @@ export function ProviderApisSettings({ settings, setSettings, onSave, saving }: 
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-[#DFDBD2] dark:border-[#2E2D28]">
           {/* API Key */}
           <div className="space-y-1.5">
             <Label className="flex items-center justify-between">
               <span>Secret API Key (Authorization Bearer Token)</span>
-              <span className="text-[10px] text-slate-400">ck_live_... / ck_test_...</span>
+              <span className="text-[10px] text-[#5C5A54]">ck_live_... / ck_test_...</span>
             </Label>
             <div className="relative">
               <Input
@@ -648,12 +648,12 @@ export function ProviderApisSettings({ settings, setSettings, onSave, saving }: 
               <button
                 type="button"
                 onClick={() => setShowTskKey(!showTskKey)}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#5C5A54] hover:text-[#5C5A54]"
               >
                 {showTskKey ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
               </button>
             </div>
-            <p className="text-[11px] text-slate-400">
+            <p className="text-[11px] text-[#5C5A54]">
               Sent in the <code>Authorization: Bearer &lt;key&gt;</code> HTTP header.
             </p>
           </div>
@@ -662,7 +662,7 @@ export function ProviderApisSettings({ settings, setSettings, onSave, saving }: 
           <div className="space-y-1.5">
             <Label className="flex items-center justify-between">
               <span>Base URL</span>
-              <span className="text-[10px] text-slate-400">Default: https://tsk05.net/v1</span>
+              <span className="text-[10px] text-[#5C5A54]">Default: https://tsk05.net/v1</span>
             </Label>
             <Input
               type="url"
@@ -671,7 +671,7 @@ export function ProviderApisSettings({ settings, setSettings, onSave, saving }: 
               onChange={(e) => setSettings((s) => ({ ...s, tskconnect_base_url: e.target.value }))}
               className="font-mono text-xs"
             />
-            <p className="text-[11px] text-slate-400">
+            <p className="text-[11px] text-[#5C5A54]">
               Leave blank or default to <code>https://tsk05.net/v1</code>.
             </p>
           </div>
@@ -680,7 +680,7 @@ export function ProviderApisSettings({ settings, setSettings, onSave, saving }: 
           <div className="space-y-1.5">
             <Label className="flex items-center justify-between">
               <span>Webhook Signing Secret</span>
-              <span className="text-[10px] text-slate-400">For HMAC SHA-256 verification</span>
+              <span className="text-[10px] text-[#5C5A54]">For HMAC SHA-256 verification</span>
             </Label>
             <div className="relative">
               <Input
@@ -693,12 +693,12 @@ export function ProviderApisSettings({ settings, setSettings, onSave, saving }: 
               <button
                 type="button"
                 onClick={() => setShowTskSecret(!showTskSecret)}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#5C5A54] hover:text-[#5C5A54]"
               >
                 {showTskSecret ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
               </button>
             </div>
-            <p className="text-[11px] text-slate-400">
+            <p className="text-[11px] text-[#5C5A54]">
               Used to verify <code>X-Tskconnect-Signature</code> on incoming order callbacks.
             </p>
           </div>
@@ -708,14 +708,14 @@ export function ProviderApisSettings({ settings, setSettings, onSave, saving }: 
             <div>
               <Label className="flex items-center justify-between">
                 <span>Phone Number Verification Engine</span>
-                <span className="text-[10px] text-slate-400">/v1/numbers/verify</span>
+                <span className="text-[10px] text-[#5C5A54]">/v1/numbers/verify</span>
               </Label>
-              <p className="text-[11px] text-slate-400 mt-1">
+              <p className="text-[11px] text-[#5C5A54] mt-1">
                 Pre-screen MTN numbers before dispatching orders. Unverified MTN recipients are rejected to prevent wallet deductions.
               </p>
             </div>
-            <div className="flex items-center justify-between p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40">
-              <span className="text-xs font-medium text-slate-700 dark:text-slate-300">
+            <div className="flex items-center justify-between p-2.5 rounded-lg border border-[#DFDBD2] dark:border-[#2E2D28] bg-[#F6F4EF] dark:bg-[#22221E]">
+              <span className="text-xs font-medium text-[#141413] dark:text-[#D4CFC5]">
                 Verify numbers via Tskconnect
               </span>
               <button
@@ -729,7 +729,7 @@ export function ProviderApisSettings({ settings, setSettings, onSave, saving }: 
                   }))
                 }
                 className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${
-                  isTskVerificationEnabled ? "bg-forest-500" : "bg-slate-300 dark:bg-slate-700"
+                  isTskVerificationEnabled ? "bg-forest-500" : "bg-[#DFDBD2] dark:bg-[#2E2D28]"
                 }`}
               >
                 <span
@@ -743,22 +743,22 @@ export function ProviderApisSettings({ settings, setSettings, onSave, saving }: 
         </div>
 
         {/* Webhook Endpoint Display */}
-        <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 space-y-2">
+        <div className="p-3.5 rounded-lg bg-[#F6F4EF] dark:bg-[#22221E] border border-[#DFDBD2] dark:border-[#2E2D28] space-y-2">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-slate-900 dark:text-white flex items-center gap-1.5">
+            <span className="text-xs font-semibold text-[#141413] dark:text-white flex items-center gap-1.5">
               <Globe className="h-3.5 w-3.5 text-forest-500" />
               Tskconnect Order Webhook Endpoint URL
             </span>
-            <span className="text-[10px] text-slate-400">POST Event Delivery</span>
+            <span className="text-[10px] text-[#5C5A54]">POST Event Delivery</span>
           </div>
-          <p className="text-[11px] text-slate-500 dark:text-slate-400">
+          <p className="text-[11px] text-[#5C5A54] dark:text-[#9A968C]">
             Configure this Webhook URL in your Tskconnect developer dashboard. Receives <code>order.completed</code> and <code>order.failed</code> updates.
           </p>
           <div className="flex items-center gap-2">
             <Input
               readOnly
               value={tskWebhookUrl}
-              className="bg-white dark:bg-slate-900 font-mono text-xs select-all text-slate-700 dark:text-slate-300"
+              className="bg-white dark:bg-[#181815] font-mono text-xs select-all text-[#141413] dark:text-[#D4CFC5]"
             />
             <Button
               type="button"
@@ -781,7 +781,7 @@ export function ProviderApisSettings({ settings, setSettings, onSave, saving }: 
         </div>
 
         {/* Diagnostic Actions */}
-        <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+        <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#DFDBD2] dark:border-[#2E2D28]">
           <Button
             type="button"
             variant="outline"
@@ -790,7 +790,7 @@ export function ProviderApisSettings({ settings, setSettings, onSave, saving }: 
             disabled={testingBalance}
             className="text-xs font-semibold"
           >
-            <Coins className={`h-3.5 w-3.5 mr-1.5 text-amber-500 ${testingBalance ? "animate-spin" : ""}`} />
+            <Coins className={`h-3.5 w-3.5 mr-1.5 text-[#8F6700] ${testingBalance ? "animate-spin" : ""}`} />
             {testingBalance ? "Checking..." : "Check Wallet Balance"}
           </Button>
 

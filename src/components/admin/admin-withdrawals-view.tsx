@@ -62,8 +62,8 @@ export interface WithdrawalStats {
 }
 
 const NETWORK_BADGES: Record<string, string> = {
-  MTN: "bg-amber-100 text-amber-900 border-amber-300 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30",
-  TELECEL: "bg-red-100 text-red-900 border-red-300 dark:bg-red-500/15 dark:text-red-300 dark:border-red-500/30",
+  MTN: "bg-[#B8860B]/10 text-[#7A5900] border-[#B8860B]/30 dark:bg-[#B8860B]/15 dark:text-[#E5B842] dark:border-[#E5B842]/30",
+  TELECEL: "bg-[#B3261E]/10 text-[#B3261E] border-[#B3261E]/30 dark:bg-[#B3261E]/20 dark:text-[#E05A4F] dark:border-[#E05A4F]/30",
   AIRTELTIGO: "bg-brand-100 text-brand-900 border-brand-300 dark:bg-brand-500/15 dark:text-brand-300 dark:border-brand-500/30",
 };
 
@@ -186,18 +186,18 @@ export function AdminWithdrawalsView({
     <div className="space-y-6">
       {/* Alert Banner when pending withdrawals exist */}
       {stats.pendingCount > 0 && (
-        <div className="relative overflow-hidden rounded-lg border border-amber-300 bg-amber-50 p-4 shadow-sm dark:border-amber-500/30 dark:bg-amber-500/10">
+        <div className="relative overflow-hidden rounded-lg border border-[#B8860B]/30 bg-[#B8860B]/10 p-4 shadow-sm dark:border-[#E5B842]/30 dark:bg-[#B8860B]/15">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-200 text-amber-900 dark:bg-amber-500/20 dark:text-amber-300">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#B8860B]/20 text-[#7A5900] dark:bg-[#B8860B]/15 dark:text-[#E5B842]">
                 <AlertCircle className="h-5 w-5 animate-pulse" />
               </span>
               <div>
-                <h3 className="text-sm font-bold text-amber-900 dark:text-amber-200">
+                <h3 className="text-sm font-bold text-[#7A5900] dark:text-[#E5B842]">
                   {stats.pendingCount} Pending Storefront Withdrawal{stats.pendingCount === 1 ? "" : "s"} Awaiting Payout
                 </h3>
-                <p className="text-xs text-amber-800/80 dark:text-amber-300/80">
-                  Total payout to disburse: <span className="font-semibold text-amber-900 dark:text-amber-100">GHS {stats.pendingNetAmountGHS.toFixed(2)}</span> (after GHS 1.00 fee deduction per withdrawal).
+                <p className="text-xs text-[#7A5900]/80 dark:text-[#E5B842]/80">
+                  Total payout to disburse: <span className="font-semibold text-[#7A5900] dark:text-[#F2EFE9]">GHS {stats.pendingNetAmountGHS.toFixed(2)}</span> (after GHS 1.00 fee deduction per withdrawal).
                 </p>
               </div>
             </div>
@@ -206,7 +206,7 @@ export function AdminWithdrawalsView({
               onClick={() => {
                 setStatusFilter("PENDING");
               }}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-amber-600 px-3.5 py-2 text-xs font-semibold text-white shadow hover:bg-amber-500 transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#B8860B] px-3.5 py-2 text-xs font-semibold text-white shadow hover:bg-[#B8860B] transition-colors"
             >
               Filter Pending ({stats.pendingCount})
             </button>
@@ -217,10 +217,10 @@ export function AdminWithdrawalsView({
       {/* Feedback Toast */}
       {feedbackMsg && (
         <div
-          className={`flex items-center justify-between rounded-xl px-4 py-3 text-sm ${
+          className={`flex items-center justify-between rounded-lg px-4 py-3 text-sm ${
             feedbackMsg.kind === "ok"
               ? "bg-forest-500/10 text-forest-500 border border-forest-500/30 dark:bg-forest-500/10 dark:text-[#34966F] dark:border-forest-500/20"
-              : "bg-red-50 text-red-800 border border-red-200 dark:bg-red-500/10 dark:text-red-300 dark:border-red-500/20"
+              : "bg-[#B3261E]/10 text-[#B3261E] border border-[#B3261E]/30 dark:bg-[#B3261E]/20 dark:text-[#E05A4F] dark:border-[#E05A4F]/30"
           }`}
         >
           <span>{feedbackMsg.text}</span>
@@ -235,13 +235,13 @@ export function AdminWithdrawalsView({
 
       {/* Stat Cards */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <div className="rounded-lg border border-amber-200 bg-white p-4 shadow-sm dark:border-amber-500/20 dark:bg-[#181815]">
+        <div className="rounded-lg border border-[#B8860B]/30 bg-white p-4 shadow-sm dark:border-[#E5B842]/30 dark:bg-[#181815]">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase text-amber-700 dark:text-amber-400">Pending Requests</span>
-            <Clock className="h-4 w-4 text-amber-600 dark:text-amber-400" />
+            <span className="text-xs font-semibold uppercase text-[#7A5900] dark:text-[#E5B842]">Pending Requests</span>
+            <Clock className="h-4 w-4 text-[#8F6700] dark:text-[#E5B842]" />
           </div>
-          <p className="mt-2 text-2xl font-black text-amber-700 dark:text-amber-400">{stats.pendingCount}</p>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
+          <p className="mt-2 text-2xl font-black text-[#7A5900] dark:text-[#E5B842]">{stats.pendingCount}</p>
+          <p className="text-xs text-[#5C5A54] dark:text-[#9A968C]">
             Net payout: GHS {stats.pendingNetAmountGHS.toFixed(2)}
           </p>
         </div>
@@ -252,7 +252,7 @@ export function AdminWithdrawalsView({
             <CheckCircle2 className="h-4 w-4 text-forest-500 dark:text-[#34966F]" />
           </div>
           <p className="mt-2 text-2xl font-black text-forest-500 dark:text-[#34966F]">{stats.approvedCount}</p>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
+          <p className="text-xs text-[#5C5A54] dark:text-[#9A968C]">
             Disbursed: GHS {stats.approvedNetAmountGHS.toFixed(2)}
           </p>
         </div>
@@ -265,21 +265,21 @@ export function AdminWithdrawalsView({
           <p className="mt-2 text-2xl font-black text-brand-700 dark:text-brand-400">
             GHS {stats.totalFeeCollectedGHS.toFixed(2)}
           </p>
-          <p className="text-xs text-slate-500 dark:text-slate-400">Earned from completed payouts</p>
+          <p className="text-xs text-[#5C5A54] dark:text-[#9A968C]">Earned from completed payouts</p>
         </div>
 
-        <div className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-[#181815]">
+        <div className="rounded-lg border border-[#DFDBD2] bg-white p-4 shadow-sm dark:border-[#2E2D28] dark:bg-[#181815]">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase text-slate-500">Rejected Requests</span>
-            <XCircle className="h-4 w-4 text-slate-400" />
+            <span className="text-xs font-semibold uppercase text-[#5C5A54]">Rejected Requests</span>
+            <XCircle className="h-4 w-4 text-[#5C5A54]" />
           </div>
-          <p className="mt-2 text-2xl font-black text-slate-800 dark:text-slate-200">{stats.rejectedCount}</p>
-          <p className="text-xs text-slate-500 dark:text-slate-400">Rejected or cancelled</p>
+          <p className="mt-2 text-2xl font-black text-[#141413] dark:text-[#F2EFE9]">{stats.rejectedCount}</p>
+          <p className="text-xs text-[#5C5A54] dark:text-[#9A968C]">Rejected or cancelled</p>
         </div>
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-[#181815]">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#DFDBD2] bg-white p-4 shadow-sm dark:border-[#2E2D28] dark:bg-[#181815]">
         {/* Status Filters */}
         <div className="flex flex-wrap items-center gap-1.5">
           {(["ALL", "PENDING", "APPROVED", "REJECTED"] as const).map((s) => (
@@ -287,21 +287,21 @@ export function AdminWithdrawalsView({
               key={s}
               type="button"
               onClick={() => setStatusFilter(s)}
-              className={`rounded-xl px-3 py-1.5 text-xs font-semibold transition-colors ${
+              className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
                 statusFilter === s
                   ? s === "PENDING"
-                    ? "bg-amber-600 text-white"
+                    ? "bg-[#B8860B] text-white"
                     : s === "APPROVED"
                     ? "bg-forest-500 text-white"
                     : s === "REJECTED"
-                    ? "bg-red-600 text-white"
-                    : "bg-slate-900 text-white dark:bg-white dark:text-slate-900"
-                  : "bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+                    ? "bg-[#B3261E] text-white"
+                    : "bg-[#141413] text-white dark:bg-white dark:text-[#141413]"
+                  : "bg-[#EDEAE2] text-[#5C5A54] hover:bg-[#DFDBD2] dark:bg-[#22221E] dark:text-[#D4CFC5] dark:hover:bg-[#2E2D28]"
               }`}
             >
               {s === "ALL" ? "All Requests" : s}
               {s === "PENDING" && stats.pendingCount > 0 && (
-                <span className="ml-1.5 rounded-full bg-amber-200 px-1.5 py-0.2 text-[10px] font-bold text-amber-900">
+                <span className="ml-1.5 rounded-full bg-[#B8860B]/20 px-1.5 py-0.2 text-[10px] font-bold text-[#7A5900]">
                   {stats.pendingCount}
                 </span>
               )}
@@ -314,7 +314,7 @@ export function AdminWithdrawalsView({
           <select
             value={networkFilter}
             onChange={(e) => setNetworkFilter(e.target.value)}
-            className="h-9 rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs text-slate-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
+            className="h-9 rounded-lg border border-[#DFDBD2] bg-[#F6F4EF] px-3 text-xs text-[#141413] dark:border-[#2E2D28] dark:bg-[#181815] dark:text-[#D4CFC5]"
           >
             <option value="ALL">All Networks</option>
             <option value="MTN">MTN MoMo</option>
@@ -323,19 +323,19 @@ export function AdminWithdrawalsView({
           </select>
 
           <div className="relative min-w-48 flex-1 sm:max-w-xs">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#5C5A54]" />
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search user, MoMo, ref..."
-              className="h-9 w-full rounded-xl border border-slate-200 bg-slate-50 pl-8 pr-3 text-xs text-slate-900 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900 dark:text-white dark:placeholder:text-slate-500"
+              className="h-9 w-full rounded-lg border border-[#DFDBD2] bg-[#F6F4EF] pl-8 pr-3 text-xs text-[#141413] placeholder:text-[#5C5A54]/70 focus:border-brand-500 focus:outline-none dark:border-[#2E2D28] dark:bg-[#181815] dark:text-white dark:placeholder:text-[#9A968C]/60"
             />
           </div>
 
           <button
             type="button"
             onClick={() => fetchWithdrawals()}
-            className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 text-slate-500 hover:bg-slate-100 hover:text-slate-900 dark:border-slate-800 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#DFDBD2] text-[#5C5A54] hover:bg-[#EDEAE2] hover:text-[#141413] dark:border-[#2E2D28] dark:text-[#9A968C] dark:hover:bg-[#22221E] dark:hover:text-white"
             title="Refresh"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
@@ -344,7 +344,7 @@ export function AdminWithdrawalsView({
       </div>
 
       {/* Table */}
-      <div className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-[#181815]">
+      <div className="overflow-hidden rounded-lg border border-[#DFDBD2] bg-white shadow-sm dark:border-[#2E2D28] dark:bg-[#181815]">
         {loading && withdrawals.length === 0 ? (
           <div className="flex justify-center py-16">
             <Spinner className="h-6 w-6 text-brand-600" />
@@ -362,7 +362,7 @@ export function AdminWithdrawalsView({
         ) : (
           <div>
             {/* Mobile Cards View (md:hidden) */}
-            <div className="divide-y divide-slate-100 dark:divide-slate-800/60 md:hidden">
+            <div className="divide-y divide-[#DFDBD2] dark:divide-[#2E2D28] md:hidden">
               {withdrawals.map((w) => {
                 const netGHSStr = w.netAmountGHS.toFixed(2);
                 const isPending = w.status === "PENDING";
@@ -372,12 +372,12 @@ export function AdminWithdrawalsView({
                 return (
                   <div key={w.id} className="p-4 space-y-3">
                     <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-1.5 font-mono font-bold text-xs text-slate-900 dark:text-white">
+                      <div className="flex items-center gap-1.5 font-mono font-bold text-xs text-[#141413] dark:text-white">
                         <span>{w.reference}</span>
                         <button
                           type="button"
                           onClick={() => copyToClipboard(w.reference, `ref-${w.id}`)}
-                          className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                          className="text-[#5C5A54] hover:text-[#5C5A54] dark:hover:text-[#F2EFE9]"
                         >
                           {copiedKey === `ref-${w.id}` ? (
                             <Check className="h-3 w-3 text-forest-500" />
@@ -391,39 +391,39 @@ export function AdminWithdrawalsView({
                           isApproved
                             ? "bg-forest-500/10 text-forest-500 dark:bg-forest-500/15 dark:text-[#34966F]"
                             : isRejected
-                            ? "bg-red-100 text-red-800 dark:bg-red-500/15 dark:text-red-300"
-                            : "bg-amber-100 text-amber-900 dark:bg-amber-500/20 dark:text-amber-300"
+                            ? "bg-[#B3261E]/10 text-[#B3261E] dark:bg-[#B3261E]/20 dark:text-[#E05A4F]"
+                            : "bg-[#B8860B]/10 text-[#7A5900] dark:bg-[#B8860B]/15 dark:text-[#E5B842]"
                         }`}
                       >
-                        {isPending && <span className="h-1.5 w-1.5 rounded-full bg-amber-500 animate-ping" />}
+                        {isPending && <span className="h-1.5 w-1.5 rounded-full bg-[#B8860B] animate-ping" />}
                         {w.status}
                       </span>
                     </div>
 
                     <div className="text-xs">
-                      <p className="font-semibold text-slate-900 dark:text-white">{w.userName}</p>
-                      <p className="text-[11px] text-slate-400">{w.userEmail}</p>
+                      <p className="font-semibold text-[#141413] dark:text-white">{w.userName}</p>
+                      <p className="text-[11px] text-[#5C5A54]">{w.userEmail}</p>
                       {w.storefrontSlug && (
                         <span className="mt-1 inline-block rounded-md bg-brand-100 px-1.5 py-0.5 text-[10px] font-medium text-brand-700 dark:bg-brand-500/15 dark:text-brand-300">
                           /store/{w.storefrontSlug}
                         </span>
                       )}
-                      <p className="text-[10px] text-slate-400 mt-1">
+                      <p className="text-[10px] text-[#5C5A54] mt-1">
                         {new Date(w.requestedAt).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}
                       </p>
                     </div>
 
-                    <div className="rounded-xl border border-slate-100 bg-slate-50 p-3 dark:border-slate-800 dark:bg-white/[0.02] space-y-1.5 text-xs">
-                      <div className="flex justify-between text-slate-500">
+                    <div className="rounded-lg border border-[#DFDBD2] bg-[#F6F4EF] p-3 dark:border-[#2E2D28] dark:bg-white/[0.02] space-y-1.5 text-xs">
+                      <div className="flex justify-between text-[#5C5A54]">
                         <span>Gross Requested:</span>
-                        <span className="font-medium text-slate-700 dark:text-slate-300">GHS {w.amountGHS.toFixed(2)}</span>
+                        <span className="font-medium text-[#141413] dark:text-[#D4CFC5]">GHS {w.amountGHS.toFixed(2)}</span>
                       </div>
-                      <div className="flex justify-between text-slate-500">
+                      <div className="flex justify-between text-[#5C5A54]">
                         <span>Platform Fee:</span>
-                        <span className="font-semibold text-red-500">- GHS {w.feeGHS.toFixed(2)}</span>
+                        <span className="font-semibold text-[#B3261E]">- GHS {w.feeGHS.toFixed(2)}</span>
                       </div>
-                      <div className="flex items-center justify-between pt-1.5 border-t border-slate-200 dark:border-slate-800">
-                        <span className="font-bold text-slate-900 dark:text-white">Net Payout to Send:</span>
+                      <div className="flex items-center justify-between pt-1.5 border-t border-[#DFDBD2] dark:border-[#2E2D28]">
+                        <span className="font-bold text-[#141413] dark:text-white">Net Payout to Send:</span>
                         <div className="flex items-center gap-1.5">
                           <span className="font-black text-sm text-forest-500 dark:text-[#34966F]">
                             GHS {netGHSStr}
@@ -442,23 +442,23 @@ export function AdminWithdrawalsView({
 
                     <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                       <div className="flex items-center gap-1.5">
-                        <span className={`rounded-md border px-1.5 py-0.5 text-[10px] font-bold ${NETWORK_BADGES[w.network] || "bg-slate-100"}`}>
+                        <span className={`rounded-md border px-1.5 py-0.5 text-[10px] font-bold ${NETWORK_BADGES[w.network] || "bg-[#EDEAE2]"}`}>
                           {w.network}
                         </span>
-                        <span className="font-mono font-bold text-slate-900 dark:text-white">{w.momoNumber}</span>
+                        <span className="font-mono font-bold text-[#141413] dark:text-white">{w.momoNumber}</span>
                         <button
                           type="button"
                           onClick={() => copyToClipboard(w.momoNumber, `momo-${w.id}`)}
-                          className="text-slate-400 hover:text-slate-600"
+                          className="text-[#5C5A54] hover:text-[#5C5A54]"
                         >
                           {copiedKey === `momo-${w.id}` ? <Check className="h-3 w-3 text-forest-500" /> : <Copy className="h-3 w-3" />}
                         </button>
                       </div>
-                      <span className="text-[11px] font-medium text-slate-600 dark:text-slate-400">{w.accountName}</span>
+                      <span className="text-[11px] font-medium text-[#5C5A54] dark:text-[#9A968C]">{w.accountName}</span>
                     </div>
 
                     {w.adminNote && (
-                      <p className="text-[11px] text-slate-500 italic dark:text-slate-400">{w.adminNote}</p>
+                      <p className="text-[11px] text-[#5C5A54] italic dark:text-[#9A968C]">{w.adminNote}</p>
                     )}
 
                     {isPending && (
@@ -470,7 +470,7 @@ export function AdminWithdrawalsView({
                             setActionType("APPROVE");
                             setActionNote("");
                           }}
-                          className="flex-1 rounded-xl bg-forest-500 py-2 text-center text-xs font-semibold text-white shadow hover:bg-forest-500"
+                          className="flex-1 rounded-lg bg-forest-500 py-2 text-center text-xs font-semibold text-white shadow hover:bg-forest-500"
                         >
                           Approve &amp; Pay
                         </button>
@@ -481,7 +481,7 @@ export function AdminWithdrawalsView({
                             setActionType("REJECT");
                             setActionNote("");
                           }}
-                          className="rounded-xl bg-red-600 px-4 py-2 text-center text-xs font-semibold text-white shadow hover:bg-red-500"
+                          className="rounded-lg bg-[#B3261E] px-4 py-2 text-center text-xs font-semibold text-white shadow hover:bg-[#B3261E]"
                         >
                           Reject
                         </button>
@@ -495,7 +495,7 @@ export function AdminWithdrawalsView({
             {/* Desktop Table View (hidden md:block) */}
             <div className="hidden md:block overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="border-b border-slate-200 bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:border-slate-800 dark:bg-white/5 dark:text-slate-400">
+                <thead className="border-b border-[#DFDBD2] bg-[#F6F4EF] text-[11px] font-bold uppercase tracking-wider text-[#5C5A54] dark:border-[#2E2D28] dark:bg-[#22221E] dark:text-[#9A968C]">
                   <tr>
                     <th className="px-4 py-3">Reference / Date</th>
                     <th className="px-4 py-3">Reseller</th>
@@ -507,7 +507,7 @@ export function AdminWithdrawalsView({
                     <th className="px-4 py-3 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60">
+                <tbody className="divide-y divide-[#DFDBD2] dark:divide-[#2E2D28]">
                   {withdrawals.map((w) => {
                     const netGHSStr = w.netAmountGHS.toFixed(2);
                     const isPending = w.status === "PENDING";
@@ -517,19 +517,19 @@ export function AdminWithdrawalsView({
                     return (
                       <tr
                         key={w.id}
-                        className={`transition-colors hover:bg-slate-50/70 dark:hover:bg-white/[0.02] ${
-                          isPending ? "bg-amber-50/30 dark:bg-amber-500/[0.02]" : ""
+                        className={`transition-colors hover:bg-[#F6F4EF] dark:hover:bg-white/[0.02] ${
+                          isPending ? "bg-[#B8860B]/10 dark:bg-[#B8860B]/15/[0.02]" : ""
                         }`}
                       >
                         {/* Ref & Date */}
                         <td className="px-4 py-3 align-top">
-                          <div className="flex items-center gap-1.5 font-mono font-bold text-slate-900 dark:text-white">
+                          <div className="flex items-center gap-1.5 font-mono font-bold text-[#141413] dark:text-white">
                             <span>{w.reference}</span>
                             <button
                               type="button"
                               onClick={() => copyToClipboard(w.reference, `ref-${w.id}`)}
                               title="Copy reference"
-                              className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                              className="text-[#5C5A54] hover:text-[#5C5A54] dark:hover:text-[#F2EFE9]"
                             >
                               {copiedKey === `ref-${w.id}` ? (
                                 <Check className="h-3 w-3 text-forest-500" />
@@ -538,7 +538,7 @@ export function AdminWithdrawalsView({
                               )}
                             </button>
                           </div>
-                          <p className="mt-0.5 text-[11px] text-slate-400">
+                          <p className="mt-0.5 text-[11px] text-[#5C5A54]">
                             {new Date(w.requestedAt).toLocaleString("en-GB", {
                               dateStyle: "medium",
                               timeStyle: "short",
@@ -548,8 +548,8 @@ export function AdminWithdrawalsView({
 
                         {/* Reseller Info */}
                         <td className="px-4 py-3 align-top">
-                          <p className="font-semibold text-slate-900 dark:text-white">{w.userName}</p>
-                          <p className="text-[11px] text-slate-400">{w.userEmail}</p>
+                          <p className="font-semibold text-[#141413] dark:text-white">{w.userName}</p>
+                          <p className="text-[11px] text-[#5C5A54]">{w.userEmail}</p>
                           {w.storefrontSlug && (
                             <div className="mt-1 flex items-center gap-1">
                               <span className="rounded-md bg-brand-100 px-1.5 py-0.5 text-[10px] font-medium text-brand-700 dark:bg-brand-500/15 dark:text-brand-300">
@@ -561,14 +561,14 @@ export function AdminWithdrawalsView({
 
                         {/* Gross Amount */}
                         <td className="px-4 py-3 align-top">
-                          <span className="font-medium text-slate-600 dark:text-slate-300">
+                          <span className="font-medium text-[#5C5A54] dark:text-[#D4CFC5]">
                             GHS {w.amountGHS.toFixed(2)}
                           </span>
                         </td>
 
                         {/* Fee */}
                         <td className="px-4 py-3 align-top">
-                          <span className="inline-flex items-center rounded-full bg-red-100 px-2 py-0.5 text-[11px] font-semibold text-red-700 dark:bg-red-500/15 dark:text-red-300">
+                          <span className="inline-flex items-center rounded-full bg-[#B3261E]/10 px-2 py-0.5 text-[11px] font-semibold text-[#B3261E] dark:bg-[#B3261E]/20 dark:text-[#E05A4F]">
                             - GHS {w.feeGHS.toFixed(2)}
                           </span>
                         </td>
@@ -592,7 +592,7 @@ export function AdminWithdrawalsView({
                               )}
                             </button>
                           </div>
-                          <p className="text-[10px] text-slate-400">Exact transfer amount</p>
+                          <p className="text-[10px] text-[#5C5A54]">Exact transfer amount</p>
                         </td>
 
                         {/* MoMo Recipient */}
@@ -600,19 +600,19 @@ export function AdminWithdrawalsView({
                           <div className="flex items-center gap-1.5">
                             <span
                               className={`rounded-md border px-1.5 py-0.5 text-[10px] font-bold ${
-                                NETWORK_BADGES[w.network] || "bg-slate-100 text-slate-800"
+                                NETWORK_BADGES[w.network] || "bg-[#EDEAE2] text-[#141413]"
                               }`}
                             >
                               {w.network}
                             </span>
-                            <span className="font-mono font-bold text-slate-900 dark:text-white">
+                            <span className="font-mono font-bold text-[#141413] dark:text-white">
                               {w.momoNumber}
                             </span>
                             <button
                               type="button"
                               onClick={() => copyToClipboard(w.momoNumber, `momo-${w.id}`)}
                               title="Copy MoMo number"
-                              className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                              className="text-[#5C5A54] hover:text-[#5C5A54] dark:hover:text-[#F2EFE9]"
                             >
                               {copiedKey === `momo-${w.id}` ? (
                                 <Check className="h-3 w-3 text-forest-500" />
@@ -621,7 +621,7 @@ export function AdminWithdrawalsView({
                               )}
                             </button>
                           </div>
-                          <p className="mt-0.5 font-medium text-slate-700 dark:text-slate-300">
+                          <p className="mt-0.5 font-medium text-[#141413] dark:text-[#D4CFC5]">
                             {w.accountName}
                           </p>
                         </td>
@@ -633,21 +633,21 @@ export function AdminWithdrawalsView({
                               isApproved
                                 ? "bg-forest-500/10 text-forest-500 dark:bg-forest-500/15 dark:text-[#34966F]"
                                 : isRejected
-                                ? "bg-red-100 text-red-800 dark:bg-red-500/15 dark:text-red-300"
-                                : "bg-amber-100 text-amber-900 dark:bg-amber-500/20 dark:text-amber-300"
+                                ? "bg-[#B3261E]/10 text-[#B3261E] dark:bg-[#B3261E]/20 dark:text-[#E05A4F]"
+                                : "bg-[#B8860B]/10 text-[#7A5900] dark:bg-[#B8860B]/15 dark:text-[#E5B842]"
                             }`}
                           >
-                            {isPending && <span className="h-1.5 w-1.5 rounded-full bg-amber-500 animate-ping" />}
+                            {isPending && <span className="h-1.5 w-1.5 rounded-full bg-[#B8860B] animate-ping" />}
                             {w.status}
                           </span>
 
                           {w.adminNote && (
-                            <p className="mt-1 max-w-xs text-[11px] text-slate-500 dark:text-slate-400 italic">
+                            <p className="mt-1 max-w-xs text-[11px] text-[#5C5A54] dark:text-[#9A968C] italic">
                               {w.adminNote}
                             </p>
                           )}
                           {w.processedBy && (
-                            <p className="mt-0.5 text-[10px] text-slate-400">
+                            <p className="mt-0.5 text-[10px] text-[#5C5A54]">
                               by {w.processedBy}
                               {w.processedAt && ` · ${new Date(w.processedAt).toLocaleDateString("en-GB")}`}
                             </p>
@@ -676,13 +676,13 @@ export function AdminWithdrawalsView({
                                   setActionType("REJECT");
                                   setActionNote("");
                                 }}
-                                className="rounded-lg bg-red-600 px-2.5 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-red-500 transition-colors"
+                                className="rounded-lg bg-[#B3261E] px-2.5 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-[#B3261E] transition-colors"
                               >
                                 Reject
                               </button>
                             </div>
                           ) : (
-                            <span className="text-[11px] text-slate-400">—</span>
+                            <span className="text-[11px] text-[#5C5A54]">—</span>
                           )}
                         </td>
                       </tr>
@@ -694,8 +694,8 @@ export function AdminWithdrawalsView({
 
             {/* Pagination Controls */}
             {totalPages > 1 && (
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 p-4 dark:border-slate-800 text-xs">
-                <span className="text-slate-500 dark:text-slate-400">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#DFDBD2] p-4 dark:border-[#2E2D28] text-xs">
+                <span className="text-[#5C5A54] dark:text-[#9A968C]">
                   Page {page} of {totalPages} ({totalCount} total)
                 </span>
                 <div className="flex items-center gap-2">
@@ -703,7 +703,7 @@ export function AdminWithdrawalsView({
                     type="button"
                     disabled={page <= 1 || loading}
                     onClick={() => setPage((p) => Math.max(1, p - 1))}
-                    className="rounded-xl border border-slate-200 bg-white px-3 py-1.5 font-semibold text-slate-700 shadow-sm hover:bg-slate-50 disabled:opacity-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
+                    className="rounded-lg border border-[#DFDBD2] bg-white px-3 py-1.5 font-semibold text-[#141413] shadow-sm hover:bg-[#F6F4EF] disabled:opacity-50 dark:border-[#2E2D28] dark:bg-[#181815] dark:text-[#D4CFC5] dark:hover:bg-[#22221E]"
                   >
                     Previous
                   </button>
@@ -711,7 +711,7 @@ export function AdminWithdrawalsView({
                     type="button"
                     disabled={page >= totalPages || loading}
                     onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                    className="rounded-xl border border-slate-200 bg-white px-3 py-1.5 font-semibold text-slate-700 shadow-sm hover:bg-slate-50 disabled:opacity-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
+                    className="rounded-lg border border-[#DFDBD2] bg-white px-3 py-1.5 font-semibold text-[#141413] shadow-sm hover:bg-[#F6F4EF] disabled:opacity-50 dark:border-[#2E2D28] dark:bg-[#181815] dark:text-[#D4CFC5] dark:hover:bg-[#22221E]"
                   >
                     Next
                   </button>
@@ -724,34 +724,34 @@ export function AdminWithdrawalsView({
 
       {/* Confirmation & Note Modal */}
       {selectedWithdrawal && actionType && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-md rounded-lg border border-slate-200 bg-white p-6 shadow-2xl dark:border-slate-800 dark:bg-[#181815]">
-            <h3 className="text-base font-bold text-slate-900 dark:text-white">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-[2px]">
+          <div className="w-full max-w-md rounded-lg border border-[#DFDBD2] bg-white p-6 shadow-xs dark:border-[#2E2D28] dark:bg-[#181815]">
+            <h3 className="text-base font-bold text-[#141413] dark:text-white">
               {actionType === "APPROVE" ? "Confirm Payout Approval" : "Reject Withdrawal Request"}
             </h3>
-            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-              Reference: <span className="font-mono font-bold text-slate-800 dark:text-slate-200">{selectedWithdrawal.reference}</span>
+            <p className="mt-1 text-xs text-[#5C5A54] dark:text-[#9A968C]">
+              Reference: <span className="font-mono font-bold text-[#141413] dark:text-[#F2EFE9]">{selectedWithdrawal.reference}</span>
             </p>
 
             {actionType === "APPROVE" ? (
-              <div className="mt-4 space-y-3 rounded-xl border border-forest-500/30 bg-forest-500/50 p-3.5 text-xs dark:border-forest-500/20 dark:bg-forest-500/5">
+              <div className="mt-4 space-y-3 rounded-lg border border-forest-500/30 bg-forest-500/50 p-3.5 text-xs dark:border-forest-500/20 dark:bg-forest-500/5">
                 <div className="flex justify-between">
-                  <span className="text-slate-500">Reseller:</span>
-                  <span className="font-semibold text-slate-800 dark:text-slate-200">{selectedWithdrawal.userName}</span>
+                  <span className="text-[#5C5A54]">Reseller:</span>
+                  <span className="font-semibold text-[#141413] dark:text-[#F2EFE9]">{selectedWithdrawal.userName}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-500">Destination:</span>
-                  <span className="font-semibold text-slate-800 dark:text-slate-200">
+                  <span className="text-[#5C5A54]">Destination:</span>
+                  <span className="font-semibold text-[#141413] dark:text-[#F2EFE9]">
                     {selectedWithdrawal.network} · {selectedWithdrawal.momoNumber} ({selectedWithdrawal.accountName})
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-500">Gross Debited from Wallet:</span>
-                  <span className="font-medium text-slate-800 dark:text-slate-200">GHS {selectedWithdrawal.amountGHS.toFixed(2)}</span>
+                  <span className="text-[#5C5A54]">Gross Debited from Wallet:</span>
+                  <span className="font-medium text-[#141413] dark:text-[#F2EFE9]">GHS {selectedWithdrawal.amountGHS.toFixed(2)}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-500">Platform Fee Retained:</span>
-                  <span className="font-semibold text-red-500">- GHS {selectedWithdrawal.feeGHS.toFixed(2)}</span>
+                  <span className="text-[#5C5A54]">Platform Fee Retained:</span>
+                  <span className="font-semibold text-[#B3261E]">- GHS {selectedWithdrawal.feeGHS.toFixed(2)}</span>
                 </div>
                 <div className="border-t border-forest-500/30 pt-2 dark:border-forest-500/20 flex justify-between text-sm font-black text-forest-500 dark:text-[#34966F]">
                   <span>Transfer to Reseller MoMo:</span>
@@ -759,14 +759,14 @@ export function AdminWithdrawalsView({
                 </div>
               </div>
             ) : (
-              <div className="mt-4 rounded-xl border border-red-200 bg-red-50/50 p-3.5 text-xs text-red-800 dark:border-red-500/20 dark:bg-red-500/5 dark:text-red-300">
+              <div className="mt-4 rounded-lg border border-[#B3261E]/30 bg-[#B3261E]/10 p-3.5 text-xs text-[#B3261E] dark:border-[#E05A4F]/30 dark:bg-[#B3261E]/20 dark:text-[#E05A4F]">
                 Rejecting will keep the funds in the reseller's wallet balance. You can provide a reason below.
               </div>
             )}
 
             <form onSubmit={handleReviewSubmit} className="mt-4 space-y-3">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                <label className="block text-xs font-semibold text-[#141413] dark:text-[#D4CFC5]">
                   {actionType === "APPROVE" ? "Admin Note / Payment Reference (Optional)" : "Reason for Rejection"}
                 </label>
                 <input
@@ -778,7 +778,7 @@ export function AdminWithdrawalsView({
                       : "e.g. Invalid account name or wrong MoMo number"
                   }
                   required={actionType === "REJECT"}
-                  className="mt-1 h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs text-slate-900 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900 dark:text-white"
+                  className="mt-1 h-10 w-full rounded-lg border border-[#DFDBD2] bg-[#F6F4EF] px-3 text-xs text-[#141413] placeholder:text-[#5C5A54]/70 focus:border-brand-500 focus:outline-none dark:border-[#2E2D28] dark:bg-[#181815] dark:text-white"
                 />
               </div>
 
@@ -790,17 +790,17 @@ export function AdminWithdrawalsView({
                     setSelectedWithdrawal(null);
                     setActionType(null);
                   }}
-                  className="rounded-xl border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-800"
+                  className="rounded-lg border border-[#DFDBD2] px-4 py-2 text-xs font-semibold text-[#5C5A54] hover:bg-[#EDEAE2] dark:border-[#2E2D28] dark:text-[#D4CFC5] dark:hover:bg-[#22221E]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className={`rounded-xl px-5 py-2 text-xs font-semibold text-white shadow transition-colors ${
+                  className={`rounded-lg px-5 py-2 text-xs font-semibold text-white shadow transition-colors ${
                     actionType === "APPROVE"
                       ? "bg-forest-500 hover:bg-forest-500"
-                      : "bg-red-600 hover:bg-red-500"
+                      : "bg-[#B3261E] hover:bg-[#B3261E]"
                   }`}
                 >
                   {submitting ? "Processing…" : actionType === "APPROVE" ? "Confirm & Mark Paid" : "Confirm Reject"}

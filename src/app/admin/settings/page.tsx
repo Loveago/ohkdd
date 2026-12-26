@@ -276,7 +276,7 @@ export default function AdminSettingsPage() {
       />
 
       {/* Categories Bar */}
-      <div className="flex flex-wrap gap-2 border-b border-slate-200 pb-3 dark:border-slate-800">
+      <div className="flex flex-wrap gap-2 border-b border-[#DFDBD2] pb-3 dark:border-[#2E2D28]">
         {CATEGORIES.map((cat) => {
           const Icon = cat.icon;
           const active = activeCat === cat.id;
@@ -284,10 +284,10 @@ export default function AdminSettingsPage() {
             <button
               key={cat.id}
               onClick={() => setActiveCat(cat.id)}
-              className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all ${
+              className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-bold transition-all ${
                 active
                   ? "bg-brand-600 text-white shadow-sm"
-                  : "border border-slate-200 bg-white text-slate-600 hover:border-slate-300 dark:border-white/10 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-white/20"
+                  : "border border-[#DFDBD2] bg-white text-[#5C5A54] hover:border-[#DFDBD2] dark:border-[#2E2D28] dark:bg-[#181815] dark:text-[#D4CFC5] dark:hover:border-white/20"
               }`}
             >
               <Icon className="h-4 w-4" />
@@ -302,13 +302,13 @@ export default function AdminSettingsPage() {
         {activeCat === "orders" && (
           <div className="space-y-4">
             {/* Number submission kill switch */}
-            <div className="rounded-lg border border-slate-200/80 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <div className="rounded-lg border border-[#DFDBD2] bg-white p-5 shadow-sm dark:border-[#2E2D28] dark:bg-[#181815]">
               <div className="flex items-center justify-between gap-4">
                 <div>
-                  <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+                  <h3 className="text-sm font-semibold text-[#141413] dark:text-white">
                     Number Submission Page Kill Switch
                   </h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  <p className="text-xs text-[#5C5A54] dark:text-[#9A968C] mt-0.5">
                     Turn on or off the Send Orders submission page (`/dashboard/send`). When turned off,
                     customers cannot submit new recipient numbers.
                   </p>
@@ -324,7 +324,7 @@ export default function AdminSettingsPage() {
                     }))
                   }
                   className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${
-                    submissionKillSwitchOn ? "bg-forest-500" : "bg-red-500"
+                    submissionKillSwitchOn ? "bg-forest-500" : "bg-[#B3261E]"
                   }`}
                 >
                   <span
@@ -335,10 +335,10 @@ export default function AdminSettingsPage() {
                 </button>
               </div>
               <p
-                className={`mt-3 rounded-xl px-3 py-2 text-xs font-medium ${
+                className={`mt-3 rounded-lg px-3 py-2 text-xs font-medium ${
                   submissionKillSwitchOn
                     ? "bg-forest-500/10 text-forest-500 dark:bg-forest-500/10 dark:text-[#34966F]"
-                    : "bg-red-50 text-red-700 dark:bg-red-500/10 dark:text-red-400"
+                    : "bg-[#B3261E]/10 text-[#B3261E] dark:bg-[#B3261E]/20 dark:text-[#E05A4F]"
                 }`}
               >
                 {submissionKillSwitchOn
@@ -348,13 +348,13 @@ export default function AdminSettingsPage() {
             </div>
 
             {/* Live Delivery Speed & Estimated Wait Tracker */}
-            <div className="rounded-lg border border-slate-200/80 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <div className="rounded-lg border border-[#DFDBD2] bg-white p-5 shadow-sm dark:border-[#2E2D28] dark:bg-[#181815]">
               <div className="flex items-center justify-between gap-4">
                 <div>
-                  <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+                  <h3 className="text-sm font-semibold text-[#141413] dark:text-white">
                     Live Delivery Speed & Estimated Wait Tracker
                   </h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  <p className="text-xs text-[#5C5A54] dark:text-[#9A968C] mt-0.5">
                     Toggle display of the live delivery turnaround speed card and recent delivered orders showcase on the Send Orders page (`/dashboard/send`).
                   </p>
                 </div>
@@ -369,7 +369,7 @@ export default function AdminSettingsPage() {
                     }))
                   }
                   className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${
-                    liveDeliverySpeedOn ? "bg-forest-500" : "bg-slate-300 dark:bg-slate-700"
+                    liveDeliverySpeedOn ? "bg-forest-500" : "bg-[#DFDBD2] dark:bg-[#2E2D28]"
                   }`}
                 >
                   <span
@@ -380,10 +380,10 @@ export default function AdminSettingsPage() {
                 </button>
               </div>
               <p
-                className={`mt-3 rounded-xl px-3 py-2 text-xs font-medium ${
+                className={`mt-3 rounded-lg px-3 py-2 text-xs font-medium ${
                   liveDeliverySpeedOn
                     ? "bg-forest-500/10 text-forest-500 dark:bg-forest-500/10 dark:text-[#34966F]"
-                    : "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400"
+                    : "bg-[#EDEAE2] text-[#5C5A54] dark:bg-[#22221E] dark:text-[#9A968C]"
                 }`}
               >
                 {liveDeliverySpeedOn
@@ -393,13 +393,13 @@ export default function AdminSettingsPage() {
             </div>
 
             {/* MTN single order per day */}
-            <div className="rounded-lg border border-slate-200/80 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <div className="rounded-lg border border-[#DFDBD2] bg-white p-5 shadow-sm dark:border-[#2E2D28] dark:bg-[#181815]">
               <div className="flex items-center justify-between gap-4">
                 <div>
-                  <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+                  <h3 className="text-sm font-semibold text-[#141413] dark:text-white">
                     MTN Number Single Order Per Day
                   </h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  <p className="text-xs text-[#5C5A54] dark:text-[#9A968C] mt-0.5">
                     When enabled, an MTN phone number can only receive a single bundle order per day.
                     Subsequent orders to the same MTN number on the same day are rejected.
                   </p>
@@ -415,7 +415,7 @@ export default function AdminSettingsPage() {
                     }))
                   }
                   className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${
-                    mtnSingleOrderDaily ? "bg-brand-600" : "bg-slate-300 dark:bg-slate-700"
+                    mtnSingleOrderDaily ? "bg-brand-600" : "bg-[#DFDBD2] dark:bg-[#2E2D28]"
                   }`}
                 >
                   <span
@@ -426,10 +426,10 @@ export default function AdminSettingsPage() {
                 </button>
               </div>
               <p
-                className={`mt-3 rounded-xl px-3 py-2 text-xs font-medium ${
+                className={`mt-3 rounded-lg px-3 py-2 text-xs font-medium ${
                   mtnSingleOrderDaily
                     ? "bg-brand-50 text-brand-700 dark:bg-brand-500/10 dark:text-brand-300"
-                    : "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"
+                    : "bg-[#EDEAE2] text-[#5C5A54] dark:bg-[#22221E] dark:text-[#D4CFC5]"
                 }`}
               >
                 {mtnSingleOrderDaily
@@ -439,13 +439,13 @@ export default function AdminSettingsPage() {
             </div>
 
             {/* Global order processing halted switch */}
-            <div className="rounded-lg border border-slate-200/80 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <div className="rounded-lg border border-[#DFDBD2] bg-white p-5 shadow-sm dark:border-[#2E2D28] dark:bg-[#181815]">
               <div className="flex items-center justify-between gap-4">
                 <div>
-                  <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+                  <h3 className="text-sm font-semibold text-[#141413] dark:text-white">
                     Global Order Processing Switch
                   </h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  <p className="text-xs text-[#5C5A54] dark:text-[#9A968C] mt-0.5">
                     Emergency system pause. When halted, all order endpoints return a 503 service unavailable message.
                   </p>
                 </div>
@@ -460,7 +460,7 @@ export default function AdminSettingsPage() {
                     }))
                   }
                   className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${
-                    isHalted ? "bg-red-500" : "bg-slate-300 dark:bg-slate-700"
+                    isHalted ? "bg-[#B3261E]" : "bg-[#DFDBD2] dark:bg-[#2E2D28]"
                   }`}
                 >
                   <span
@@ -471,9 +471,9 @@ export default function AdminSettingsPage() {
                 </button>
               </div>
               <p
-                className={`mt-3 rounded-xl px-3 py-2 text-xs font-medium ${
+                className={`mt-3 rounded-lg px-3 py-2 text-xs font-medium ${
                   isHalted
-                    ? "bg-red-50 text-red-700 dark:bg-red-500/10 dark:text-red-400"
+                    ? "bg-[#B3261E]/10 text-[#B3261E] dark:bg-[#B3261E]/20 dark:text-[#E05A4F]"
                     : "bg-forest-500/10 text-forest-500 dark:bg-forest-500/10 dark:text-[#34966F]"
                 }`}
               >
@@ -482,16 +482,16 @@ export default function AdminSettingsPage() {
             </div>
 
             {/* Scheduled Off-Hours Auto-Switch (GMT+0 London Time) */}
-            <div className="rounded-lg border border-slate-200/80 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 space-y-4">
+            <div className="rounded-lg border border-[#DFDBD2] bg-white p-5 shadow-sm dark:border-[#2E2D28] dark:bg-[#181815] space-y-4">
               <div className="flex items-center justify-between gap-4">
                 <div>
                   <div className="flex items-center gap-2">
                     <Clock className="h-4 w-4 text-brand-600 dark:text-brand-400" />
-                    <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+                    <h3 className="text-sm font-semibold text-[#141413] dark:text-white">
                       Scheduled Off-Hours Auto-Switch (GMT+0 London Time)
                     </h3>
                   </div>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  <p className="text-xs text-[#5C5A54] dark:text-[#9A968C] mt-0.5">
                     Automatically switch off all data packages during off-hours (e.g. 6:00 PM – 6:00 AM GMT+0) so no orders can be placed on the website until the site comes back online.
                   </p>
                 </div>
@@ -508,7 +508,7 @@ export default function AdminSettingsPage() {
                     }))
                   }
                   className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${
-                    scheduledOfflineEnabled ? "bg-brand-600" : "bg-slate-300 dark:bg-slate-700"
+                    scheduledOfflineEnabled ? "bg-brand-600" : "bg-[#DFDBD2] dark:bg-[#2E2D28]"
                   }`}
                 >
                   <span
@@ -533,7 +533,7 @@ export default function AdminSettingsPage() {
                     }
                     className="font-mono"
                   />
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-[11px] text-[#5C5A54]">
                     Packages turn off at {formatTime12h(scheduledOfflineStart)} GMT+0
                   </p>
                 </div>
@@ -550,14 +550,14 @@ export default function AdminSettingsPage() {
                     }
                     className="font-mono"
                   />
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-[11px] text-[#5C5A54]">
                     Ordering resumes at {formatTime12h(scheduledOfflineEnd)} GMT+0
                   </p>
                 </div>
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                <span className="text-[11px] font-mono text-[#5C5A54] dark:text-[#9A968C]">
                   Current London Time: {currentGmtLabel}
                 </span>
                 <button
@@ -576,11 +576,11 @@ export default function AdminSettingsPage() {
               </div>
 
               <p
-                className={`rounded-xl px-3 py-2 text-xs font-medium ${
+                className={`rounded-lg px-3 py-2 text-xs font-medium ${
                   !scheduledOfflineEnabled
-                    ? "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"
+                    ? "bg-[#EDEAE2] text-[#5C5A54] dark:bg-[#22221E] dark:text-[#D4CFC5]"
                     : scheduledOfflineActiveNow
-                    ? "bg-amber-50 text-amber-800 dark:bg-amber-500/10 dark:text-amber-300"
+                    ? "bg-[#B8860B]/10 text-[#7A5900] dark:bg-[#B8860B]/15 dark:text-[#E5B842]"
                     : "bg-forest-500/10 text-forest-500 dark:bg-forest-500/10 dark:text-[#34966F]"
                 }`}
               >
@@ -592,8 +592,8 @@ export default function AdminSettingsPage() {
               </p>
             </div>
 
-            <div className="rounded-lg border border-slate-200/80 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 space-y-3">
-              <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+            <div className="rounded-lg border border-[#DFDBD2] bg-white p-5 shadow-sm dark:border-[#2E2D28] dark:bg-[#181815] space-y-3">
+              <h3 className="text-sm font-semibold text-[#141413] dark:text-white">
                 Batch Submission Limits
               </h3>
               <div className="space-y-1.5">
@@ -604,14 +604,14 @@ export default function AdminSettingsPage() {
                   onChange={(e) => setSettings((s) => ({ ...s, max_orders_per_submission: e.target.value }))}
                   placeholder="500"
                 />
-                <p className="text-[11px] text-slate-400">
+                <p className="text-[11px] text-[#5C5A54]">
                   Caps the maximum number of lines processed in a single Send Order batch.
                 </p>
               </div>
             </div>
 
-            <div className="rounded-lg border border-slate-200/80 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 space-y-3">
-              <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+            <div className="rounded-lg border border-[#DFDBD2] bg-white p-5 shadow-sm dark:border-[#2E2D28] dark:bg-[#181815] space-y-3">
+              <h3 className="text-sm font-semibold text-[#141413] dark:text-white">
                 Dashboard &amp; Orders Auto-Refresh
               </h3>
               <div className="space-y-1.5">
@@ -623,19 +623,19 @@ export default function AdminSettingsPage() {
                   onChange={(e) => setSettings((s) => ({ ...s, admin_dashboard_refresh_interval: e.target.value }))}
                   placeholder="30"
                 />
-                <p className="text-[11px] text-slate-400">
+                <p className="text-[11px] text-[#5C5A54]">
                   Controls how frequently the admin dashboard, orders list, and delivery reports automatically refresh to pull new orders and updates (default: 30 seconds). Set to 0 to disable auto-refresh.
                 </p>
               </div>
             </div>
 
             {/* Package & Order Categories (Custom Categories) */}
-            <div className="rounded-lg border border-slate-200/80 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 space-y-4">
+            <div className="rounded-lg border border-[#DFDBD2] bg-white p-5 shadow-sm dark:border-[#2E2D28] dark:bg-[#181815] space-y-4">
               <div>
-                <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+                <h3 className="text-sm font-semibold text-[#141413] dark:text-white">
                   Package &amp; Order Categories
                 </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                <p className="text-xs text-[#5C5A54] dark:text-[#9A968C] mt-0.5">
                   Manage network bundle categories beyond the default 3 (MTN, Telecel, AirtelTigo).
                   Custom categories appear in the package manager, pricing matrix, and ordering filters.
                 </p>
@@ -647,17 +647,17 @@ export default function AdminSettingsPage() {
                   {SYSTEM_DEFAULT_CATEGORIES.map((cat) => (
                     <span
                       key={cat}
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 dark:border-slate-800 dark:bg-slate-800 dark:text-slate-200"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#DFDBD2] bg-[#F6F4EF] px-3 py-1.5 text-xs font-semibold text-[#141413] dark:border-[#2E2D28] dark:bg-[#22221E] dark:text-[#F2EFE9]"
                     >
                       <CheckCircle2 className="h-3.5 w-3.5 text-forest-500 dark:text-[#34966F]" />
                       {cat}
-                      <span className="text-[10px] text-slate-400 font-normal">(System)</span>
+                      <span className="text-[10px] text-[#5C5A54] font-normal">(System)</span>
                     </span>
                   ))}
                   {customCategories.map((cat) => (
                     <span
                       key={cat}
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-brand-200 bg-brand-50/60 px-3 py-1.5 text-xs font-semibold text-brand-800 dark:border-brand-500/30 dark:bg-brand-500/10 dark:text-brand-300"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-brand-200 bg-brand-50/60 px-3 py-1.5 text-xs font-semibold text-brand-800 dark:border-brand-500/30 dark:bg-brand-500/10 dark:text-brand-300"
                     >
                       <Sparkles className="h-3.5 w-3.5 text-brand-600 dark:text-brand-400" />
                       {cat}
@@ -668,7 +668,7 @@ export default function AdminSettingsPage() {
                           setSettings((s) => ({ ...s, custom_package_categories: JSON.stringify(next) }));
                           toast(`Category "${cat}" removed`, "info");
                         }}
-                        className="ml-1 rounded-full p-0.5 text-slate-400 hover:text-red-600 dark:hover:text-red-400"
+                        className="ml-1 rounded-full p-0.5 text-[#5C5A54] hover:text-[#B3261E] dark:hover:text-[#B3261E]"
                         title="Remove category"
                       >
                         <Trash2 className="h-3 w-3" />
@@ -678,7 +678,7 @@ export default function AdminSettingsPage() {
                 </div>
               </div>
 
-              <div className="pt-2 border-t border-slate-100 dark:border-slate-800">
+              <div className="pt-2 border-t border-[#DFDBD2] dark:border-[#2E2D28]">
                 <Label>Add Custom Category</Label>
                 <div className="mt-1.5 flex gap-2">
                   <Input
@@ -710,12 +710,12 @@ export default function AdminSettingsPage() {
               </div>
             </div>
 
-            <div className="rounded-lg border border-slate-200/80 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 space-y-4">
+            <div className="rounded-lg border border-[#DFDBD2] bg-white p-5 shadow-sm dark:border-[#2E2D28] dark:bg-[#181815] space-y-4">
               <div>
-                <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+                <h3 className="text-sm font-semibold text-[#141413] dark:text-white">
                   Storefront Validity Labels
                 </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                <p className="text-xs text-[#5C5A54] dark:text-[#9A968C] mt-0.5">
                   Configure the validity badge text shown on storefront bundle cards and checkout dialogs for each network category (e.g. &quot;90 days&quot;, &quot;60 days&quot;, &quot;Non-Expiry&quot;).
                 </p>
               </div>
@@ -755,12 +755,12 @@ export default function AdminSettingsPage() {
         {/* Category 2: Users & Roles */}
         {activeCat === "users" && (
           <div className="space-y-4">
-            <div className="rounded-lg border border-slate-200/80 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 space-y-4">
+            <div className="rounded-lg border border-[#DFDBD2] bg-white p-5 shadow-sm dark:border-[#2E2D28] dark:bg-[#181815] space-y-4">
               <div>
-                <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+                <h3 className="text-sm font-semibold text-[#141413] dark:text-white">
                   Registration & Default Role
                 </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                <p className="text-xs text-[#5C5A54] dark:text-[#9A968C] mt-0.5">
                   Choose the default role assigned to new customers upon account creation.
                 </p>
               </div>
@@ -770,23 +770,23 @@ export default function AdminSettingsPage() {
                 <select
                   value={defaultRole}
                   onChange={(e) => setSettings((s) => ({ ...s, default_register_role: e.target.value }))}
-                  className="h-10 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-white [&>option]:bg-white dark:[&>option]:bg-slate-900"
+                  className="h-10 w-full rounded-lg border border-[#DFDBD2] bg-white px-3 text-sm text-[#141413] dark:border-[#2E2D28] dark:bg-[#181815] dark:text-white [&>option]:bg-white dark:[&>option]:bg-[#141413]"
                 >
                   <option value="USER">USER (Regular data customer)</option>
                   <option value="AGENT">AGENT (Agent account with Storefront + API)</option>
                   <option value="RESELLER">RESELLER (Wholesale / Reseller account)</option>
                 </select>
-                <p className="text-[11px] text-slate-400">
+                <p className="text-[11px] text-[#5C5A54]">
                   New registrations will automatically receive this system role.
                 </p>
               </div>
 
-              <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+              <div className="pt-3 border-t border-[#DFDBD2] dark:border-[#2E2D28] flex items-center justify-between">
                 <div>
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#141413] dark:text-[#F2EFE9]">
                     Allow New Registrations
                   </h4>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-[#5C5A54]">
                     When disabled, the register page blocks new account submissions.
                   </p>
                 </div>
@@ -801,7 +801,7 @@ export default function AdminSettingsPage() {
                     }))
                   }
                   className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${
-                    allowRegistration ? "bg-forest-500" : "bg-red-500"
+                    allowRegistration ? "bg-forest-500" : "bg-[#B3261E]"
                   }`}
                 >
                   <span
@@ -814,24 +814,24 @@ export default function AdminSettingsPage() {
             </div>
 
             {/* Signup Monetization & Registration Fee */}
-            <div className="rounded-lg border border-slate-200/80 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 space-y-4">
+            <div className="rounded-lg border border-[#DFDBD2] bg-white p-5 shadow-sm dark:border-[#2E2D28] dark:bg-[#181815] space-y-4">
               <div className="flex items-center justify-between">
                 <div>
                   <div className="flex items-center gap-2">
-                    <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+                    <h3 className="text-sm font-semibold text-[#141413] dark:text-white">
                       Signup Monetization &amp; Registration Fee
                     </h3>
                     <span
                       className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold ${
                         signupFeeEnabled
                           ? "bg-forest-500/10 text-forest-500 dark:bg-forest-500/60 dark:text-[#34966F]"
-                          : "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400"
+                          : "bg-[#EDEAE2] text-[#5C5A54] dark:bg-[#22221E] dark:text-[#9A968C]"
                       }`}
                     >
                       {signupFeeEnabled ? "ACTIVE" : "DISABLED"}
                     </span>
                   </div>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  <p className="text-xs text-[#5C5A54] dark:text-[#9A968C] mt-0.5">
                     Require new users to pay an activation fee via Paystack before their account is activated and granted dashboard access.
                   </p>
                 </div>
@@ -846,7 +846,7 @@ export default function AdminSettingsPage() {
                     }))
                   }
                   className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${
-                    signupFeeEnabled ? "bg-forest-500" : "bg-slate-300 dark:bg-slate-700"
+                    signupFeeEnabled ? "bg-forest-500" : "bg-[#DFDBD2] dark:bg-[#2E2D28]"
                   }`}
                 >
                   <span
@@ -858,10 +858,10 @@ export default function AdminSettingsPage() {
               </div>
 
               {signupFeeEnabled && (
-                <div className="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-4">
+                <div className="pt-3 border-t border-[#DFDBD2] dark:border-[#2E2D28] space-y-4">
                   {!hasPaystackConfigured && (
-                    <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300 flex items-start gap-2">
-                      <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5 text-amber-600 dark:text-amber-400" />
+                    <div className="rounded-lg border border-[#B8860B]/30 bg-[#B8860B]/10 p-3 text-xs text-[#7A5900] dark:border-[#E5B842]/30 dark:bg-[#B8860B]/15 dark:text-[#E5B842] flex items-start gap-2">
+                      <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5 text-[#8F6700] dark:text-[#E5B842]" />
                       <div>
                         <p className="font-semibold">Paystack Secret Key is missing or not saved</p>
                         <p className="mt-0.5">
@@ -885,7 +885,7 @@ export default function AdminSettingsPage() {
                           setSettings((s) => ({ ...s, signup_fee_amount: e.target.value }))
                         }
                       />
-                      <p className="text-[11px] text-slate-400">
+                      <p className="text-[11px] text-[#5C5A54]">
                         Amount in Ghana Cedis (GHS) charged at registration.
                       </p>
                     </div>
@@ -901,18 +901,18 @@ export default function AdminSettingsPage() {
                           setSettings((s) => ({ ...s, signup_fee_description: e.target.value }))
                         }
                       />
-                      <p className="text-[11px] text-slate-400">
+                      <p className="text-[11px] text-[#5C5A54]">
                         Shown to the customer on the signup page and Paystack checkout summary.
                       </p>
                     </div>
                   </div>
 
-                  <div className="rounded-xl bg-slate-50 p-3 text-xs text-slate-600 dark:bg-slate-800/60 dark:text-slate-300">
-                    <p className="font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
+                  <div className="rounded-lg bg-[#F6F4EF] p-3 text-xs text-[#5C5A54] dark:bg-[#22221E] dark:text-[#D4CFC5]">
+                    <p className="font-semibold text-[#141413] dark:text-[#F2EFE9] flex items-center gap-1.5">
                       <CheckCircle2 className="h-3.5 w-3.5 text-forest-500 dark:text-[#34966F]" />
                       Activation Flow Summary
                     </p>
-                    <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                    <p className="mt-1 text-[11px] text-[#5C5A54] dark:text-[#9A968C] leading-relaxed">
                       1. User completes the registration form and clicks Sign Up.<br />
                       2. User is prompted and redirected to Paystack hosted checkout.<br />
                       3. Once payment of GHS {signupFeeAmount || "0.00"} is confirmed, account status becomes ACTIVE and user is redirected to the dashboard.
@@ -923,23 +923,23 @@ export default function AdminSettingsPage() {
             </div>
 
             {/* Secretary Role & Permissions */}
-            <div className="rounded-lg border border-slate-200/80 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 space-y-4">
+            <div className="rounded-lg border border-[#DFDBD2] bg-white p-5 shadow-sm dark:border-[#2E2D28] dark:bg-[#181815] space-y-4">
               <div>
-                <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+                <h3 className="text-sm font-semibold text-[#141413] dark:text-white">
                   Secretary Role &amp; Permissions
                 </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                <p className="text-xs text-[#5C5A54] dark:text-[#9A968C] mt-0.5">
                   Configure access control and authentication behavior for staff members assigned the SECRETARY role.
                 </p>
               </div>
 
               {/* Secretary OTP Bypass */}
-              <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+              <div className="pt-2 border-t border-[#DFDBD2] dark:border-[#2E2D28] flex items-center justify-between">
                 <div>
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#141413] dark:text-[#F2EFE9]">
                     Secretary Login Without OTP
                   </h4>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-[#5C5A54]">
                     When enabled, accounts with the SECRETARY role bypass email OTP verification on login for faster operational access.
                   </p>
                 </div>
@@ -954,7 +954,7 @@ export default function AdminSettingsPage() {
                     }))
                   }
                   className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${
-                    settings.secretary_login_without_otp === "true" ? "bg-forest-500" : "bg-slate-300 dark:bg-slate-700"
+                    settings.secretary_login_without_otp === "true" ? "bg-forest-500" : "bg-[#DFDBD2] dark:bg-[#2E2D28]"
                   }`}
                 >
                   <span
@@ -966,13 +966,13 @@ export default function AdminSettingsPage() {
               </div>
 
               {/* Secretary Allowed Pages Checklist */}
-              <div className="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-3">
+              <div className="pt-3 border-t border-[#DFDBD2] dark:border-[#2E2D28] space-y-3">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200">
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#141413] dark:text-[#F2EFE9]">
                       Secretary Page Access Permissions
                     </h4>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-[#5C5A54]">
                       Select which admin dashboard sections Secretaries are permitted to view and manage.
                     </p>
                   </div>
@@ -989,7 +989,7 @@ export default function AdminSettingsPage() {
                     >
                       Select All
                     </button>
-                    <span className="text-slate-300 dark:text-slate-700">|</span>
+                    <span className="text-[#9A968C] dark:text-[#141413]">|</span>
                     <button
                       type="button"
                       onClick={() =>
@@ -998,7 +998,7 @@ export default function AdminSettingsPage() {
                           secretary_allowed_pages: JSON.stringify(["/admin"]),
                         }))
                       }
-                      className="text-[11px] font-semibold text-slate-500 hover:underline dark:text-slate-400"
+                      className="text-[11px] font-semibold text-[#5C5A54] hover:underline dark:text-[#9A968C]"
                     >
                       Reset to Minimal
                     </button>
@@ -1011,10 +1011,10 @@ export default function AdminSettingsPage() {
                     return (
                       <label
                         key={page.href}
-                        className={`flex items-center gap-2.5 rounded-xl border p-2.5 text-xs transition-colors cursor-pointer ${
+                        className={`flex items-center gap-2.5 rounded-lg border p-2.5 text-xs transition-colors cursor-pointer ${
                           isChecked
-                            ? "border-brand-500/40 bg-brand-50/40 text-slate-900 dark:border-brand-500/30 dark:bg-brand-500/10 dark:text-white"
-                            : "border-slate-200 bg-white text-slate-600 hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400"
+                            ? "border-brand-500/40 bg-brand-50/40 text-[#141413] dark:border-brand-500/30 dark:bg-brand-500/10 dark:text-white"
+                            : "border-[#DFDBD2] bg-white text-[#5C5A54] hover:border-[#DFDBD2] dark:border-[#2E2D28] dark:bg-[#181815] dark:text-[#9A968C]"
                         }`}
                       >
                         <input
@@ -1026,11 +1026,11 @@ export default function AdminSettingsPage() {
                               : [...secretaryAllowedPages, page.href];
                             setSettings((s) => ({ ...s, secretary_allowed_pages: JSON.stringify(next) }));
                           }}
-                          className="h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500"
+                          className="h-4 w-4 rounded border-[#DFDBD2] text-brand-600 focus:ring-brand-500"
                         />
                         <div className="flex-1 min-w-0">
                           <p className="font-semibold truncate">{page.label}</p>
-                          <p className="text-[10px] text-slate-400 font-mono">{page.href}</p>
+                          <p className="text-[10px] text-[#5C5A54] font-mono">{page.href}</p>
                         </div>
                       </label>
                     );
@@ -1045,14 +1045,14 @@ export default function AdminSettingsPage() {
         {activeCat === "announcements" && (
           <div className="space-y-4">
             {/* Pop-up Announcement Modal (View-Once / Max-Views) */}
-            <div className="rounded-lg border border-slate-200/80 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 space-y-4">
+            <div className="rounded-lg border border-[#DFDBD2] bg-white p-5 shadow-sm dark:border-[#2E2D28] dark:bg-[#181815] space-y-4">
               <div className="flex items-center justify-between gap-4">
                 <div>
-                  <h3 className="text-sm font-semibold text-slate-900 dark:text-white flex items-center gap-2">
+                  <h3 className="text-sm font-semibold text-[#141413] dark:text-white flex items-center gap-2">
                     <Sparkles className="h-4 w-4 text-brand-600 dark:text-brand-400" />
                     Pop-up Announcement Modal (View-Once / Max-Views)
                   </h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  <p className="text-xs text-[#5C5A54] dark:text-[#9A968C] mt-0.5">
                     Show an announcement pop-up dialog on user dashboards with a configurable max-views limit (set Max Views to 1 for view-once).
                   </p>
                 </div>
@@ -1069,7 +1069,7 @@ export default function AdminSettingsPage() {
                     }))
                   }
                   className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${
-                    settings.popup_announcement_enabled === "true" ? "bg-brand-600" : "bg-slate-300 dark:bg-slate-700"
+                    settings.popup_announcement_enabled === "true" ? "bg-brand-600" : "bg-[#DFDBD2] dark:bg-[#2E2D28]"
                   }`}
                 >
                   <span
@@ -1119,7 +1119,7 @@ export default function AdminSettingsPage() {
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                <span className="text-[11px] text-[#5C5A54] dark:text-[#9A968C]">
                   Click &quot;Publish as New&quot; when editing so users who dismissed an older message see the new one.
                 </span>
                 <button
@@ -1140,14 +1140,14 @@ export default function AdminSettingsPage() {
             </div>
 
             {/* Live Preview Card */}
-            <div className="rounded-lg border border-slate-200/80 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 space-y-3">
+            <div className="rounded-lg border border-[#DFDBD2] bg-white p-5 shadow-sm dark:border-[#2E2D28] dark:bg-[#181815] space-y-3">
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="text-sm font-semibold text-slate-900 dark:text-white flex items-center gap-2">
+                  <h3 className="text-sm font-semibold text-[#141413] dark:text-white flex items-center gap-2">
                     <Megaphone className="h-4 w-4 text-brand-600" />
                     Global Announcement Banner
                   </h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  <p className="text-xs text-[#5C5A54] dark:text-[#9A968C] mt-0.5">
                     Displays continuously across the top of all user dashboard pages with right-to-left continuous slide-and-fade animation.
                   </p>
                 </div>
@@ -1156,7 +1156,7 @@ export default function AdminSettingsPage() {
                     <span className="h-1.5 w-1.5 rounded-full bg-forest-500 animate-pulse" /> Active
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-500 dark:bg-slate-800 dark:text-slate-400">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[#EDEAE2] px-2.5 py-1 text-[11px] font-semibold text-[#5C5A54] dark:bg-[#22221E] dark:text-[#9A968C]">
                     Inactive (Empty)
                   </span>
                 )}
@@ -1170,7 +1170,7 @@ export default function AdminSettingsPage() {
                     <button
                       type="button"
                       onClick={() => setSettings((s) => ({ ...s, site_announcement: "" }))}
-                      className="text-[11px] font-medium text-red-500 hover:underline"
+                      className="text-[11px] font-medium text-[#B3261E] hover:underline"
                     >
                       Clear Banner
                     </button>
@@ -1186,8 +1186,8 @@ export default function AdminSettingsPage() {
 
               {/* Live Animated Preview */}
               <div className="pt-2">
-                <Label className="text-xs text-slate-400 uppercase tracking-wider">Live User Preview</Label>
-                <div className="mt-1.5 overflow-hidden rounded-xl border border-amber-300/60 bg-amber-400/15 py-2.5 px-3 text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200 shadow-inner">
+                <Label className="text-xs text-[#5C5A54] uppercase tracking-wider">Live User Preview</Label>
+                <div className="mt-1.5 overflow-hidden rounded-lg border border-[#B8860B]/30 bg-[#B8860B] py-2.5 px-3 text-[#7A5900] dark:border-[#E5B842]/30 dark:bg-[#B8860B]/15 dark:text-[#E5B842] shadow-inner">
                   {settings.site_announcement?.trim() ? (
                     <div className="overflow-hidden whitespace-nowrap">
                       <p className="inline-block text-xs font-semibold animate-banner-slide">
@@ -1195,7 +1195,7 @@ export default function AdminSettingsPage() {
                       </p>
                     </div>
                   ) : (
-                    <p className="text-xs text-center italic text-slate-400 py-1">
+                    <p className="text-xs text-center italic text-[#5C5A54] py-1">
                       No announcement active. Enter text above or click "Use Template" below to preview.
                     </p>
                   )}
@@ -1204,12 +1204,12 @@ export default function AdminSettingsPage() {
             </div>
 
             {/* Pre-typed Templates Management */}
-            <div className="rounded-lg border border-slate-200/80 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 space-y-4">
+            <div className="rounded-lg border border-[#DFDBD2] bg-white p-5 shadow-sm dark:border-[#2E2D28] dark:bg-[#181815] space-y-4">
               <div>
-                <h3 className="text-sm font-semibold text-slate-900 dark:text-white flex items-center gap-2">
-                  <Sparkles className="h-4 w-4 text-amber-500" /> Pre-typed Announcement Templates
+                <h3 className="text-sm font-semibold text-[#141413] dark:text-white flex items-center gap-2">
+                  <Sparkles className="h-4 w-4 text-[#8F6700]" /> Pre-typed Announcement Templates
                 </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                <p className="text-xs text-[#5C5A54] dark:text-[#9A968C] mt-0.5">
                   Select a pre-typed message for instant activation, or save your own custom announcements for reuse.
                 </p>
               </div>
@@ -1240,8 +1240,8 @@ export default function AdminSettingsPage() {
               </div>
 
               {/* Templates List */}
-              <div className="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">
-                <p className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <div className="space-y-2 pt-2 border-t border-[#DFDBD2] dark:border-[#2E2D28]">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#5C5A54] dark:text-[#9A968C]">
                   Ready-to-Use Templates
                 </p>
                 <div className="space-y-2">
@@ -1250,17 +1250,17 @@ export default function AdminSettingsPage() {
                     return (
                       <div
                         key={`default-${idx}`}
-                        className={`flex items-center justify-between gap-3 rounded-xl border p-3 text-xs transition-colors ${
+                        className={`flex items-center justify-between gap-3 rounded-lg border p-3 text-xs transition-colors ${
                           isCurrent
                             ? "border-forest-500/40 bg-forest-500/40 dark:border-forest-500/30 dark:bg-forest-500/10"
-                            : "border-slate-200 bg-white hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900"
+                            : "border-[#DFDBD2] bg-white hover:border-[#DFDBD2] dark:border-[#2E2D28] dark:bg-[#181815]"
                         }`}
                       >
                         <div className="flex items-center gap-2 min-w-0">
-                          <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                          <span className="rounded bg-[#EDEAE2] px-1.5 py-0.5 text-[10px] font-bold text-[#5C5A54] dark:bg-[#22221E] dark:text-[#D4CFC5]">
                             Preset
                           </span>
-                          <p className="truncate font-medium text-slate-800 dark:text-slate-200">{tmpl}</p>
+                          <p className="truncate font-medium text-[#141413] dark:text-[#F2EFE9]">{tmpl}</p>
                         </div>
                         <div className="shrink-0 flex items-center gap-2">
                           {isCurrent ? (
@@ -1291,17 +1291,17 @@ export default function AdminSettingsPage() {
                     return (
                       <div
                         key={`custom-${idx}`}
-                        className={`flex items-center justify-between gap-3 rounded-xl border p-3 text-xs transition-colors ${
+                        className={`flex items-center justify-between gap-3 rounded-lg border p-3 text-xs transition-colors ${
                           isCurrent
                             ? "border-forest-500/40 bg-forest-500/40 dark:border-forest-500/30 dark:bg-forest-500/10"
-                            : "border-slate-200 bg-white hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900"
+                            : "border-[#DFDBD2] bg-white hover:border-[#DFDBD2] dark:border-[#2E2D28] dark:bg-[#181815]"
                         }`}
                       >
                         <div className="flex items-center gap-2 min-w-0">
                           <span className="rounded bg-brand-100 px-1.5 py-0.5 text-[10px] font-bold text-brand-700 dark:bg-brand-500/20 dark:text-brand-300">
                             Custom
                           </span>
-                          <p className="truncate font-medium text-slate-800 dark:text-slate-200">{tmpl}</p>
+                          <p className="truncate font-medium text-[#141413] dark:text-[#F2EFE9]">{tmpl}</p>
                         </div>
                         <div className="shrink-0 flex items-center gap-2">
                           {isCurrent ? (
@@ -1329,7 +1329,7 @@ export default function AdminSettingsPage() {
                               setSettings((s) => ({ ...s, announcement_templates: JSON.stringify(next) }));
                               toast("Template removed", "info");
                             }}
-                            className="rounded p-1 text-slate-400 hover:text-red-600 dark:hover:text-red-400"
+                            className="rounded p-1 text-[#5C5A54] hover:text-[#B3261E] dark:hover:text-[#B3261E]"
                             title="Delete template"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
@@ -1347,13 +1347,13 @@ export default function AdminSettingsPage() {
         {/* Category 3: MTN Number Verification */}
         {activeCat === "mtn" && (
           <div className="space-y-4">
-            <div className="rounded-lg border border-slate-200/80 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 space-y-4">
+            <div className="rounded-lg border border-[#DFDBD2] bg-white p-5 shadow-sm dark:border-[#2E2D28] dark:bg-[#181815] space-y-4">
               <div className="flex items-center justify-between gap-4">
                 <div>
-                  <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+                  <h3 className="text-sm font-semibold text-[#141413] dark:text-white">
                     MTN Number Verification Enforcement
                   </h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  <p className="text-xs text-[#5C5A54] dark:text-[#9A968C] mt-0.5">
                     {mtnVerificationEnabled
                       ? "Enforced: Only whitelisted MTN numbers can purchase MTN data bundles."
                       : "Relaxed: Any valid MTN number can order; unverified numbers are logged for admin review."}
@@ -1370,7 +1370,7 @@ export default function AdminSettingsPage() {
                     }))
                   }
                   className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${
-                    mtnVerificationEnabled ? "bg-brand-600" : "bg-slate-300 dark:bg-slate-700"
+                    mtnVerificationEnabled ? "bg-brand-600" : "bg-[#DFDBD2] dark:bg-[#2E2D28]"
                   }`}
                 >
                   <span
@@ -1392,7 +1392,7 @@ export default function AdminSettingsPage() {
                 />
               </div>
 
-              <div className="flex items-center gap-3 pt-2 text-xs border-t border-slate-100 dark:border-slate-800">
+              <div className="flex items-center gap-3 pt-2 text-xs border-t border-[#DFDBD2] dark:border-[#2E2D28]">
                 <Link href="/admin/mtn-verification?tab=accepted" className="text-brand-600 hover:underline dark:text-brand-400 font-medium">
                   Manage Accepted Numbers →
                 </Link>
@@ -1407,13 +1407,13 @@ export default function AdminSettingsPage() {
         {/* Category 4: Storefront & Markup */}
         {activeCat === "storefront" && (
           <div className="space-y-4">
-            <div className="rounded-lg border border-slate-200/80 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 space-y-4">
+            <div className="rounded-lg border border-[#DFDBD2] bg-white p-5 shadow-sm dark:border-[#2E2D28] dark:bg-[#181815] space-y-4">
               <div className="flex items-center justify-between gap-4">
                 <div>
-                  <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+                  <h3 className="text-sm font-semibold text-[#141413] dark:text-white">
                     Bulk Storefront Feature Switch (Master Toggle)
                   </h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  <p className="text-xs text-[#5C5A54] dark:text-[#9A968C] mt-0.5">
                     Admin master switch to bulk disable/pause or re-enable all customer reseller storefronts.
                     When paused, all public storefront pages and store checkouts are immediately blocked.
                   </p>
@@ -1429,7 +1429,7 @@ export default function AdminSettingsPage() {
                     }))
                   }
                   className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${
-                    storefrontEnabled ? "bg-forest-500" : "bg-red-500"
+                    storefrontEnabled ? "bg-forest-500" : "bg-[#B3261E]"
                   }`}
                 >
                   <span
@@ -1441,10 +1441,10 @@ export default function AdminSettingsPage() {
               </div>
 
               <div
-                className={`mt-3 rounded-xl px-3 py-2 text-xs font-medium flex items-center justify-between ${
+                className={`mt-3 rounded-lg px-3 py-2 text-xs font-medium flex items-center justify-between ${
                   storefrontEnabled
                     ? "bg-forest-500/10 text-forest-500 dark:bg-forest-500/10 dark:text-[#34966F]"
-                    : "bg-red-50 text-red-700 dark:bg-red-500/10 dark:text-red-400"
+                    : "bg-[#B3261E]/10 text-[#B3261E] dark:bg-[#B3261E]/20 dark:text-[#E05A4F]"
                 }`}
               >
                 <span>
@@ -1466,12 +1466,12 @@ export default function AdminSettingsPage() {
                 </button>
               </div>
 
-              <div className="flex items-center justify-between gap-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+              <div className="flex items-center justify-between gap-4 pt-4 border-t border-[#DFDBD2] dark:border-[#2E2D28]">
                 <div>
-                  <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+                  <h3 className="text-sm font-semibold text-[#141413] dark:text-white">
                     Storefront Apply Access
                   </h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  <p className="text-xs text-[#5C5A54] dark:text-[#9A968C] mt-0.5">
                     When enabled, users can submit new storefront applications.
                   </p>
                 </div>
@@ -1486,7 +1486,7 @@ export default function AdminSettingsPage() {
                     }))
                   }
                   className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${
-                    storefrontApplyEnabled ? "bg-forest-500" : "bg-slate-300 dark:bg-slate-700"
+                    storefrontApplyEnabled ? "bg-forest-500" : "bg-[#DFDBD2] dark:bg-[#2E2D28]"
                   }`}
                 >
                   <span
@@ -1524,7 +1524,7 @@ export default function AdminSettingsPage() {
                 </div>
               </div>
 
-              <div className="pt-2 border-t border-slate-100 dark:border-slate-800">
+              <div className="pt-2 border-t border-[#DFDBD2] dark:border-[#2E2D28]">
                 <Link href="/admin/storefronts" className="text-xs font-semibold text-brand-600 hover:underline dark:text-brand-400">
                   Manage Storefront Applications &amp; Withdrawals →
                 </Link>
@@ -1536,8 +1536,8 @@ export default function AdminSettingsPage() {
         {/* Category 5: General & Branding */}
         {activeCat === "general" && (
           <div className="space-y-4">
-            <div className="rounded-lg border border-slate-200/80 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 space-y-4">
-              <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+            <div className="rounded-lg border border-[#DFDBD2] bg-white p-5 shadow-sm dark:border-[#2E2D28] dark:bg-[#181815] space-y-4">
+              <h3 className="text-sm font-semibold text-[#141413] dark:text-white">
                 Branding & Support Contacts
               </h3>
               <div className="space-y-1.5">
@@ -1555,7 +1555,7 @@ export default function AdminSettingsPage() {
                   onChange={(e) => setSettings((s) => ({ ...s, site_announcement: e.target.value }))}
                   placeholder="e.g. Scheduled maintenance tonight at 11 PM GMT."
                 />
-                <p className="text-[11px] text-slate-400">
+                <p className="text-[11px] text-[#5C5A54]">
                   Displays as an announcement strip across the user dashboard when set.
                 </p>
               </div>
@@ -1566,7 +1566,7 @@ export default function AdminSettingsPage() {
                   onChange={(e) => setSettings((s) => ({ ...s, support_whatsapp: e.target.value }))}
                   placeholder="233XXXXXXXXX"
                 />
-                <p className="text-[11px] text-slate-400">
+                <p className="text-[11px] text-[#5C5A54]">
                   Target for the floating support WhatsApp bubble on the bottom right.
                 </p>
               </div>
@@ -1593,13 +1593,13 @@ export default function AdminSettingsPage() {
         {/* Category 6: Billing & Payments */}
         {activeCat === "billing" && (
           <div className="space-y-4">
-            <div className="rounded-lg border border-slate-200/80 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 space-y-4">
+            <div className="rounded-lg border border-[#DFDBD2] bg-white p-5 shadow-sm dark:border-[#2E2D28] dark:bg-[#181815] space-y-4">
               <div className="flex items-center justify-between gap-4">
                 <div>
-                  <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+                  <h3 className="text-sm font-semibold text-[#141413] dark:text-white">
                     Paystack Top-up Enabled
                   </h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  <p className="text-xs text-[#5C5A54] dark:text-[#9A968C] mt-0.5">
                     Enable or disable automatic Paystack top-ups for customers.
                   </p>
                 </div>
@@ -1614,7 +1614,7 @@ export default function AdminSettingsPage() {
                     }))
                   }
                   className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${
-                    paystackTopupEnabled ? "bg-forest-500" : "bg-slate-300 dark:bg-slate-700"
+                    paystackTopupEnabled ? "bg-forest-500" : "bg-[#DFDBD2] dark:bg-[#2E2D28]"
                   }`}
                 >
                   <span
@@ -1625,7 +1625,7 @@ export default function AdminSettingsPage() {
                 </button>
               </div>
 
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 pt-2 border-t border-[#DFDBD2] dark:border-[#2E2D28]">
                 <div className="space-y-1.5">
                   <Label>Min Paystack Top-up (GHS)</Label>
                   <Input
@@ -1646,13 +1646,13 @@ export default function AdminSettingsPage() {
                 </div>
               </div>
 
-              <div className="space-y-1.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+              <div className="space-y-1.5 pt-2 border-t border-[#DFDBD2] dark:border-[#2E2D28]">
                 <div className="flex items-center justify-between">
                   <Label>Paystack Secret Key</Label>
                   <button
                     type="button"
                     onClick={() => setShowPaystackKey(!showPaystackKey)}
-                    className="text-xs text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 inline-flex items-center gap-1 font-medium"
+                    className="text-xs text-[#5C5A54] hover:text-[#141413] dark:text-[#9A968C] dark:hover:text-[#F2EFE9] inline-flex items-center gap-1 font-medium"
                   >
                     {showPaystackKey ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
                     {showPaystackKey ? "Hide" : "Show"}
@@ -1665,7 +1665,7 @@ export default function AdminSettingsPage() {
                   placeholder="sk_live_... or sk_test_..."
                   className="font-mono text-sm"
                 />
-                <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                <p className="text-[11px] text-[#5C5A54] dark:text-[#9A968C]">
                   Stored securely in database settings. Overrides PAYSTACK_SECRET_KEY in environment variables when provided.
                 </p>
               </div>
@@ -1677,12 +1677,12 @@ export default function AdminSettingsPage() {
         {activeCat === "email" && (
           <div className="space-y-4">
             {/* Brevo API Credentials */}
-            <div className="rounded-lg border border-slate-200/80 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 space-y-4">
+            <div className="rounded-lg border border-[#DFDBD2] bg-white p-5 shadow-sm dark:border-[#2E2D28] dark:bg-[#181815] space-y-4">
               <div>
-                <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+                <h3 className="text-sm font-semibold text-[#141413] dark:text-white">
                   Brevo Email API Configuration
                 </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                <p className="text-xs text-[#5C5A54] dark:text-[#9A968C] mt-0.5">
                   Configure Brevo (formerly Sendinblue) as your platform transactional email provider.
                 </p>
               </div>
@@ -1694,7 +1694,7 @@ export default function AdminSettingsPage() {
                     <button
                       type="button"
                       onClick={() => setShowBrevoKey(!showBrevoKey)}
-                      className="text-xs text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 inline-flex items-center gap-1 font-medium"
+                      className="text-xs text-[#5C5A54] hover:text-[#141413] dark:text-[#9A968C] dark:hover:text-[#F2EFE9] inline-flex items-center gap-1 font-medium"
                     >
                       {showBrevoKey ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
                       {showBrevoKey ? "Hide" : "Show"}
@@ -1707,7 +1707,7 @@ export default function AdminSettingsPage() {
                     placeholder="xkeysib-..."
                     className="font-mono text-sm"
                   />
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                  <p className="text-[11px] text-[#5C5A54] dark:text-[#9A968C]">
                     Obtain your API key from Brevo dashboard &rarr; SMTP &amp; API &rarr; API Keys.
                   </p>
                 </div>
@@ -1721,7 +1721,7 @@ export default function AdminSettingsPage() {
                       onChange={(e) => setSettings((s) => ({ ...s, brevo_sender_email: e.target.value }))}
                       placeholder="support@yourdomain.com"
                     />
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                    <p className="text-[11px] text-[#5C5A54] dark:text-[#9A968C]">
                       Must be a verified sender in your Brevo account.
                     </p>
                   </div>
@@ -1732,7 +1732,7 @@ export default function AdminSettingsPage() {
                       onChange={(e) => setSettings((s) => ({ ...s, brevo_sender_name: e.target.value }))}
                       placeholder="okdata"
                     />
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                    <p className="text-[11px] text-[#5C5A54] dark:text-[#9A968C]">
                       Friendly display name shown on outgoing emails.
                     </p>
                   </div>
@@ -1741,13 +1741,13 @@ export default function AdminSettingsPage() {
             </div>
 
             {/* Login OTP Toggle */}
-            <div className="rounded-lg border border-slate-200/80 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 space-y-4">
+            <div className="rounded-lg border border-[#DFDBD2] bg-white p-5 shadow-sm dark:border-[#2E2D28] dark:bg-[#181815] space-y-4">
               <div className="flex items-center justify-between gap-4">
                 <div>
-                  <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+                  <h3 className="text-sm font-semibold text-[#141413] dark:text-white">
                     Require Email OTP on Login
                   </h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  <p className="text-xs text-[#5C5A54] dark:text-[#9A968C] mt-0.5">
                     When enabled, users must enter a 6-digit one-time verification code sent to their email to sign in. Admins are exempt and never require OTP.
                   </p>
                 </div>
@@ -1762,7 +1762,7 @@ export default function AdminSettingsPage() {
                     }))
                   }
                   className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${
-                    loginOtpEnabled ? "bg-forest-500" : "bg-slate-300 dark:bg-slate-700"
+                    loginOtpEnabled ? "bg-forest-500" : "bg-[#DFDBD2] dark:bg-[#2E2D28]"
                   }`}
                 >
                   <span
@@ -1775,12 +1775,12 @@ export default function AdminSettingsPage() {
             </div>
 
             {/* Test Email Verification */}
-            <div className="rounded-lg border border-slate-200/80 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 space-y-4">
+            <div className="rounded-lg border border-[#DFDBD2] bg-white p-5 shadow-sm dark:border-[#2E2D28] dark:bg-[#181815] space-y-4">
               <div>
-                <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+                <h3 className="text-sm font-semibold text-[#141413] dark:text-white">
                   Test Email Dispatch
                 </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                <p className="text-xs text-[#5C5A54] dark:text-[#9A968C] mt-0.5">
                   Verify that your Brevo credentials work properly. Note: Make sure to click &quot;Save Changes&quot; above first.
                 </p>
               </div>
@@ -1813,13 +1813,13 @@ export default function AdminSettingsPage() {
         {/* Category 7: API Access */}
         {activeCat === "api" && (
           <div className="space-y-4">
-            <div className="rounded-lg border border-slate-200/80 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 space-y-4">
+            <div className="rounded-lg border border-[#DFDBD2] bg-white p-5 shadow-sm dark:border-[#2E2D28] dark:bg-[#181815] space-y-4">
               <div className="flex items-center justify-between gap-4">
                 <div>
-                  <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+                  <h3 className="text-sm font-semibold text-[#141413] dark:text-white">
                     API Feature Enabled
                   </h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  <p className="text-xs text-[#5C5A54] dark:text-[#9A968C] mt-0.5">
                     Enable or disable developer API access and application submissions.
                   </p>
                 </div>
@@ -1834,7 +1834,7 @@ export default function AdminSettingsPage() {
                     }))
                   }
                   className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${
-                    apiFeatureEnabled ? "bg-brand-600" : "bg-slate-300 dark:bg-slate-700"
+                    apiFeatureEnabled ? "bg-brand-600" : "bg-[#DFDBD2] dark:bg-[#2E2D28]"
                   }`}
                 >
                   <span
@@ -1861,13 +1861,13 @@ export default function AdminSettingsPage() {
         {/* Category 8: Send Claim / MoMo */}
         {activeCat === "momo" && (
           <div className="space-y-4">
-            <div className="rounded-lg border border-slate-200/80 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 space-y-4">
+            <div className="rounded-lg border border-[#DFDBD2] bg-white p-5 shadow-sm dark:border-[#2E2D28] dark:bg-[#181815] space-y-4">
               <div className="flex items-center justify-between gap-4">
                 <div>
-                  <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+                  <h3 className="text-sm font-semibold text-[#141413] dark:text-white">
                     Send Claim Enabled
                   </h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  <p className="text-xs text-[#5C5A54] dark:text-[#9A968C] mt-0.5">
                     Master kill switch for send-claim feature.
                   </p>
                 </div>
@@ -1882,7 +1882,7 @@ export default function AdminSettingsPage() {
                     }))
                   }
                   className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${
-                    settings.send_claim_enabled === "true" ? "bg-brand-600" : "bg-slate-300 dark:bg-slate-700"
+                    settings.send_claim_enabled === "true" ? "bg-brand-600" : "bg-[#DFDBD2] dark:bg-[#2E2D28]"
                   }`}
                 >
                   <span
@@ -1893,7 +1893,7 @@ export default function AdminSettingsPage() {
                 </button>
               </div>
 
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 pt-2 border-t border-[#DFDBD2] dark:border-[#2E2D28]">
                 <div className="space-y-1.5">
                   <Label>Min Claim Amount (GHS)</Label>
                   <Input
@@ -1929,13 +1929,13 @@ export default function AdminSettingsPage() {
         {/* Category 9: Wallet & Withdrawals */}
         {activeCat === "wallet" && (
           <div className="space-y-4">
-            <div className="rounded-lg border border-slate-200/80 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 space-y-4">
+            <div className="rounded-lg border border-[#DFDBD2] bg-white p-5 shadow-sm dark:border-[#2E2D28] dark:bg-[#181815] space-y-4">
               <div className="flex items-center justify-between gap-4">
                 <div>
-                  <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+                  <h3 className="text-sm font-semibold text-[#141413] dark:text-white">
                     Withdrawal Feature Enabled
                   </h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  <p className="text-xs text-[#5C5A54] dark:text-[#9A968C] mt-0.5">
                     Allow or block user withdrawals.
                   </p>
                 </div>
@@ -1950,7 +1950,7 @@ export default function AdminSettingsPage() {
                     }))
                   }
                   className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${
-                    settings.storefront_withdrawal_enabled === "true" ? "bg-brand-600" : "bg-slate-300 dark:bg-slate-700"
+                    settings.storefront_withdrawal_enabled === "true" ? "bg-brand-600" : "bg-[#DFDBD2] dark:bg-[#2E2D28]"
                   }`}
                 >
                   <span
@@ -1961,12 +1961,12 @@ export default function AdminSettingsPage() {
                 </button>
               </div>
 
-              <div className="flex items-center justify-between gap-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+              <div className="flex items-center justify-between gap-4 pt-4 border-t border-[#DFDBD2] dark:border-[#2E2D28]">
                 <div>
-                  <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+                  <h3 className="text-sm font-semibold text-[#141413] dark:text-white">
                     Auto-Approve Withdrawals
                   </h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  <p className="text-xs text-[#5C5A54] dark:text-[#9A968C] mt-0.5">
                     Auto-approve withdrawals without admin action.
                   </p>
                 </div>
@@ -1981,7 +1981,7 @@ export default function AdminSettingsPage() {
                     }))
                   }
                   className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${
-                    settings.storefront_auto_approve_withdrawal === "true" ? "bg-forest-500" : "bg-slate-300 dark:bg-slate-700"
+                    settings.storefront_auto_approve_withdrawal === "true" ? "bg-forest-500" : "bg-[#DFDBD2] dark:bg-[#2E2D28]"
                   }`}
                 >
                   <span
@@ -1992,7 +1992,7 @@ export default function AdminSettingsPage() {
                 </button>
               </div>
 
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 pt-2 border-t border-[#DFDBD2] dark:border-[#2E2D28]">
                 <div className="space-y-1.5">
                   <Label>Withdrawal Fee Percent (%)</Label>
                   <Input
@@ -2019,13 +2019,13 @@ export default function AdminSettingsPage() {
         {/* Category 10: Maintenance */}
         {activeCat === "maintenance" && (
           <div className="space-y-4">
-            <div className="rounded-lg border border-slate-200/80 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 space-y-4">
+            <div className="rounded-lg border border-[#DFDBD2] bg-white p-5 shadow-sm dark:border-[#2E2D28] dark:bg-[#181815] space-y-4">
               <div className="flex items-center justify-between gap-4">
                 <div>
-                  <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+                  <h3 className="text-sm font-semibold text-[#141413] dark:text-white">
                     Maintenance Mode
                   </h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  <p className="text-xs text-[#5C5A54] dark:text-[#9A968C] mt-0.5">
                     When ON, non-admin users accessing /dashboard/* see a maintenance page instead.
                   </p>
                 </div>
@@ -2040,7 +2040,7 @@ export default function AdminSettingsPage() {
                     }))
                   }
                   className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${
-                    settings.maintenance_mode_enabled === "true" ? "bg-red-500" : "bg-slate-300 dark:bg-slate-700"
+                    settings.maintenance_mode_enabled === "true" ? "bg-[#B3261E]" : "bg-[#DFDBD2] dark:bg-[#2E2D28]"
                   }`}
                 >
                   <span
@@ -2058,18 +2058,18 @@ export default function AdminSettingsPage() {
         {activeCat === "security" && (
           <div className="space-y-4">
             {/* Login OTP Requirement Toggle */}
-            <div className="rounded-lg border border-slate-200/80 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 space-y-4">
+            <div className="rounded-lg border border-[#DFDBD2] bg-white p-5 shadow-sm dark:border-[#2E2D28] dark:bg-[#181815] space-y-4">
               <div className="flex items-center justify-between gap-4">
                 <div>
                   <div className="flex items-center gap-2">
-                    <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+                    <h3 className="text-sm font-semibold text-[#141413] dark:text-white">
                       Require Email OTP on Login
                     </h3>
                     <span className="inline-flex items-center rounded-full bg-forest-500/10 px-2 py-0.5 text-[10px] font-medium text-forest-500 dark:bg-forest-500/10 dark:text-[#34966F]">
                       Admin Exempt
                     </span>
                   </div>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  <p className="text-xs text-[#5C5A54] dark:text-[#9A968C] mt-0.5">
                     When enabled, users must enter a 6-digit one-time verification code sent to their email to sign in. Admins log in directly without OTP.
                   </p>
                 </div>
@@ -2084,7 +2084,7 @@ export default function AdminSettingsPage() {
                     }))
                   }
                   className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${
-                    loginOtpEnabled ? "bg-forest-500" : "bg-slate-300 dark:bg-slate-700"
+                    loginOtpEnabled ? "bg-forest-500" : "bg-[#DFDBD2] dark:bg-[#2E2D28]"
                   }`}
                 >
                   <span
@@ -2096,8 +2096,8 @@ export default function AdminSettingsPage() {
               </div>
             </div>
 
-            <div className="rounded-lg border border-slate-200/80 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 space-y-4">
-              <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+            <div className="rounded-lg border border-[#DFDBD2] bg-white p-5 shadow-sm dark:border-[#2E2D28] dark:bg-[#181815] space-y-4">
+              <h3 className="text-sm font-semibold text-[#141413] dark:text-white">
                 Platform Security Rules
               </h3>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 pt-2">
@@ -2145,8 +2145,8 @@ export default function AdminSettingsPage() {
         {/* Category 12: Notifications & Contact */}
         {activeCat === "notifications" && (
           <div className="space-y-4">
-            <div className="rounded-lg border border-slate-200/80 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 space-y-4">
-              <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+            <div className="rounded-lg border border-[#DFDBD2] bg-white p-5 shadow-sm dark:border-[#2E2D28] dark:bg-[#181815] space-y-4">
+              <h3 className="text-sm font-semibold text-[#141413] dark:text-white">
                 Support & Communications
               </h3>
               <div className="space-y-1.5">
@@ -2188,13 +2188,13 @@ export default function AdminSettingsPage() {
         {/* Category 13: Reports */}
         {activeCat === "reports" && (
           <div className="space-y-4">
-            <div className="rounded-lg border border-slate-200/80 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 space-y-4">
+            <div className="rounded-lg border border-[#DFDBD2] bg-white p-5 shadow-sm dark:border-[#2E2D28] dark:bg-[#181815] space-y-4">
               <div className="flex items-center justify-between gap-4">
                 <div>
-                  <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+                  <h3 className="text-sm font-semibold text-[#141413] dark:text-white">
                     User Reports Enabled
                   </h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  <p className="text-xs text-[#5C5A54] dark:text-[#9A968C] mt-0.5">
                     Allow users to submit "not received" reports.
                   </p>
                 </div>
@@ -2209,7 +2209,7 @@ export default function AdminSettingsPage() {
                     }))
                   }
                   className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${
-                    settings.reports_enabled === "true" ? "bg-brand-600" : "bg-slate-300 dark:bg-slate-700"
+                    settings.reports_enabled === "true" ? "bg-brand-600" : "bg-[#DFDBD2] dark:bg-[#2E2D28]"
                   }`}
                 >
                   <span
@@ -2219,7 +2219,7 @@ export default function AdminSettingsPage() {
                   />
                 </button>
               </div>
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 pt-2 border-t border-slate-100 dark:border-slate-800">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 pt-2 border-t border-[#DFDBD2] dark:border-[#2E2D28]">
                 <div className="space-y-1.5">
                   <Label>Not Received Window (Hours)</Label>
                   <Input
@@ -2228,7 +2228,7 @@ export default function AdminSettingsPage() {
                     onChange={(e) => setSettings((s) => ({ ...s, report_not_received_window_hours: e.target.value }))}
                     placeholder="24"
                   />
-                  <p className="text-[11px] text-slate-400">Hours after order completes that user can report</p>
+                  <p className="text-[11px] text-[#5C5A54]">Hours after order completes that user can report</p>
                 </div>
                 <div className="space-y-1.5">
                   <Label>Max Date Range for Admin Queries (Days)</Label>

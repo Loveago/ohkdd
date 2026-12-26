@@ -155,12 +155,12 @@ export function AdminStorefrontPanel({
   }
 
   const inputCls =
-    "h-10 w-full rounded-lg border border-slate-300 px-3 text-sm text-slate-900 placeholder:text-slate-400 dark:border-slate-700 dark:bg-transparent dark:text-slate-100 dark:placeholder:text-slate-500";
+    "h-10 w-full rounded-lg border border-[#DFDBD2] px-3 text-sm text-[#141413] placeholder:text-[#5C5A54]/70 dark:border-[#2E2D28] dark:bg-transparent dark:text-[#F2EFE9] dark:placeholder:text-[#9A968C]/60";
 
   return (
     <div className="space-y-6">
       {msg && (
-        <p className={`rounded-lg px-3 py-2 text-sm ${msg.kind === "ok" ? "bg-forest-500/10 text-forest-500 dark:bg-forest-500/10 dark:text-[#34966F]" : "bg-red-50 text-red-700 dark:bg-red-500/10 dark:text-red-300"}`}>
+        <p className={`rounded-lg px-3 py-2 text-sm ${msg.kind === "ok" ? "bg-forest-500/10 text-forest-500 dark:bg-forest-500/10 dark:text-[#34966F]" : "bg-[#B3261E]/10 text-[#B3261E] dark:bg-[#B3261E]/20 dark:text-[#E05A4F]"}`}>
           {msg.text}
         </p>
       )}
@@ -169,16 +169,16 @@ export function AdminStorefrontPanel({
       <div className={`rounded-lg border p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4 transition ${
         storefrontsActive
           ? "border-forest-500/30 bg-forest-500/50 dark:border-forest-500/20 dark:bg-forest-500/5"
-          : "border-amber-300 bg-amber-50 dark:border-amber-500/30 dark:bg-amber-500/10"
+          : "border-[#B8860B]/30 bg-[#B8860B]/10 dark:border-[#E5B842]/30 dark:bg-[#B8860B]/15"
       }`}>
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <span className={`inline-block h-2.5 w-2.5 rounded-full ${storefrontsActive ? "bg-forest-500 animate-pulse" : "bg-amber-500"}`} />
-            <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+            <span className={`inline-block h-2.5 w-2.5 rounded-full ${storefrontsActive ? "bg-forest-500 animate-pulse" : "bg-[#B8860B]"}`} />
+            <h3 className="text-sm font-bold text-[#141413] dark:text-white">
               Master Storefront Status: {storefrontsActive ? "All Storefronts Active" : "All Storefronts Disabled"}
             </h3>
           </div>
-          <p className="text-xs text-slate-600 dark:text-slate-400">
+          <p className="text-xs text-[#5C5A54] dark:text-[#9A968C]">
             {storefrontsActive
               ? "All customer-facing storefronts are operational and accepting orders."
               : "All customer storefront links are currently disabled and show maintenance mode."}
@@ -188,9 +188,9 @@ export function AdminStorefrontPanel({
           type="button"
           disabled={busy || togglingMaster}
           onClick={toggleMasterStorefronts}
-          className={`rounded-xl px-4 py-2 text-xs font-bold transition shadow-sm ${
+          className={`rounded-lg px-4 py-2 text-xs font-bold transition shadow-sm ${
             storefrontsActive
-              ? "bg-amber-600 text-white hover:bg-amber-700"
+              ? "bg-[#B8860B] text-white hover:bg-[#9A6E08]"
               : "bg-forest-500 text-white hover:bg-forest-500"
           }`}
         >
@@ -200,33 +200,33 @@ export function AdminStorefrontPanel({
 
       {/* Store applications (user-submitted) */}
       <section>
-        <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-slate-500">
+        <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-[#5C5A54]">
           Store applications ({applications.filter((a) => a.status === "PENDING").length} pending)
         </h2>
         <div className="space-y-3">
           {applications.length === 0 && (
-            <p className="rounded-xl border border-dashed border-slate-300 p-6 text-center text-sm text-slate-500 dark:border-slate-700">
+            <p className="rounded-lg border border-dashed border-[#DFDBD2] p-6 text-center text-sm text-[#5C5A54] dark:border-[#2E2D28]">
               No store applications yet. Users apply from their dashboard with a store name.
             </p>
           )}
           {applications.map((a) => (
-            <div key={a.id} className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#181815]">
+            <div key={a.id} className="rounded-lg border border-[#DFDBD2] bg-white p-4 dark:border-[#2E2D28] dark:bg-[#181815]">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <p className="font-bold text-slate-900 dark:text-white">
+                  <p className="font-bold text-[#141413] dark:text-white">
                     {a.name}
-                    <span className="ml-2 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-500 dark:bg-white/10">
+                    <span className="ml-2 rounded-full bg-[#EDEAE2] px-2 py-0.5 text-xs font-semibold text-[#5C5A54] dark:bg-[#2E2D28]">
                       {a.status === "PENDING" ? "Under review" : "Rejected"}
                     </span>
                   </p>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-[#5C5A54]">
                     {a.owner} · applied {a.requestedAt}
                     {a.rejectionNote ? ` · last note: “${a.rejectionNote}”` : ""}
                   </p>
                   {(a.phone || a.whatsappGroupLink) && (
                     <div className="mt-1 flex flex-wrap items-center gap-3 text-xs">
                       {a.phone && (
-                        <span className="text-slate-600 dark:text-slate-300">
+                        <span className="text-[#5C5A54] dark:text-[#D4CFC5]">
                           <strong>Tel:</strong> {a.phone}
                         </span>
                       )}
@@ -246,7 +246,7 @@ export function AdminStorefrontPanel({
                 {a.status === "PENDING" ? (
                   <div className="flex flex-wrap items-center gap-2">
                     <div className="relative">
-                      <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs text-slate-400">/store/</span>
+                      <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs text-[#5C5A54]">/store/</span>
                       <input
                         value={approveSlugs[a.id] ?? a.slug}
                         onChange={(e) =>
@@ -267,18 +267,18 @@ export function AdminStorefrontPanel({
                       value={notes[a.id] ?? ""}
                       onChange={(e) => setNotes((n) => ({ ...n, [a.id]: e.target.value }))}
                       placeholder="Reason (optional)"
-                      className="h-9 w-40 rounded-lg border border-slate-300 px-3 text-xs text-slate-900 placeholder:text-slate-400 dark:border-slate-700 dark:bg-transparent dark:text-slate-100 dark:placeholder:text-slate-500"
+                      className="h-9 w-40 rounded-lg border border-[#DFDBD2] px-3 text-xs text-[#141413] placeholder:text-[#5C5A54]/70 dark:border-[#2E2D28] dark:bg-transparent dark:text-[#F2EFE9] dark:placeholder:text-[#9A968C]/60"
                     />
                     <button
                       onClick={() => call("/api/admin/storefronts", { userId: a.userId, action: "REJECT", note: notes[a.id] ?? "" }, "Application rejected.")}
                       disabled={busy}
-                      className="h-9 rounded-lg bg-red-600 px-3 text-xs font-semibold text-white hover:bg-red-500 disabled:opacity-50"
+                      className="h-9 rounded-lg bg-[#B3261E] px-3 text-xs font-semibold text-white hover:bg-[#B3261E] disabled:opacity-50"
                     >
                       Reject
                     </button>
                   </div>
                 ) : (
-                  <span className="text-xs text-slate-400">The user can re-apply from their dashboard.</span>
+                  <span className="text-xs text-[#5C5A54]">The user can re-apply from their dashboard.</span>
                 )}
               </div>
             </div>
@@ -287,8 +287,8 @@ export function AdminStorefrontPanel({
       </section>
 
       {/* Enable form */}
-      <form onSubmit={enable} className="flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#181815]">
-        <h2 className="text-sm font-bold uppercase tracking-wide text-slate-500">Enable storefront</h2>
+      <form onSubmit={enable} className="flex flex-wrap items-center gap-3 rounded-lg border border-[#DFDBD2] bg-white p-4 dark:border-[#2E2D28] dark:bg-[#181815]">
+        <h2 className="text-sm font-bold uppercase tracking-wide text-[#5C5A54]">Enable storefront</h2>
         <select value={userId} onChange={(e) => setUserId(e.target.value)} className={`${inputCls} max-w-xs dark:bg-[#181815]`} required>
           {candidates.length === 0 && <option value="">No eligible users</option>}
           {candidates.map((c) => (
@@ -296,7 +296,7 @@ export function AdminStorefrontPanel({
           ))}
         </select>
         <div className="relative flex-1 min-w-56">
-          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-slate-400">/store/</span>
+          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-[#5C5A54]">/store/</span>
           <input
             value={slug}
             onChange={(e) => setSlug(e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "-"))}
@@ -312,9 +312,9 @@ export function AdminStorefrontPanel({
       </form>
 
       {/* Storefront list */}
-      <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-[#181815]">
+      <div className="overflow-x-auto rounded-lg border border-[#DFDBD2] bg-white dark:border-[#2E2D28] dark:bg-[#181815]">
         <table className="w-full text-left text-sm">
-          <thead className="bg-slate-50 text-xs uppercase text-slate-500 dark:bg-white/5">
+          <thead className="bg-[#F6F4EF] text-xs uppercase text-[#5C5A54] dark:bg-[#22221E]">
             <tr>
               <th className="px-4 py-2">Owner</th>
               <th className="px-4 py-2">Store</th>
@@ -324,10 +324,10 @@ export function AdminStorefrontPanel({
           </thead>
           <tbody>
             {storefronts.length === 0 && (
-              <tr><td colSpan={4} className="px-4 py-6 text-center text-slate-500">No storefronts yet</td></tr>
+              <tr><td colSpan={4} className="px-4 py-6 text-center text-[#5C5A54]">No storefronts yet</td></tr>
             )}
             {storefronts.map((s) => (
-              <tr key={s.id} className="border-t border-slate-100 dark:border-slate-800">
+              <tr key={s.id} className="border-t border-[#DFDBD2] dark:border-[#2E2D28]">
                 <td className="px-4 py-2">{s.owner}</td>
                 <td className="px-4 py-2">
                   <a
@@ -338,15 +338,15 @@ export function AdminStorefrontPanel({
                   >
                     {storefrontDomain}/{s.slug}
                   </a>
-                  <span className="ml-2 text-slate-400">{s.name}</span>
+                  <span className="ml-2 text-[#5C5A54]">{s.name}</span>
                 </td>
                 <td className="px-4 py-2">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${s.status === "ENABLED" ? "bg-forest-500/10 text-forest-500 dark:bg-forest-500/15 dark:text-[#34966F]" : s.status === "SUSPENDED" ? "bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300" : s.status === "PENDING" ? "bg-brand-100 text-brand-700 dark:bg-brand-500/15 dark:text-brand-300" : s.status === "REJECTED" ? "bg-red-100 text-red-700 dark:bg-red-500/15 dark:text-red-300" : "bg-slate-100 text-slate-500 dark:bg-white/10"}`}>
+                    <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${s.status === "ENABLED" ? "bg-forest-500/10 text-forest-500 dark:bg-forest-500/15 dark:text-[#34966F]" : s.status === "SUSPENDED" ? "bg-[#B8860B]/10 text-[#7A5900] dark:bg-[#B8860B]/15 dark:text-[#E5B842]" : s.status === "PENDING" ? "bg-brand-100 text-brand-700 dark:bg-brand-500/15 dark:text-brand-300" : s.status === "REJECTED" ? "bg-[#B3261E]/10 text-[#B3261E] dark:bg-[#B3261E]/20 dark:text-[#E05A4F]" : "bg-[#EDEAE2] text-[#5C5A54] dark:bg-[#2E2D28]"}`}>
                       {s.status}
                     </span>
                     {s.status === "ENABLED" && s.isActive === false && (
-                      <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-medium text-amber-800 dark:bg-amber-500/15 dark:text-amber-300">
+                      <span className="rounded-full bg-[#B8860B]/10 px-2 py-0.5 text-[11px] font-medium text-[#7A5900] dark:bg-[#B8860B]/15 dark:text-[#E5B842]">
                         Paused by user
                       </span>
                     )}
@@ -354,7 +354,7 @@ export function AdminStorefrontPanel({
                 </td>
                 <td className="px-4 py-2">
                   {s.status === "ENABLED" ? (
-                    <button onClick={() => setStatus(s, "SUSPEND")} disabled={busy} className="rounded-lg bg-amber-500 px-3 py-1 text-xs font-semibold text-white hover:bg-amber-400 disabled:opacity-50">
+                    <button onClick={() => setStatus(s, "SUSPEND")} disabled={busy} className="rounded-lg bg-[#B8860B] px-3 py-1 text-xs font-semibold text-white hover:bg-[#B8860B] disabled:opacity-50">
                       Suspend
                     </button>
                   ) : s.status === "SUSPENDED" ? (
@@ -369,7 +369,7 @@ export function AdminStorefrontPanel({
                       <button
                         onClick={() => setStatus(s, "REVOKE")}
                         disabled={busy}
-                        className="rounded-lg bg-red-600 px-3 py-1 text-xs font-semibold text-white hover:bg-red-500 disabled:opacity-50"
+                        className="rounded-lg bg-[#B3261E] px-3 py-1 text-xs font-semibold text-white hover:bg-[#B3261E] disabled:opacity-50"
                       >
                         Revoke
                       </button>
@@ -383,7 +383,7 @@ export function AdminStorefrontPanel({
                       Re-enable
                     </button>
                   ) : (
-                    <span className="text-xs text-slate-400">—</span>
+                    <span className="text-xs text-[#5C5A54]">—</span>
                   )}
                 </td>
               </tr>
@@ -395,33 +395,33 @@ export function AdminStorefrontPanel({
       {/* Pending withdrawals */}
       <section>
         <div className="mb-2 flex items-center justify-between">
-          <h2 className="text-sm font-bold uppercase tracking-wide text-slate-500">Pending withdrawals ({pendingWithdrawals.length})</h2>
+          <h2 className="text-sm font-bold uppercase tracking-wide text-[#5C5A54]">Pending withdrawals ({pendingWithdrawals.length})</h2>
           <a href="/admin/storefronts/withdrawals" className="text-xs font-semibold text-brand-600 hover:underline dark:text-brand-400">
             Open Dedicated Withdrawals Page →
           </a>
         </div>
         <div className="space-y-3">
           {pendingWithdrawals.length === 0 && (
-            <p className="rounded-xl border border-dashed border-slate-300 p-6 text-center text-sm text-slate-500 dark:border-slate-700">No withdrawal requests awaiting review.</p>
+            <p className="rounded-lg border border-dashed border-[#DFDBD2] p-6 text-center text-sm text-[#5C5A54] dark:border-[#2E2D28]">No withdrawal requests awaiting review.</p>
           )}
           {pendingWithdrawals.map((w) => (
-            <div key={w.id} className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#181815]">
+            <div key={w.id} className="rounded-lg border border-[#DFDBD2] bg-white p-4 dark:border-[#2E2D28] dark:bg-[#181815]">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <p className="font-bold text-slate-900 dark:text-white">GHS {w.amount.toFixed(2)} · {w.network} {w.momoNumber}</p>
-                  <p className="text-xs text-slate-500">{w.owner} · {w.accountName} · Ref {w.reference}</p>
+                  <p className="font-bold text-[#141413] dark:text-white">GHS {w.amount.toFixed(2)} · {w.network} {w.momoNumber}</p>
+                  <p className="text-xs text-[#5C5A54]">{w.owner} · {w.accountName} · Ref {w.reference}</p>
                 </div>
                 <div className="flex items-center gap-2">
                   <input
                     value={notes[w.id] ?? ""}
                     onChange={(e) => setNotes((n) => ({ ...n, [w.id]: e.target.value }))}
                     placeholder="Note (optional)"
-                    className="h-9 w-44 rounded-lg border border-slate-300 px-3 text-xs text-slate-900 placeholder:text-slate-400 dark:border-slate-700 dark:bg-transparent dark:text-slate-100 dark:placeholder:text-slate-500"
+                    className="h-9 w-44 rounded-lg border border-[#DFDBD2] px-3 text-xs text-[#141413] placeholder:text-[#5C5A54]/70 dark:border-[#2E2D28] dark:bg-transparent dark:text-[#F2EFE9] dark:placeholder:text-[#9A968C]/60"
                   />
                   <button onClick={() => reviewWithdrawal(w.id, "APPROVE")} disabled={busy} className="h-9 rounded-lg bg-forest-500 px-3 text-xs font-semibold text-white hover:bg-forest-500 disabled:opacity-50">
                     Approve &amp; pay
                   </button>
-                  <button onClick={() => reviewWithdrawal(w.id, "REJECT")} disabled={busy} className="h-9 rounded-lg bg-red-600 px-3 text-xs font-semibold text-white hover:bg-red-500 disabled:opacity-50">
+                  <button onClick={() => reviewWithdrawal(w.id, "REJECT")} disabled={busy} className="h-9 rounded-lg bg-[#B3261E] px-3 text-xs font-semibold text-white hover:bg-[#B3261E] disabled:opacity-50">
                     Reject
                   </button>
                 </div>

@@ -56,11 +56,11 @@ export function QuickExportPanel({ onChanged }: { onChanged?: () => void | Promi
       <div className="rounded-lg border border-brand-200 bg-brand-50/60 p-4 dark:border-brand-500/20 dark:bg-brand-500/5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 className="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-slate-50">
+            <h3 className="flex items-center gap-2 text-sm font-semibold text-[#141413] dark:text-[#F2EFE9]">
               <Layers className="h-4 w-4 text-brand-600" />
               Quick export — whole pending queue
             </h3>
-            <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+            <p className="mt-0.5 text-xs text-[#5C5A54] dark:text-[#9A968C]">
               Every user&apos;s pending orders in one file per network (networks can&apos;t be mixed in a dispatch file).
             </p>
           </div>
@@ -79,11 +79,11 @@ export function QuickExportPanel({ onChanged }: { onChanged?: () => void | Promi
               return (
                 <div
                   key={network}
-                  className="flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2.5 dark:border-white/10 dark:bg-slate-900"
+                  className="flex items-center justify-between gap-2 rounded-lg border border-[#DFDBD2] bg-white px-3 py-2.5 dark:border-[#2E2D28] dark:bg-[#181815]"
                 >
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold text-slate-700 dark:text-slate-200">{label}</p>
-                    <p className="truncate text-xs text-slate-400">
+                    <p className="text-xs font-semibold text-[#141413] dark:text-[#F2EFE9]">{label}</p>
+                    <p className="truncate text-xs text-[#5C5A54]">
                       {pending} pending · {stat?.pendingGb ?? 0} GB · {formatGHS(stat?.pendingAmount ?? 0)}
                     </p>
                   </div>

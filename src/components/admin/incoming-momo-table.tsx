@@ -46,10 +46,10 @@ function momoStatusBadge(status: string) {
   const styles: Record<string, string> = {
     AVAILABLE: "bg-forest-500/10 text-forest-500 border-forest-500/30 dark:bg-forest-500/10 dark:text-[#34966F] dark:border-forest-500/20",
     CLAIMED: "bg-brand-50 text-brand-700 border-brand-200 dark:bg-brand-500/10 dark:text-brand-400 dark:border-brand-500/20",
-    UNMATCHED: "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-500/10 dark:text-amber-400 dark:border-amber-500/20",
+    UNMATCHED: "bg-[#B8860B]/10 text-[#7A5900] border-[#B8860B]/30 dark:bg-[#B8860B]/15 dark:text-[#E5B842] dark:border-[#E5B842]/30",
     DUPLICATE: "bg-brand-50 text-brand-700 border-brand-200 dark:bg-brand-500/10 dark:text-brand-400 dark:border-brand-500/20",
-    REJECTED: "bg-red-50 text-red-700 border-red-200 dark:bg-red-500/10 dark:text-red-400 dark:border-red-500/20",
-    EXPIRED: "bg-slate-100 text-slate-600 border-slate-200 dark:bg-slate-800 dark:text-slate-400 dark:border-slate-700",
+    REJECTED: "bg-[#B3261E]/10 text-[#B3261E] border-[#B3261E]/30 dark:bg-[#B3261E]/20 dark:text-[#E05A4F] dark:border-[#E05A4F]/30",
+    EXPIRED: "bg-[#EDEAE2] text-[#5C5A54] border-[#DFDBD2] dark:bg-[#22221E] dark:text-[#9A968C] dark:border-[#2E2D28]",
   };
 
   return (
@@ -166,7 +166,7 @@ export function IncomingMomoTable() {
       </div>
 
       {/* Table */}
-      <div className="overflow-hidden rounded-lg border border-slate-200/80 bg-white shadow-sm dark:border-white/5 dark:bg-[#181815]">
+      <div className="overflow-hidden rounded-lg border border-[#DFDBD2] bg-white shadow-sm dark:border-[#2E2D28] dark:bg-[#181815]">
         {loading ? (
           <div className="flex justify-center py-12">
             <Spinner className="h-6 w-6 text-brand-600" />
@@ -180,7 +180,7 @@ export function IncomingMomoTable() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-slate-100 bg-slate-50/50 text-xs text-slate-500 dark:border-white/5 dark:bg-white/[0.02]">
+              <thead className="border-b border-[#DFDBD2] bg-[#F6F4EF] text-xs text-[#5C5A54] dark:border-[#2E2D28] dark:bg-white/[0.02]">
                 <tr>
                   <th className="px-4 py-3 font-semibold">Transaction ID</th>
                   <th className="px-4 py-3 font-semibold">Network</th>
@@ -192,24 +192,24 @@ export function IncomingMomoTable() {
                   <th className="px-4 py-3 text-right font-semibold">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-white/5">
+              <tbody className="divide-y divide-[#DFDBD2] dark:divide-[#2E2D28]">
                 {data.map((row) => {
                   const claim = row.claims?.[0];
                   return (
-                    <tr key={row.id} className="hover:bg-slate-50/80 dark:hover:bg-white/[0.02]">
-                      <td className="px-4 py-3 font-mono font-bold text-slate-900 dark:text-white">
+                    <tr key={row.id} className="hover:bg-[#F6F4EF] dark:hover:bg-white/[0.02]">
+                      <td className="px-4 py-3 font-mono font-bold text-[#141413] dark:text-white">
                         {row.transactionReference}
                       </td>
-                      <td className="px-4 py-3 font-semibold text-slate-700 dark:text-slate-200">
+                      <td className="px-4 py-3 font-semibold text-[#141413] dark:text-[#F2EFE9]">
                         {row.network}
                       </td>
                       <td className="px-4 py-3 font-bold text-forest-500 dark:text-[#34966F]">
                         {formatGHS(row.amount)}
                       </td>
-                      <td className="px-4 py-3 font-mono text-xs text-slate-600 dark:text-slate-300">
+                      <td className="px-4 py-3 font-mono text-xs text-[#5C5A54] dark:text-[#D4CFC5]">
                         {row.senderPhone ?? "—"}
                       </td>
-                      <td className="px-4 py-3 text-xs text-slate-500 dark:text-slate-400">
+                      <td className="px-4 py-3 text-xs text-[#5C5A54] dark:text-[#9A968C]">
                         {formatDateTime(row.createdAt)}
                       </td>
                       <td className="px-4 py-3">
@@ -218,11 +218,11 @@ export function IncomingMomoTable() {
                       <td className="px-4 py-3 text-xs">
                         {claim ? (
                           <div>
-                            <p className="font-semibold text-slate-800 dark:text-slate-200">{claim.user.name}</p>
-                            <p className="text-[11px] text-slate-400">{claim.user.email}</p>
+                            <p className="font-semibold text-[#141413] dark:text-[#F2EFE9]">{claim.user.name}</p>
+                            <p className="text-[11px] text-[#5C5A54]">{claim.user.email}</p>
                           </div>
                         ) : (
-                          <span className="text-slate-400">—</span>
+                          <span className="text-[#5C5A54]">—</span>
                         )}
                       </td>
                       <td className="px-4 py-3 text-right">
@@ -244,8 +244,8 @@ export function IncomingMomoTable() {
         )}
 
         {pages > 1 && (
-          <div className="flex items-center justify-between border-t border-slate-100 px-4 py-3 text-xs dark:border-white/5">
-            <span className="text-slate-500">
+          <div className="flex items-center justify-between border-t border-[#DFDBD2] px-4 py-3 text-xs dark:border-[#2E2D28]">
+            <span className="text-[#5C5A54]">
               Page {page} of {pages} ({total} transactions)
             </span>
             <div className="flex gap-2">
@@ -283,14 +283,14 @@ export function IncomingMomoTable() {
             </div>
           ) : (
             <div className="space-y-4 text-sm max-h-[75vh] overflow-y-auto pr-1">
-              <div className="flex items-center justify-between rounded-xl border border-slate-100 bg-slate-50 p-3 dark:border-white/5 dark:bg-white/5">
+              <div className="flex items-center justify-between rounded-lg border border-[#DFDBD2] bg-[#F6F4EF] p-3 dark:border-[#2E2D28] dark:bg-[#22221E]">
                 <div>
-                  <span className="text-xs text-slate-500">Status</span>
+                  <span className="text-xs text-[#5C5A54]">Status</span>
                   <div className="mt-1">{momoStatusBadge(detailTx.status)}</div>
                 </div>
                 <div className="text-right">
-                  <span className="text-xs text-slate-500">Amount</span>
-                  <p className="text-lg font-bold text-slate-900 dark:text-white">
+                  <span className="text-xs text-[#5C5A54]">Amount</span>
+                  <p className="text-lg font-bold text-[#141413] dark:text-white">
                     {formatGHS(detailTx.amount)}
                   </p>
                 </div>
@@ -298,8 +298,8 @@ export function IncomingMomoTable() {
 
               {/* Raw SMS Display (Admin only) */}
               <div>
-                <Label className="text-xs text-slate-500">Raw SMS Message</Label>
-                <div className="mt-1 rounded-xl border border-slate-200 bg-slate-50 p-3 font-mono text-xs text-slate-800 dark:border-white/10 dark:bg-black/30 dark:text-slate-200 select-all">
+                <Label className="text-xs text-[#5C5A54]">Raw SMS Message</Label>
+                <div className="mt-1 rounded-lg border border-[#DFDBD2] bg-[#F6F4EF] p-3 font-mono text-xs text-[#141413] dark:border-[#2E2D28] dark:bg-black/30 dark:text-[#F2EFE9] select-all">
                   {detailTx.rawSms}
                 </div>
               </div>
@@ -307,56 +307,56 @@ export function IncomingMomoTable() {
               {/* Parsed Fields */}
               {detailTx.parsedData && (
                 <div>
-                  <Label className="text-xs text-slate-500">Parsed Fields</Label>
-                  <pre className="mt-1 rounded-xl border border-slate-200 bg-slate-50 p-3 font-mono text-[11px] text-slate-700 dark:border-white/10 dark:bg-black/30 dark:text-slate-300 overflow-x-auto">
+                  <Label className="text-xs text-[#5C5A54]">Parsed Fields</Label>
+                  <pre className="mt-1 rounded-lg border border-[#DFDBD2] bg-[#F6F4EF] p-3 font-mono text-[11px] text-[#141413] dark:border-[#2E2D28] dark:bg-black/30 dark:text-[#D4CFC5] overflow-x-auto">
                     {JSON.stringify(JSON.parse(detailTx.parsedData), null, 2)}
                   </pre>
                 </div>
               )}
 
               {/* Metadata */}
-              <dl className="divide-y divide-slate-100 text-xs dark:divide-white/5">
+              <dl className="divide-y divide-[#DFDBD2] text-xs dark:divide-[#2E2D28]">
                 <div className="flex justify-between py-2">
-                  <dt className="text-slate-500">Transaction ID</dt>
-                  <dd className="font-mono font-bold text-slate-900 dark:text-white">
+                  <dt className="text-[#5C5A54]">Transaction ID</dt>
+                  <dd className="font-mono font-bold text-[#141413] dark:text-white">
                     {detailTx.transactionReference}
                   </dd>
                 </div>
                 <div className="flex justify-between py-2">
-                  <dt className="text-slate-500">Network</dt>
-                  <dd className="font-semibold text-slate-800 dark:text-slate-200">
+                  <dt className="text-[#5C5A54]">Network</dt>
+                  <dd className="font-semibold text-[#141413] dark:text-[#F2EFE9]">
                     {detailTx.network}
                   </dd>
                 </div>
                 <div className="flex justify-between py-2">
-                  <dt className="text-slate-500">Sender Phone</dt>
-                  <dd className="font-mono text-slate-800 dark:text-slate-200">
+                  <dt className="text-[#5C5A54]">Sender Phone</dt>
+                  <dd className="font-mono text-[#141413] dark:text-[#F2EFE9]">
                     {detailTx.senderPhone ?? "N/A"}
                   </dd>
                 </div>
                 <div className="flex justify-between py-2">
-                  <dt className="text-slate-500">Received Date</dt>
-                  <dd className="text-slate-700 dark:text-slate-300">
+                  <dt className="text-[#5C5A54]">Received Date</dt>
+                  <dd className="text-[#141413] dark:text-[#D4CFC5]">
                     {formatDateTime(detailTx.createdAt)}
                   </dd>
                 </div>
                 <div className="flex justify-between py-2">
-                  <dt className="text-slate-500">Source</dt>
-                  <dd className="text-slate-700 dark:text-slate-300">{detailTx.source}</dd>
+                  <dt className="text-[#5C5A54]">Source</dt>
+                  <dd className="text-[#141413] dark:text-[#D4CFC5]">{detailTx.source}</dd>
                 </div>
               </dl>
 
               {/* Claim Information */}
               {detailTx.claims && detailTx.claims.length > 0 && (
-                <div className="rounded-xl border border-brand-200 bg-brand-50/50 p-3 text-xs dark:border-brand-500/20 dark:bg-brand-500/10">
+                <div className="rounded-lg border border-brand-200 bg-brand-50/50 p-3 text-xs dark:border-brand-500/20 dark:bg-brand-500/10">
                   <h5 className="font-bold text-brand-900 dark:text-brand-300">Claim History</h5>
                   {detailTx.claims.map((claim) => (
                     <div key={claim.id} className="mt-2 flex justify-between items-center">
                       <div>
-                        <p className="font-semibold text-slate-900 dark:text-white">
+                        <p className="font-semibold text-[#141413] dark:text-white">
                           {claim.user.name} ({claim.user.email})
                         </p>
-                        <p className="text-[11px] text-slate-500">Claimed: {formatDateTime(claim.createdAt)}</p>
+                        <p className="text-[11px] text-[#5C5A54]">Claimed: {formatDateTime(claim.createdAt)}</p>
                       </div>
                       <span className="rounded bg-forest-500/10 px-2 py-0.5 font-bold text-forest-500 dark:bg-forest-500/50 dark:text-[#34966F]">
                         {claim.status}
@@ -369,20 +369,20 @@ export function IncomingMomoTable() {
               {/* Audit Trail */}
               {auditLogs.length > 0 && (
                 <div>
-                  <h5 className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">
+                  <h5 className="text-xs font-bold text-[#5C5A54] uppercase tracking-wider mb-2">
                     Audit Trail
                   </h5>
                   <div className="space-y-1.5 max-h-40 overflow-y-auto">
                     {auditLogs.map((log) => (
                       <div
                         key={log.id}
-                        className="rounded-lg bg-slate-50 p-2 text-[11px] text-slate-600 dark:bg-white/5 dark:text-slate-400"
+                        className="rounded-lg bg-[#F6F4EF] p-2 text-[11px] text-[#5C5A54] dark:bg-[#22221E] dark:text-[#9A968C]"
                       >
-                        <div className="flex justify-between font-semibold text-slate-800 dark:text-slate-200">
+                        <div className="flex justify-between font-semibold text-[#141413] dark:text-[#F2EFE9]">
                           <span>{log.action}</span>
                           <span>{formatDateTime(log.createdAt)}</span>
                         </div>
-                        <p className="text-[10px] text-slate-500 truncate">Actor: {log.actorLabel}</p>
+                        <p className="text-[10px] text-[#5C5A54] truncate">Actor: {log.actorLabel}</p>
                       </div>
                     ))}
                   </div>
