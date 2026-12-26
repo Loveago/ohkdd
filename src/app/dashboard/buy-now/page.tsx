@@ -72,6 +72,7 @@ export default function BuyNowPage() {
   const [packages, setPackages] = useState<DataPackage[]>([]);
   const [loading, setLoading] = useState(true);
   const [submissionEnabled, setSubmissionEnabled] = useState(true);
+  const [networkAvailability, setNetworkAvailability] = useState<Record<string, boolean>>({});
 
   const [activeNetwork, setActiveNetwork] = useState<Network>("MTN");
   const [filterTab, setFilterTab] = useState<"all" | "popular" | "light" | "heavy">("all");
@@ -98,6 +99,9 @@ export default function BuyNowPage() {
         const data = await res.json();
         setPackages(data.packages || []);
         if (data.submissionEnabled === false) setSubmissionEnabled(false);
+        if (data.networkAvailability && typeof data.networkAvailability === "object") {
+          setNetworkAvailability(data.networkAvailability);
+        }
       }
     } catch {
       toast("Failed to load bundle catalog", "error");
@@ -154,8 +158,10 @@ export default function BuyNowPage() {
     return list.sort((a, b) => a.gbAmount - b.gbAmount);
   }, [carrierPackages, filterTab]);
 
+  const activeNetworkEnabled = networkAvailability[activeNetwork] !== false;
+
   const openCheckout = (pkg: DataPackage) => {
-    if (!submissionEnabled) return;
+    if (!submissionEnabled || !activeNetworkEnabled) return;
     setSelectedPkg(pkg);
     setFormError(null);
     setModalOpen(true);
@@ -319,23 +325,36 @@ export default function BuyNowPage() {
       <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar sm:pb-0">
         {networkTabs.map((c) => {
           const active = activeNetwork === c.id;
+          const isNetOn = networkAvailability[c.id] !== false;
           return (
             <button
               key={c.id}
               type="button"
               onClick={() => setActiveNetwork(c.id)}
               className={cn(
-                "shrink-0 cursor-pointer whitespace-nowrap rounded-md border px-3.5 py-2 font-mono text-[11px] font-semibold uppercase tracking-wider transition-colors",
+                "inline-flex items-center gap-1.5 shrink-0 cursor-pointer whitespace-nowrap rounded-md border px-3.5 py-2 font-mono text-[11px] font-semibold uppercase tracking-wider transition-colors",
                 active
                   ? "border-[#141413] bg-[#141413] text-[#F2EFE9] dark:border-[#E2603C] dark:bg-[#E2603C] dark:text-white"
                   : "border-[#DFDBD2] bg-[#FFFFFF] text-[#5C5A54] hover:bg-[#EDEAE2] hover:text-[#141413] dark:border-[#2E2D28] dark:bg-[#181815] dark:text-[#9A968C] dark:hover:bg-[#22221E] dark:hover:text-[#F2EFE9]"
               )}
             >
-              {c.label}
+              <span>{c.label}</span>
+              {!isNetOn && (
+                <span className="rounded-sm bg-[#B3261E] px-1 py-0.5 font-mono text-[8px] font-bold text-white">
+                  OFF
+                </span>
+              )}
             </button>
           );
         })}
       </div>
+
+      {!activeNetworkEnabled && (
+        <div className="flex items-center gap-3 rounded-md border border-[#B3261E]/30 bg-[#B3261E]/10 px-4 py-3 text-xs font-medium text-[#B3261E] dark:text-[#E05A4F]">
+          <WifiOff className="h-4 w-4 shrink-0" strokeWidth={1.75} />
+          <span>{getCarrierLabel(activeNetwork)} orders are currently turned off by administrator.</span>
+        </div>
+      )}
 
       {/* Size Filter Pills */}
       <div className="flex flex-col gap-3 border-b border-[#DFDBD2] pb-4 dark:border-[#2E2D28] sm:flex-row sm:items-center sm:justify-between">
@@ -425,7 +444,7 @@ export default function BuyNowPage() {
                 }}
                 className={cn(
                   "group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-md border bg-[#FFFFFF] transition-colors hover:border-[#C84B2A] hover:bg-[#EDEAE2]/30 active:translate-y-px dark:bg-[#181815] dark:hover:border-[#E2603C] dark:hover:bg-[#22221E]",
-                  !submissionEnabled && "opacity-50 cursor-not-allowed",
+                  (!submissionEnabled || !activeNetworkEnabled) && "opacity-50 cursor-not-allowed",
                   isPopular
                     ? "border-[#C84B2A]/50 border-t-2 border-t-[#C84B2A] dark:border-[#E2603C]/50 dark:border-t-[#E2603C]"
                     : "border-[#DFDBD2] dark:border-[#2E2D28]"

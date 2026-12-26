@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/auth";
 import { sendOrdersSchema } from "@/lib/validation";
-import { createOrder, getOrderAvailabilityStatus, resolveUserWholesalePrice } from "@/lib/orders";
+import { createOrder, getNetworkAvailabilityMap, getOrderAvailabilityStatus, resolveUserWholesalePrice } from "@/lib/orders";
 import { distributeAffiliateCommissions } from "@/lib/affiliate";
 import {
   validateMtnOrderRecipient,
@@ -48,6 +48,17 @@ export async function POST(request: NextRequest) {
 
     if (deduplicatedOrders.length === 0) {
       return apiError(400, "No valid orders provided.");
+    }
+
+    const networkAvailability = await getNetworkAvailabilityMap();
+    for (const o of deduplicatedOrders) {
+      const netKey = o.network.toUpperCase();
+      if (networkAvailability[netKey] === false) {
+        return apiError(
+          503,
+          `${netKey === "AIRTELTIGO_BIGTIME" ? "AT Big Time" : netKey === "AIRTELTIGO" ? "AT iShare" : netKey} orders are currently turned off by administrator.`
+        );
+      }
     }
 
     const maxOrdersSetting = await prisma.systemSetting.findUnique({

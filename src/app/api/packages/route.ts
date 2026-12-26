@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/auth";
 import { handleRouteError, apiError } from "@/lib/api-helpers";
-import { getSetting, resolveUserWholesalePrice } from "@/lib/orders";
+import { getNetworkAvailabilityMap, getSetting, resolveUserWholesalePrice } from "@/lib/orders";
 
 export async function GET(request: NextRequest) {
   try {
@@ -30,12 +30,20 @@ export async function GET(request: NextRequest) {
       })
     );
 
-    const killSwitch = await prisma.systemSetting.findUnique({
-      where: { key: "number_submission_page_enabled" },
-    });
+    const [killSwitch, networkAvailability] = await Promise.all([
+      prisma.systemSetting.findUnique({
+        where: { key: "number_submission_page_enabled" },
+      }),
+      getNetworkAvailabilityMap(),
+    ]);
     const submissionEnabled = killSwitch?.value !== "false";
 
-    return NextResponse.json({ packages: data, submissionEnabled, userBalance: user.balance });
+    return NextResponse.json({
+      packages: data,
+      submissionEnabled,
+      networkAvailability,
+      userBalance: user.balance,
+    });
   } catch (err) {
     return handleRouteError(err);
   }

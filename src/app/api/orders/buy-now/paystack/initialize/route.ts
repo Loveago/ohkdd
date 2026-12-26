@@ -5,7 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { requireUser, getClientIp } from "@/lib/auth";
 import { recordAudit } from "@/lib/audit";
 import { handleRouteError, apiError, getRequestOrigin } from "@/lib/api-helpers";
-import { getOrderAvailabilityStatus, resolveUserWholesalePrice } from "@/lib/orders";
+import { getOrderAvailabilityStatus, isNetworkEnabled, resolveUserWholesalePrice } from "@/lib/orders";
 import {
   isPaystackConfigured,
   initializeTransaction,
@@ -56,6 +56,16 @@ export async function POST(request: NextRequest) {
     });
     if (!pkg || !pkg.active) {
       return apiError(400, "The selected data bundle is currently unavailable.");
+    }
+
+    if (!(await isNetworkEnabled(pkg.network))) {
+      const label =
+        pkg.network === "AIRTELTIGO_BIGTIME"
+          ? "AT Big Time"
+          : pkg.network === "AIRTELTIGO"
+          ? "AT iShare"
+          : pkg.network;
+      return apiError(503, `${label} orders are currently turned off by administrator.`);
     }
 
     // Check active in-flight order for the same phone number

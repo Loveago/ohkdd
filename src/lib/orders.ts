@@ -85,6 +85,33 @@ export async function isManualOrderProcessingHalted(): Promise<boolean> {
   return (await getSetting("order_processing_halted", "false")) === "true";
 }
 
+export const NETWORK_SETTING_KEYS: Record<string, string> = {
+  MTN: "network_enabled_MTN",
+  TELECEL: "network_enabled_TELECEL",
+  AIRTELTIGO: "network_enabled_AIRTELTIGO",
+  AIRTELTIGO_BIGTIME: "network_enabled_AIRTELTIGO_BIGTIME",
+};
+
+export async function getNetworkAvailabilityMap(): Promise<Record<string, boolean>> {
+  const keys = Object.values(NETWORK_SETTING_KEYS);
+  const rows = await prisma.systemSetting.findMany({
+    where: { key: { in: keys } },
+    select: { key: true, value: true },
+  });
+  const rowMap = new Map(rows.map((r) => [r.key, r.value]));
+  const result: Record<string, boolean> = {};
+  for (const [network, settingKey] of Object.entries(NETWORK_SETTING_KEYS)) {
+    result[network] = rowMap.get(settingKey) !== "false";
+  }
+  return result;
+}
+
+export async function isNetworkEnabled(network: string): Promise<boolean> {
+  const key = NETWORK_SETTING_KEYS[network.toUpperCase()];
+  if (!key) return true;
+  return (await getSetting(key, "true")) !== "false";
+}
+
 export async function getOrderAvailabilityStatus(now: Date = new Date()): Promise<OrderAvailabilityStatus> {
   const [manualHalted, schedule] = await Promise.all([
     isManualOrderProcessingHalted(),

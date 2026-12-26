@@ -347,6 +347,84 @@ export default function AdminSettingsPage() {
               </p>
             </div>
 
+            {/* Per-Network Order & Submission Switches */}
+            <div className="rounded-lg border border-[#DFDBD2] bg-white p-5 shadow-xs dark:border-[#2E2D28] dark:bg-[#181815]">
+              <div className="mb-4">
+                <h3 className="text-sm font-semibold text-[#141413] dark:text-[#F2EFE9]">
+                  Per-Network Order &amp; Submission Switches
+                </h3>
+                <p className="text-xs text-[#5C5A54] dark:text-[#9A968C] mt-0.5">
+                  Turn off individual carrier networks without pausing the whole platform. Affects Buy Now Paystack checkout and Bulk/API order submissions.
+                </p>
+              </div>
+              <div className="divide-y divide-[#DFDBD2] rounded-md border border-[#DFDBD2] dark:divide-[#2E2D28] dark:border-[#2E2D28]">
+                {(
+                  [
+                    { key: "network_enabled_MTN", label: "MTN Ghana", code: "MTN-GH" },
+                    { key: "network_enabled_TELECEL", label: "Telecel", code: "TLC-GH" },
+                    { key: "network_enabled_AIRTELTIGO", label: "AT iShare", code: "AT-ISH" },
+                    { key: "network_enabled_AIRTELTIGO_BIGTIME", label: "AT Big Time", code: "AT-BIG" },
+                  ] as const
+                ).map((net) => {
+                  const enabled = settings[net.key] !== "false";
+                  return (
+                    <div
+                      key={net.key}
+                      className="flex items-center justify-between gap-4 px-4 py-3"
+                    >
+                      <div className="flex items-center gap-3 min-w-0">
+                        <span
+                          className={`h-2 w-2 rounded-full shrink-0 ${
+                            enabled ? "bg-[#1F5C45] dark:bg-[#4FA886]" : "bg-[#B3261E] dark:bg-[#E05A4F]"
+                          }`}
+                        />
+                        <div className="min-w-0">
+                          <p className="text-xs font-semibold text-[#141413] dark:text-[#F2EFE9]">
+                            {net.label}
+                          </p>
+                          <p className="font-mono text-[10px] uppercase tracking-wider text-[#5C5A54] dark:text-[#9A968C]">
+                            {net.code}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-3 shrink-0">
+                        <span
+                          className={`rounded-sm border px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wider ${
+                            enabled
+                              ? "border-[#1F5C45]/30 bg-[#1F5C45]/10 text-[#1F5C45] dark:border-[#4FA886]/30 dark:text-[#4FA886]"
+                              : "border-[#B3261E]/30 bg-[#B3261E]/10 text-[#B3261E] dark:border-[#E05A4F]/30 dark:text-[#E05A4F]"
+                          }`}
+                        >
+                          {enabled ? "Active" : "Paused"}
+                        </span>
+                        <button
+                          type="button"
+                          role="switch"
+                          aria-checked={enabled}
+                          aria-label={`Toggle ${net.label} orders`}
+                          onClick={() =>
+                            setSettings((s) => ({
+                              ...s,
+                              [net.key]: enabled ? "false" : "true",
+                            }))
+                          }
+                          className={`relative h-6 w-11 shrink-0 rounded-full transition-colors cursor-pointer ${
+                            enabled ? "bg-[#1F5C45]" : "bg-[#B3261E]"
+                          }`}
+                        >
+                          <span
+                            className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow-xs transition-all ${
+                              enabled ? "left-[22px]" : "left-0.5"
+                            }`}
+                          />
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
             {/* Live Delivery Speed & Estimated Wait Tracker */}
             <div className="rounded-lg border border-[#DFDBD2] bg-white p-5 shadow-sm dark:border-[#2E2D28] dark:bg-[#181815]">
               <div className="flex items-center justify-between gap-4">

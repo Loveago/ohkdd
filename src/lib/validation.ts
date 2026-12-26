@@ -255,6 +255,10 @@ export const settingsSchema = z.object({
     .regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Use HH:MM (24-hour GMT+0)")
     .optional(),
   number_submission_page_enabled: z.enum(["true", "false"]).optional(),
+  network_enabled_MTN: z.enum(["true", "false"]).optional(),
+  network_enabled_TELECEL: z.enum(["true", "false"]).optional(),
+  network_enabled_AIRTELTIGO: z.enum(["true", "false"]).optional(),
+  network_enabled_AIRTELTIGO_BIGTIME: z.enum(["true", "false"]).optional(),
   mtn_single_order_per_day_enabled: z.enum(["true", "false"]).optional(),
   live_delivery_speed_enabled: z.enum(["true", "false"]).optional(),
   default_register_role: z.enum(["USER", "RESELLER"]).optional(),
