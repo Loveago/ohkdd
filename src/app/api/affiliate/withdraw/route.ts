@@ -11,7 +11,14 @@ export async function POST(request: NextRequest) {
     }
     const body = await request.json();
 
-    const withdrawal = await requestAffiliateWithdrawal(user.id, body);
+    if (body?.payoutMethod === "MAIN_WALLET") {
+      return apiError(400, "Transfers to main wallet are disabled. Only Mobile Money (MoMo) withdrawals are supported.");
+    }
+
+    const withdrawal = await requestAffiliateWithdrawal(user.id, {
+      ...body,
+      payoutMethod: "MOMO",
+    });
 
     return NextResponse.json({
       success: true,

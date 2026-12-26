@@ -120,7 +120,7 @@ export default function AffiliateDashboardPage() {
   const [savingCode, setSavingCode] = useState(false);
 
   // Withdrawal form state
-  const [withdrawalMethod, setWithdrawalMethod] = useState<"MAIN_WALLET" | "MOMO">("MAIN_WALLET");
+  const [withdrawalMethod] = useState<"MOMO">("MOMO");
   const [withdrawAmount, setWithdrawAmount] = useState<string>("");
   const [momoNetwork, setMomoNetwork] = useState<string>("MTN");
   const [momoNumber, setMomoNumber] = useState<string>("");
@@ -329,12 +329,7 @@ export default function AffiliateDashboardPage() {
         return;
       }
 
-      toast(
-        withdrawalMethod === "MAIN_WALLET"
-          ? "GHS " + amountNum.toFixed(2) + " successfully transferred to your main wallet balance!"
-          : "Withdrawal request submitted for payout review.",
-        "success"
-      );
+      toast("Withdrawal request submitted for payout review.", "success");
 
       setWithdrawAmount("");
       setMomoNumber("");
@@ -631,12 +626,10 @@ export default function AffiliateDashboardPage() {
                 <div className="rounded-md border border-[#DFDBD2] border-l-2 border-l-[#C84B2A] bg-[#F6F4EF] p-4 text-xs text-[#5C5A54] dark:border-[#2E2D28] dark:border-l-[#E2603C] dark:bg-[#22221E] dark:text-[#9A968C] space-y-1">
                   <span className="font-mono text-[10px] font-semibold uppercase tracking-wider flex items-center gap-1.5 text-[#141413] dark:text-[#F2EFE9]">
                     <ShieldCheck strokeWidth={1.75} className="h-3.5 w-3.5 text-[#C84B2A] dark:text-[#E2603C]" />
-                    Two Payout Channels
+                    MoMo Payout Channel
                   </span>
                   <p className="text-[11px] leading-relaxed">
-                    1. <strong>Main Wallet</strong>: Instant credit with zero delay.
-                    <br />
-                    2. <strong>Mobile Money</strong>: Direct payout to MTN, Telecel, or AirtelTigo.
+                    <strong>Mobile Money</strong>: Direct payout to your MTN, Telecel, or AirtelTigo wallet after admin review.
                   </p>
                 </div>
               </Card>
@@ -651,47 +644,21 @@ export default function AffiliateDashboardPage() {
                     Withdraw Affiliate Earnings
                   </h3>
                   <p className="text-xs text-[#5C5A54] dark:text-[#9A968C] mt-0.5">
-                    Select where you would like your earnings sent.
+                    Request a Mobile Money (MoMo) payout to MTN, Telecel, or AirtelTigo.
                   </p>
                 </div>
 
-                {/* Method Selector */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <button
-                    type="button"
-                    onClick={() => setWithdrawalMethod("MAIN_WALLET")}
-                    className={`rounded-md border p-4 text-left transition cursor-pointer ${
-                      withdrawalMethod === "MAIN_WALLET"
-                        ? "border-[#C84B2A] bg-[#C84B2A]/5 dark:border-[#E2603C] dark:bg-[#E2603C]/10"
-                        : "border-[#DFDBD2] bg-[#F6F4EF] hover:border-[#141413]/30 dark:border-[#2E2D28] dark:bg-[#22221E]"
-                    }`}
-                  >
-                    <ArrowRightLeft strokeWidth={1.75} className="h-4 w-4 text-[#C84B2A] dark:text-[#E2603C] mb-2" />
+                {/* Single Payout Channel Notice */}
+                <div className="flex items-center gap-3 rounded-md border border-[#C84B2A]/40 bg-[#C84B2A]/5 p-3.5 dark:border-[#E2603C]/40 dark:bg-[#E2603C]/10">
+                  <Smartphone strokeWidth={1.75} className="h-4 w-4 shrink-0 text-[#C84B2A] dark:text-[#E2603C]" />
+                  <div>
                     <div className="font-semibold text-sm text-[#141413] dark:text-[#F2EFE9]">
-                      Transfer to Main Wallet
+                      Mobile Money (MoMo) Withdrawal
                     </div>
-                    <div className="text-[11px] text-[#5C5A54] dark:text-[#9A968C] mt-0.5">
-                      Instant top-up to buy data bundles
+                    <div className="text-[11px] text-[#5C5A54] dark:text-[#9A968C]">
+                      Payout directly to MTN / Telecel / AirtelTigo
                     </div>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setWithdrawalMethod("MOMO")}
-                    className={`rounded-md border p-4 text-left transition cursor-pointer ${
-                      withdrawalMethod === "MOMO"
-                        ? "border-[#C84B2A] bg-[#C84B2A]/5 dark:border-[#E2603C] dark:bg-[#E2603C]/10"
-                        : "border-[#DFDBD2] bg-[#F6F4EF] hover:border-[#141413]/30 dark:border-[#2E2D28] dark:bg-[#22221E]"
-                    }`}
-                  >
-                    <Smartphone strokeWidth={1.75} className="h-4 w-4 text-[#C84B2A] dark:text-[#E2603C] mb-2" />
-                    <div className="font-semibold text-sm text-[#141413] dark:text-[#F2EFE9]">
-                      Mobile Money (MoMo)
-                    </div>
-                    <div className="text-[11px] text-[#5C5A54] dark:text-[#9A968C] mt-0.5">
-                      Payout to MTN / Telecel / AirtelTigo
-                    </div>
-                  </button>
+                  </div>
                 </div>
 
                 <form onSubmit={handleWithdrawalSubmit} className="space-y-4">
@@ -810,8 +777,6 @@ export default function AffiliateDashboardPage() {
                   >
                     {submittingWithdrawal ? (
                       <Spinner className="h-4 w-4 mr-2" />
-                    ) : withdrawalMethod === "MAIN_WALLET" ? (
-                      "Transfer to Main Wallet Instantly"
                     ) : (
                       "Submit MoMo Payout Request"
                     )}
@@ -826,10 +791,10 @@ export default function AffiliateDashboardPage() {
             <CardHeader>
               <CardTitle className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#141413] dark:text-[#F2EFE9] flex items-center gap-2">
                 <Clock strokeWidth={1.75} className="h-4 w-4 text-[#5C5A54] dark:text-[#9A968C]" />
-                Withdrawal &amp; Transfer History
+                Withdrawal History
               </CardTitle>
               <CardDescription className="text-xs text-[#5C5A54] dark:text-[#9A968C]">
-                Log of all past payouts and transfers from your affiliate earnings wallet.
+                Log of all past Mobile Money payout requests from your affiliate earnings wallet.
               </CardDescription>
             </CardHeader>
             <CardContent className="p-0">
