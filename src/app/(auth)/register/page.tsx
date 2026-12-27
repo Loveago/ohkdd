@@ -325,8 +325,7 @@ function RegisterForm() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="space-y-1.5">
               <label htmlFor="username" className={LABEL_CLASS}>
-                Username{" "}
-                <span className="normal-case tracking-normal opacity-75">(Optional)</span>
+                Username <span className="text-brand-500">*</span>
               </label>
               <div className="relative">
                 <AtSign
@@ -338,6 +337,9 @@ function RegisterForm() {
                   {...register("username")}
                   type="text"
                   autoComplete="username"
+                  required
+                  minLength={3}
+                  maxLength={24}
                   placeholder="kwame_gh"
                   className={`${INPUT_CLASS} font-mono text-xs lowercase`}
                 />
@@ -412,7 +414,9 @@ function RegisterForm() {
                 {...register("password")}
                 type={showPassword ? "text" : "password"}
                 autoComplete="new-password"
-                placeholder="••••••••••••"
+                required
+                minLength={8}
+                placeholder="Min. 8 characters"
                 className={`${INPUT_CLASS} pr-10`}
               />
               <button

@@ -9,9 +9,9 @@ export const registerSchema = z
       .string()
       .trim()
       .toLowerCase()
-      .regex(/^[a-z0-9][a-z0-9_-]{2,23}$/, "Username must be 3–24 lowercase letters, numbers, _ or -")
-      .optional()
-      .or(z.literal("")),
+      .min(3, "Username is required (at least 3 characters)")
+      .max(24, "Username must be at most 24 characters")
+      .regex(/^[a-z0-9][a-z0-9_-]{2,23}$/, "Username must be 3–24 lowercase letters, numbers, _ or -"),
     phone: z
       .string()
       .trim()
