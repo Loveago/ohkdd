@@ -9,7 +9,7 @@ export async function GET() {
     await requireUser();
 
     const wb = new ExcelJS.Workbook();
-    wb.creator = "pycbundles";
+    wb.creator = "okdata";
     const ws = wb.addWorksheet("Orders");
 
     ws.columns = [{ width: 18 }, { width: 14 }];
@@ -24,8 +24,8 @@ export async function GET() {
     });
 
     ws.addRow(["0241234567", 5]);
-    ws.addRow(["0535308873", 1]);
-    ws.addRow(["0507904981", 10]);
+    ws.addRow(["0240000001", 1]);
+    ws.addRow(["0500000002", 10]);
 
     const buf = await wb.xlsx.writeBuffer();
     const bytes = Buffer.from(buf as ArrayBuffer);

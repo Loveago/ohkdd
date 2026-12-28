@@ -306,20 +306,20 @@ export function LegalPageShell({
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <a
-                href="mailto:spyeboah@gmail.com"
+                href="mailto:support@ohkdata.com"
                 className="inline-flex items-center gap-1.5 rounded-md bg-brand-500 px-3.5 py-2 text-xs font-medium text-white hover:bg-brand-600 transition-colors"
               >
                 <Mail className="h-3.5 w-3.5" strokeWidth={1.75} />
-                <span>spyeboah@gmail.com</span>
+                <span>support@ohkdata.com</span>
               </a>
               <a
-                href="https://wa.me/233241349656"
+                href="https://wa.me/233240000000"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-md border border-[#DFDBD2] bg-[#F6F4EF] px-3.5 py-2 text-xs font-medium text-[#141413] hover:bg-[#EDEAE2] dark:border-[#2E2D28] dark:bg-[#10100E] dark:text-[#F2EFE9] dark:hover:bg-[#22221E] transition-colors"
               >
                 <Phone className="h-3.5 w-3.5 text-[#1F5C45] dark:text-[#52B788]" strokeWidth={1.75} />
-                <span className="font-mono tabular-nums">0241349656</span>
+                <span className="font-mono tabular-nums">0240000000</span>
               </a>
             </div>
           </div>
@@ -341,7 +341,7 @@ export function LegalPageShell({
             <span className="font-mono text-[11px]">© 2026</span>
             <span>·</span>
             <a
-              href="https://wa.me/233507904981"
+              href="https://wa.me/233240000000"
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-[#141413] dark:hover:text-[#F2EFE9] transition-colors"

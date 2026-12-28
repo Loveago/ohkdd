@@ -245,7 +245,7 @@ export function StoreChrome(props: StoreChromeProps) {
               </span>
               <span className="text-[#DFDBD2] dark:text-[#2E2D28]">/</span>
               <a
-                href="https://wa.me/233507904981"
+                href="https://wa.me/233240000000"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 transition-colors hover:text-[#141413] dark:hover:text-[#F2EFE9]"

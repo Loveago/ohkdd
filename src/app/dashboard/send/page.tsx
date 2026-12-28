@@ -560,8 +560,8 @@ export default function SendOrderPage() {
     const samples = [
       "0241234567 5gb",
       "0559876543, 10",
-      "0507904981 - 2.5",
-      "0257467983 1GB",
+      "0500000002 - 2.5",
+      "0550000004 1GB",
     ].join("\n");
     setBulkText(samples);
     toast("Sample orders inserted into text box", "info");
@@ -1034,7 +1034,7 @@ export default function SendOrderPage() {
                     <textarea
                       rows={7}
                       placeholder={
-                        "0535308873 1gb\n0241234567, 5\n0507904981 10gb\n0257467983 2"
+                        "0240000001 1gb\n0241234567, 5\n0500000002 10gb\n0550000004 2"
                       }
                       value={bulkText}
                       onChange={(e) => setBulkText(e.target.value)}

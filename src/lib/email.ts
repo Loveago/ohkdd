@@ -25,12 +25,12 @@ export async function getBrevoConfig(): Promise<BrevoConfig> {
   const dbSenderEmail = (await getSetting("brevo_sender_email")).trim();
   const envSenderEmail = process.env.BREVO_SENDER_EMAIL?.trim();
   const supportEmail = (await getSetting("support_email")).trim();
-  const senderEmail = dbSenderEmail || envSenderEmail || supportEmail || "spyeboah@gmail.com";
+  const senderEmail = dbSenderEmail || envSenderEmail || supportEmail || "support@ohkdata.com";
 
   const dbSenderName = (await getSetting("brevo_sender_name")).trim();
   const envSenderName = process.env.BREVO_SENDER_NAME?.trim();
   const siteName = (await getSetting("site_name")).trim();
-  const senderName = dbSenderName || envSenderName || siteName || "pycbundles";
+  const senderName = dbSenderName || envSenderName || siteName || "okdata";
 
   return { apiKey, senderEmail, senderName };
 }
@@ -126,7 +126,7 @@ export async function sendPasswordResetEmail(
   resetUrl: string,
   expiryMinutes = 60
 ): Promise<{ success: boolean; messageId?: string; error?: string }> {
-  const brandName = (await getSetting("site_name", "pycbundles")).trim() || "pycbundles";
+  const brandName = (await getSetting("site_name", "okdata")).trim() || "okdata";
   const subject = `Reset your ${brandName} password`;
 
   const html = `
@@ -211,7 +211,7 @@ export async function sendLoginOtpEmail(
   otpCode: string,
   expiryMinutes = 10
 ): Promise<{ success: boolean; messageId?: string; error?: string }> {
-  const brandName = (await getSetting("site_name", "pycbundles")).trim() || "pycbundles";
+  const brandName = (await getSetting("site_name", "okdata")).trim() || "okdata";
   const subject = `${otpCode} is your ${brandName} verification code`;
   const formattedOtp = otpCode.split("").join(" ");
 

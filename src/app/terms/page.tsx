@@ -253,8 +253,8 @@ export default function TermsOfServicePage() {
               <div className="rounded-md border border-[#DFDBD2] bg-[#F6F4EF] p-4 dark:border-[#2E2D28] dark:bg-[#10100E] space-y-1">
                 <span className="font-mono text-[10px] uppercase tracking-[0.1em]">Official Email</span>
                 <p className="font-semibold text-[#141413] dark:text-[#F2EFE9] text-sm break-all">
-                  <a href="mailto:spyeboah@gmail.com" className="hover:text-brand-500 dark:hover:text-brand-400">
-                    spyeboah@gmail.com
+                  <a href="mailto:support@ohkdata.com" className="hover:text-brand-500 dark:hover:text-brand-400">
+                    support@ohkdata.com
                   </a>
                 </p>
               </div>
@@ -262,8 +262,8 @@ export default function TermsOfServicePage() {
               <div className="rounded-md border border-[#DFDBD2] bg-[#F6F4EF] p-4 dark:border-[#2E2D28] dark:bg-[#10100E] space-y-1">
                 <span className="font-mono text-[10px] uppercase tracking-[0.1em]">Phone / WhatsApp</span>
                 <p className="font-mono font-semibold text-[#141413] dark:text-[#F2EFE9] text-sm tabular-nums">
-                  <a href="https://wa.me/233241349656" target="_blank" rel="noopener noreferrer" className="hover:text-brand-500 dark:hover:text-brand-400">
-                    0241349656
+                  <a href="https://wa.me/233240000000" target="_blank" rel="noopener noreferrer" className="hover:text-brand-500 dark:hover:text-brand-400">
+                    0240000000
                   </a>
                 </p>
                 <p className="font-mono text-[11px] tabular-nums">+233 24 134 9656</p>

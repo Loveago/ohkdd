@@ -193,7 +193,7 @@ export function AuthShell({
           {/* Editorial Footer Bar */}
           <footer className="mt-8 pt-4 border-t border-[#DFDBD2] dark:border-[#2E2D28] flex flex-col sm:flex-row items-center justify-between gap-2.5 text-[11px] text-[#5C5A54] dark:text-[#9A968C]">
             <a
-              href="https://wa.me/233507904981"
+              href="https://wa.me/233240000000"
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-[#141413] dark:hover:text-[#F2EFE9] transition-colors"

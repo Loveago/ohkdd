@@ -500,7 +500,7 @@ export function AppShell({
                 </Link>
               </div>
               <a
-                href="https://wa.me/233507904981"
+                href="https://wa.me/233240000000"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#5C5A54] hover:text-[#C84B2A] dark:text-[#9A968C] dark:hover:text-[#E2603C] transition-colors"
