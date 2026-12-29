@@ -892,7 +892,7 @@ export default function SendOrderPage() {
           </p>
         </div>
       ) : (
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-nowrap items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar">
           {availableNetworks.map((n) => {
             const isSelected = activeNetwork === n;
             const isMtn = n === "MTN" || n.toUpperCase().includes("MTN");
@@ -919,13 +919,13 @@ export default function SendOrderPage() {
                 onClick={() => setNetwork(n as NetworkProvider)}
                 disabled={!submissionEnabled}
                 className={cn(
-                  "inline-flex items-center gap-2 rounded-md border px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap cursor-pointer shrink-0",
+                  "flex-1 sm:flex-none inline-flex items-center justify-center gap-1 sm:gap-2 rounded-md border px-2 sm:px-4 py-1.5 sm:py-2 font-mono text-[10px] sm:text-xs font-bold uppercase tracking-normal sm:tracking-wider transition-all whitespace-nowrap cursor-pointer min-w-0",
                   isSelected
                     ? activeBoxCls
                     : "border-[#DFDBD2] bg-[#FFFFFF] text-[#5C5A54] hover:border-[#141413]/40 hover:text-[#141413] dark:border-[#2E2D28] dark:bg-[#181815] dark:text-[#9A968C] dark:hover:border-[#F2EFE9]/40 dark:hover:text-[#F2EFE9]"
                 )}
               >
-                <span className={cn("h-2 w-2 rounded-full", dotCls)} />
+                <span className={cn("h-1.5 w-1.5 sm:h-2 sm:w-2 rounded-full shrink-0", dotCls)} />
                 <span>{NETWORK_LABELS[n] ?? n}</span>
               </button>
             );
