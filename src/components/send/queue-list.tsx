@@ -342,7 +342,7 @@ export function SendSummary({
           <span className="font-mono text-[9px] font-medium uppercase tracking-widest text-[#9A968C] block">
             Cost
           </span>
-          <span className="font-mono text-sm sm:text-base font-semibold tabular-nums text-[#F2EFE9] block leading-7 truncate">
+          <span className="font-mono text-xs sm:text-sm font-semibold tabular-nums text-[#F2EFE9] block leading-7 whitespace-nowrap">
             {formatGHS(total)}
           </span>
         </div>
@@ -445,7 +445,7 @@ export function SendSummary({
             <span>
               {count === 0
                 ? "Queue Empty — Add Orders"
-                : `Dispatch ${count} Order${count === 1 ? "" : "s"} Now`}
+                : "Send Orders Now"}
             </span>
           </>
         )}
