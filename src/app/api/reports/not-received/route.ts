@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/auth";
 import { deliveryReportCreateSchema } from "@/lib/validation";
-import { deriveCompletedAt } from "@/lib/orders";
+import { deriveCompletedAt, getSetting } from "@/lib/orders";
 import { isWithinReportWindow, ACTIVE_DELIVERY_REPORT_STATUSES, deliveryReportCode, sanitizeCustomerRefundNote } from "@/lib/types";
 import { recordAudit } from "@/lib/audit";
 import { handleRouteError, apiError } from "@/lib/api-helpers";
@@ -83,12 +83,14 @@ export async function GET(request: NextRequest) {
         prisma.deliveryReport.count({ where: reportWhere }),
       ]);
 
-      const [underReview, resolved, confirmSent, refunded] = await Promise.all([
+      const [underReview, resolved, confirmSent, refunded, windowHoursRaw] = await Promise.all([
         prisma.deliveryReport.count({ where: { userId: user.id, status: { in: ["OPEN", "UNDER_REVIEW", "INVESTIGATING"] } } }),
         prisma.deliveryReport.count({ where: { userId: user.id, status: "RESOLVED" } }),
         prisma.deliveryReport.count({ where: { userId: user.id, status: { in: ["CONFIRM_SENT", "DELIVERED"] } } }),
         prisma.deliveryReport.count({ where: { userId: user.id, status: "REFUNDED" } }),
+        getSetting("report_not_received_window_hours", "24"),
       ]);
+      const windowHours = parseInt(windowHoursRaw, 10) || 24;
       return NextResponse.json({
         reports: reports.map((r) => ({
           ...r,
@@ -106,6 +108,7 @@ export async function GET(request: NextRequest) {
           investigating: 0,
           closed: resolved + confirmSent + refunded,
         },
+        windowHours,
         total,
         page,
         pages: Math.max(1, Math.ceil(total / pageSize)),
@@ -194,7 +197,8 @@ export async function GET(request: NextRequest) {
       };
     });
 
-    return NextResponse.json({ data, stats, total, page, pages });
+    const windowHours = parseInt(await getSetting("report_not_received_window_hours", "24"), 10) || 24;
+    return NextResponse.json({ data, stats, windowHours, total, page, pages });
   } catch (err) {
     return handleRouteError(err);
   }

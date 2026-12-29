@@ -55,6 +55,7 @@ export default function NotReceivedPage() {
   const { toast } = useToast();
   const [myReports, setMyReports] = React.useState<MyReportRow[]>([]);
   const [myStats, setMyStats] = React.useState<Stats>({ total: 0, underReview: 0, confirmSent: 0, resolved: 0, refunded: 0 });
+  const [windowHours, setWindowHours] = React.useState<number>(24);
   const [total, setTotal] = React.useState(0);
   const [pages, setPages] = React.useState(1);
   const [page, setPage] = React.useState(1);
@@ -76,6 +77,9 @@ export default function NotReceivedPage() {
       const json = await res.json();
       setMyReports(json.reports ?? []);
       setMyStats(json.stats ?? { total: 0, underReview: 0, confirmSent: 0, resolved: 0, refunded: 0 });
+      if (typeof json.windowHours === "number" && json.windowHours > 0) {
+        setWindowHours(json.windowHours);
+      }
       setTotal(json.total ?? 0);
       setPages(json.pages ?? 1);
     } catch {
@@ -104,12 +108,12 @@ export default function NotReceivedPage() {
       <div className="rounded-md border border-[#DFDBD2] border-t-2 border-t-[#C84B2A] dark:border-[#2E2D28] dark:border-t-[#E2603C] bg-[#FFFFFF] dark:bg-[#181815] p-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
-            <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] font-medium uppercase tracking-widest text-[#5C5A54] dark:text-[#9A968C]">
-              <span className="inline-flex items-center gap-1.5 rounded-sm border border-[#1F5C45]/30 bg-[#1F5C45]/10 px-2 py-0.5 font-semibold text-[#1F5C45] dark:border-[#52B788]/30 dark:bg-[#1F5C45]/25 dark:text-[#52B788]">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 font-mono text-[10px] font-medium uppercase tracking-widest text-[#5C5A54] dark:text-[#9A968C]">
+              <span className="inline-flex items-center gap-1.5 rounded-sm border border-[#1F5C45]/30 bg-[#1F5C45]/10 px-2 py-0.5 font-semibold text-[#1F5C45] dark:border-[#52B788]/30 dark:bg-[#1F5C45]/25 dark:text-[#52B788] whitespace-nowrap">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#1F5C45] dark:bg-[#52B788]" />
                 Delivery Resolution
               </span>
-              <span>· 24h Inquiry Window</span>
+              <span className="whitespace-nowrap">· {windowHours}h Inquiry Window</span>
             </div>
             <h1 className="font-display text-xl sm:text-2xl font-semibold text-[#141413] dark:text-[#F2EFE9] tracking-tight">
               Order Dispute &amp; Delivery Reports
