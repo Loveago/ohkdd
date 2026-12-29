@@ -220,30 +220,3 @@ export function parseOrderLine(
 
   return { phoneNumber: phone, network: resolved, gbAmount: effectiveGb, price };
 }
-
-/**
- * Removes any lines from raw bulk text whose normalized Ghanaian phone number
- * matches a phone in the provided set.
- */
-export function removePhoneNumbersFromRawText(
-  rawText: string,
-  phonesToRemove: Set<string>
-): string {
-  if (!rawText || phonesToRemove.size === 0) return rawText;
-  const targets = new Set<string>();
-  for (const p of phonesToRemove) {
-    const norm = normalizePhone(p);
-    if (norm) targets.add(norm);
-  }
-  return rawText
-    .split(/\r?\n/)
-    .filter((line) => {
-      const m = line.match(/(?:\+?233|0)?[235]\d[\s.-]?\d{3}[\s.-]?\d{4}\b|\b[235]\d{8}\b/);
-      if (!m) return true;
-      const norm = normalizePhone(m[0]);
-      return !targets.has(norm);
-    })
-    .join("\n")
-    .replace(/\n{3,}/g, "\n\n")
-    .trim();
-}
