@@ -119,6 +119,7 @@ export default function SendOrderPage() {
     cleanOrders: Line[];
     skipped: number;
     rawText: string | null;
+    mode?: "add" | "submit";
   } | null>(null);
 
   // Live in-box verification state
@@ -378,7 +379,13 @@ export default function SendOrderPage() {
 
     toast(`Removed ${modal.blockedNumbers.length} number(s) from disabled network.`, "info");
     if (modal.cleanOrders.length === 0) return;
-    await addParsed(modal.cleanOrders, modal.skipped, "pasted text", modal.rawText ?? undefined);
+    await runReviewAndContinue(
+      modal.cleanOrders,
+      modal.skipped,
+      "pasted text",
+      modal.rawText ?? undefined,
+      modal.mode ?? "add"
+    );
   };
 
   const checkPortedAndAdd = (items: Line[], skipped = 0) => {
@@ -417,7 +424,8 @@ export default function SendOrderPage() {
     itemsToAdd: Line[],
     skipped = 0,
     source?: string,
-    rawText?: string
+    rawText?: string,
+    mode: "add" | "submit" = "add"
   ) => {
     const mtnItems = itemsToAdd.filter((item) => item.network === "MTN");
     if (mtnItems.length > 0) {
@@ -449,7 +457,7 @@ export default function SendOrderPage() {
             verifiedItems: itemsToAdd.filter((item) => !unverifiedSet.has(item.phoneNumber)),
             verificationEnabled: enabled,
             rawText: source === "pasted text" ? (rawText ?? null) : null,
-            mode: "add",
+            mode,
           });
           return;
         }
@@ -459,10 +467,41 @@ export default function SendOrderPage() {
       }
     }
 
+    if (mode === "submit") {
+      await executeWithBalanceCheck(itemsToAdd);
+      return;
+    }
+
     checkPortedAndAdd(itemsToAdd, skipped);
   };
 
-  const addParsed = async (parsed: Line[], skipped: number, source: string, rawText?: string) => {
+  const executeWithBalanceCheck = async (ordersToSend: Line[]) => {
+    if (!ordersToSend.length) {
+      toast("Add at least one order", "error");
+      return;
+    }
+    const currentTotal = ordersToSend.reduce((s, l) => s + (l.price ?? 0), 0);
+    if (userBalance !== null && userBalance < currentTotal) {
+      const deficit = Math.max(0, currentTotal - userBalance);
+      setInsufficientBalanceModal({
+        needed: currentTotal,
+        balance: userBalance,
+        deficit,
+        orders: ordersToSend,
+        message: `Insufficient balance. You need GHS ${currentTotal.toFixed(2)} but have GHS ${userBalance.toFixed(2)}.`,
+      });
+      return;
+    }
+    await executeOrderSubmission(ordersToSend);
+  };
+
+  const runReviewAndContinue = async (
+    parsed: Line[],
+    skipped: number,
+    source: string,
+    rawText?: string,
+    mode: "add" | "submit" = "add"
+  ) => {
     if (!parsed.length) {
       toast(
         skipped > 0
@@ -474,7 +513,6 @@ export default function SendOrderPage() {
     }
 
     // 0. Block numbers whose prefix belongs to a currently disabled network
-    // (e.g. MTN prefix pasted onto AirtelTigo while MTN is OFF)
     const blockedMismatch: Array<{ phoneNumber: string; detectedNetwork: string; gbAmount: number }> = [];
     const allowedByNetwork: Line[] = [];
     const selectedBase = activeNetwork.startsWith("TELECEL")
@@ -515,11 +553,12 @@ export default function SendOrderPage() {
         cleanOrders: allowedByNetwork,
         skipped,
         rawText: source === "pasted text" ? (rawText ?? null) : null,
+        mode,
       });
       return;
     }
 
-    // 1. Deduplicate within the newly parsed items (keep first occurrence)
+    // 1. Deduplicate within the input
     const seenNew = new Set<string>();
     const uniqueFromInput: Line[] = [];
     const duplicateItems: Line[] = [];
@@ -534,8 +573,8 @@ export default function SendOrderPage() {
       }
     }
 
-    // 2. Deduplicate against existing queue
-    const existingPhones = new Set(lines.map((l) => l.phoneNumber));
+    // 2. Deduplicate against existing queue (only in "add" mode)
+    const existingPhones = mode === "add" ? new Set(lines.map((l) => l.phoneNumber)) : new Set<string>();
     const toAdd: Line[] = [];
     let duplicatesAgainstQueue = 0;
     for (const p of uniqueFromInput) {
@@ -552,14 +591,19 @@ export default function SendOrderPage() {
       setDuplicateModal({
         duplicates: duplicateItems,
         uniqueItems: toAdd,
+        mode,
       });
       return;
     }
 
     if (!toAdd.length) return;
 
-    // 3. Check for unverified MTN numbers, then ported numbers
-    await proceedWithMtnVerification(toAdd, skipped, source, rawText);
+    // 3. Check for unverified MTN numbers, then submit or add
+    await proceedWithMtnVerification(toAdd, skipped, source, rawText, mode);
+  };
+
+  const addParsed = async (parsed: Line[], skipped: number, source: string, rawText?: string) => {
+    await runReviewAndContinue(parsed, skipped, source, rawText, "add");
   };
 
   const confirmUnverifiedAddition = (includeUnverified: boolean) => {
@@ -592,6 +636,7 @@ export default function SendOrderPage() {
   const [duplicateModal, setDuplicateModal] = React.useState<{
     duplicates: Line[];
     uniqueItems: Line[];
+    mode?: "add" | "submit";
   } | null>(null);
   const [copiedDuplicates, setCopiedDuplicates] = React.useState(false);
 
@@ -695,7 +740,7 @@ export default function SendOrderPage() {
 
   const copyAndRemoveDuplicates = async () => {
     if (!duplicateModal) return;
-    const { duplicates, uniqueItems } = duplicateModal;
+    const { duplicates, uniqueItems, mode } = duplicateModal;
     const count = duplicates.length;
     const text = duplicates
       .map((d) => `${d.phoneNumber} ${d.gbAmount}`.trim())
@@ -719,13 +764,13 @@ export default function SendOrderPage() {
     setDuplicateModal(null);
     toast(`Copied & removed ${count} duplicate number(s)`, "success");
     if (uniqueItems.length > 0) {
-      await proceedWithMtnVerification(uniqueItems, 0, "pasted text", bulkText);
+      await proceedWithMtnVerification(uniqueItems, 0, "pasted text", bulkText, mode ?? "add");
     }
   };
 
   const removeDuplicatesAndContinue = async () => {
     if (!duplicateModal) return;
-    const { duplicates, uniqueItems } = duplicateModal;
+    const { duplicates, uniqueItems, mode } = duplicateModal;
     const count = duplicates.length;
     if (bulkText.trim()) {
       const seen = new Set<string>();
@@ -743,7 +788,7 @@ export default function SendOrderPage() {
     setDuplicateModal(null);
     toast(`Removed ${count} duplicate(s). Checking remaining ${uniqueItems.length} order(s)...`, "info");
     if (uniqueItems.length > 0) {
-      await proceedWithMtnVerification(uniqueItems, 0, "pasted text", bulkText);
+      await proceedWithMtnVerification(uniqueItems, 0, "pasted text", bulkText, mode ?? "add");
     }
   };
 
@@ -970,21 +1015,21 @@ export default function SendOrderPage() {
   };
 
   const submit = async () => {
-    let ordersToSubmit = lines;
+    let ordersToSubmit: Line[] = lines;
+    let source = "queue";
+    let skipped = 0;
+
     if (!ordersToSubmit.length && tab === "paste" && bulkText.trim()) {
       const rawLines = splitOrderLines(bulkText);
       const parsed: Line[] = [];
-      let skipped = 0;
       rawLines.forEach((line) => {
         if (isHeaderLine(line)) return;
         const parsedLine = parseOrderLine(line, packages, activeNetwork);
         if (parsedLine) parsed.push(parsedLine);
         else skipped++;
       });
-      if (parsed.length > 0) {
-        addParsed(parsed, skipped, "pasted text", bulkText);
-        return;
-      }
+      ordersToSubmit = parsed;
+      source = "pasted text";
     }
 
     if (unavailableIndices.size > 0) {
@@ -996,61 +1041,22 @@ export default function SendOrderPage() {
     }
 
     if (!ordersToSubmit.length) {
-      toast("Add at least one order", "error");
+      toast(
+        skipped > 0
+          ? `${skipped} invalid line(s) skipped — no valid orders to send`
+          : "Add at least one order",
+        "error"
+      );
       return;
     }
 
-    const currentTotal = ordersToSubmit.reduce((s, l) => s + (l.price ?? 0), 0);
-
-    // Pre-check balance if known
-    if (userBalance !== null && userBalance < currentTotal) {
-      const deficit = Math.max(0, currentTotal - userBalance);
-      setInsufficientBalanceModal({
-        needed: currentTotal,
-        balance: userBalance,
-        deficit,
-        orders: ordersToSubmit,
-        message: `Insufficient balance. You need GHS ${currentTotal.toFixed(2)} but have GHS ${userBalance.toFixed(2)}.`,
-      });
-      return;
-    }
-
-    // Pre-submission check for any unverified MTN numbers
-    const mtnLines = ordersToSubmit.filter((l) => l.network === "MTN");
-    if (mtnLines.length > 0) {
-      try {
-        const checkRes = await fetch("/api/mtn-verification/check", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ phoneNumbers: mtnLines.map((l) => l.phoneNumber) }),
-        });
-        if (checkRes.ok) {
-          const checkData = await checkRes.json();
-          const unverifiedList: string[] = checkData.unverifiedNumbers ?? [];
-          if (unverifiedList.length > 0) {
-            const unverifiedSet = new Set(unverifiedList);
-            setPendingUnverified({
-              toAdd: ordersToSubmit,
-              unverifiedNumbers: unverifiedList,
-              verifiedItems: ordersToSubmit.filter((l) => !unverifiedSet.has(l.phoneNumber)),
-              verificationEnabled: checkData.verificationEnabled ?? true,
-              rawText: null,
-              mode: "submit",
-            });
-            return;
-          }
-        } else {
-          const errorData = await checkRes.json().catch(() => null);
-          toast(errorData?.message || "Failed to verify MTN numbers. Please try again.", "error");
-          return;
-        }
-      } catch {
-        toast("Network error verifying MTN numbers. Please try again.", "error");
-        return;
-      }
-    }
-
-    await executeOrderSubmission(ordersToSubmit);
+    await runReviewAndContinue(
+      ordersToSubmit,
+      skipped,
+      source,
+      source === "pasted text" ? bulkText : undefined,
+      "submit"
+    );
   };
 
   return (
@@ -1409,12 +1415,16 @@ export default function SendOrderPage() {
 
                     <button
                       type="button"
-                      onClick={() => handleText(bulkText, "pasted text")}
-                      disabled={!bulkText.trim() || !submissionEnabled}
+                      onClick={() => void submit()}
+                      disabled={!bulkText.trim() || !submissionEnabled || submitting}
                       className="inline-flex h-9 items-center gap-2 rounded-md bg-[#C84B2A] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#A93A1E] dark:bg-[#E2603C] dark:hover:bg-[#C84B2A] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                     >
-                      <ClipboardPaste className="h-3.5 w-3.5" strokeWidth={1.75} />
-                      <span>Process Order</span>
+                      {submitting ? (
+                        <Loader2 className="h-3.5 w-3.5 animate-spin" strokeWidth={1.75} />
+                      ) : (
+                        <Send className="h-3.5 w-3.5" strokeWidth={1.75} />
+                      )}
+                      <span>{submitting ? "Sending…" : "Send Orders Now"}</span>
                     </button>
                   </div>
 
@@ -1451,9 +1461,21 @@ export default function SendOrderPage() {
         {/* Right Column: Dispatch Manifest & Live Delivery Strip */}
         <div className="space-y-4 lg:sticky lg:top-20">
           <SendSummary
-            count={lines.length}
-            total={total}
-            totalGb={totalGb}
+            count={lines.length > 0 ? lines.length : analyzedLines.filter((l) => l.parsed && l.status !== "duplicate" && l.status !== "mismatch_blocked" && l.status !== "invalid").length}
+            total={
+              lines.length > 0
+                ? total
+                : analyzedLines
+                    .filter((l) => l.parsed && l.status !== "duplicate" && l.status !== "mismatch_blocked" && l.status !== "invalid")
+                    .reduce((s, l) => s + (l.parsed?.price ?? 0), 0)
+            }
+            totalGb={
+              lines.length > 0
+                ? totalGb
+                : analyzedLines
+                    .filter((l) => l.parsed && l.status !== "duplicate" && l.status !== "mismatch_blocked" && l.status !== "invalid")
+                    .reduce((s, l) => s + (l.parsed?.gbAmount ?? 0), 0)
+            }
             userBalance={userBalance}
             submitting={submitting}
             submissionEnabled={submissionEnabled}
