@@ -892,21 +892,25 @@ export default function SendOrderPage() {
           </p>
         </div>
       ) : (
-        <div className="flex items-center gap-1 border-b border-[#DFDBD2] dark:border-[#2E2D28] overflow-x-auto">
+        <div className="flex flex-wrap items-center gap-2">
           {availableNetworks.map((n) => {
             const isSelected = activeNetwork === n;
-            const netPackages = packages.filter((p) => p.network === n);
-            const validPrices = netPackages
-              .map((p) => p.price)
-              .filter((pr): pr is number => typeof pr === "number" && pr > 0);
-            const minPrice = validPrices.length > 0 ? Math.min(...validPrices) : null;
             const isMtn = n === "MTN" || n.toUpperCase().includes("MTN");
             const isTelecel = n === "TELECEL";
-            const dotCls = isMtn
-              ? "bg-[#B8860B]"
+            const dotCls = isSelected
+              ? isMtn
+                ? "bg-[#141413]"
+                : "bg-white"
+              : isMtn
+              ? "bg-[#EAB308]"
               : isTelecel
-              ? "bg-[#B3261E] dark:bg-[#E05A4F]"
-              : "bg-[#1F4E79] dark:bg-[#5B9BD5]";
+              ? "bg-[#DC2626]"
+              : "bg-[#2563EB]";
+            const activeBoxCls = isMtn
+              ? "bg-[#FACC15] border-[#EAB308] text-[#141413] shadow-xs"
+              : isTelecel
+              ? "bg-[#DC2626] border-[#B91C1C] text-white shadow-xs"
+              : "bg-[#2563EB] border-[#1D4ED8] text-white shadow-xs";
 
             return (
               <button
@@ -915,10 +919,10 @@ export default function SendOrderPage() {
                 onClick={() => setNetwork(n as NetworkProvider)}
                 disabled={!submissionEnabled}
                 className={cn(
-                  "inline-flex items-center gap-2 px-3.5 py-2.5 text-xs font-semibold border-b-2 transition-colors whitespace-nowrap cursor-pointer -mb-px shrink-0",
+                  "inline-flex items-center gap-2 rounded-md border px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap cursor-pointer shrink-0",
                   isSelected
-                    ? "border-[#C84B2A] dark:border-[#E2603C] text-[#141413] dark:text-[#F2EFE9]"
-                    : "border-transparent text-[#5C5A54] dark:text-[#9A968C] hover:text-[#141413] dark:hover:text-[#F2EFE9]"
+                    ? activeBoxCls
+                    : "border-[#DFDBD2] bg-[#FFFFFF] text-[#5C5A54] hover:border-[#141413]/40 hover:text-[#141413] dark:border-[#2E2D28] dark:bg-[#181815] dark:text-[#9A968C] dark:hover:border-[#F2EFE9]/40 dark:hover:text-[#F2EFE9]"
                 )}
               >
                 <span className={cn("h-2 w-2 rounded-full", dotCls)} />
