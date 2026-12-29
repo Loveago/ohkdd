@@ -15,6 +15,7 @@ import { recordAudit } from "@/lib/audit";
 import { handleRouteError, apiError } from "@/lib/api-helpers";
 import { normalizeOrderStatus, sanitizeCustomerRefundNote } from "@/lib/types";
 import { parseOrderCode } from "@/lib/utils";
+import { getNetworkFromGhanaPhone } from "@/lib/phone-utils";
 
 export async function POST(request: NextRequest) {
   try {
@@ -57,6 +58,17 @@ export async function POST(request: NextRequest) {
         return apiError(
           503,
           `${netKey === "AIRTELTIGO_BIGTIME" ? "AT Big Time" : netKey === "AIRTELTIGO" ? "AT iShare" : netKey} orders are currently turned off by administrator.`
+        );
+      }
+      const prefixNet = getNetworkFromGhanaPhone(o.phoneNumber);
+      if (prefixNet && networkAvailability[prefixNet] === false) {
+        const prefixLabel =
+          prefixNet === "AIRTELTIGO" ? "AirtelTigo" : prefixNet === "TELECEL" ? "Telecel" : prefixNet;
+        const selectedLabel =
+          netKey === "AIRTELTIGO_BIGTIME" ? "AT Big Time" : netKey === "AIRTELTIGO" ? "AT iShare" : netKey;
+        return apiError(
+          400,
+          `${o.phoneNumber} is an ${prefixLabel} number, and ${prefixLabel} orders are currently turned off by administrator. It cannot be sent on ${selectedLabel}.`
         );
       }
     }

@@ -11,12 +11,18 @@ import {
   normalizeTextNumbers,
   splitOrderLines,
   isHeaderLine,
+  removePhoneNumbersFromRawText,
 } from "@/lib/order-parse";
 import { isMtnPrefix, detectNetworkNameByPrefix } from "@/lib/phone-utils";
 import { cn } from "@/lib/utils";
 import { Dialog } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { LiveDeliverySpeedCard } from "@/components/send/live-delivery-speed-card";
+import {
+  HighlightedBulkEditor,
+  analyzeBulkLines,
+  type LineStatus,
+} from "@/components/send/highlighted-bulk-editor";
 import {
   AlertTriangle,
   Check,
@@ -99,11 +105,6 @@ export default function SendOrderPage() {
     mode: "add" | "submit";
   } | null>(null);
 
-  const [checkingVerification, setCheckingVerification] = React.useState(false);
-  const autoVerifySeqRef = React.useRef(0);
-  const skipNextAutoParseRef = React.useRef(false);
-  const autoParseTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
-
   // State for confirming ported numbers
   const [pendingPorted, setPendingPorted] = React.useState<{
     toAdd: Line[];
@@ -111,6 +112,21 @@ export default function SendOrderPage() {
     nonPortedItems: Line[];
     rawText: string | null;
   } | null>(null);
+
+  // State for blocked network mismatch (e.g. MTN pasted onto AT while MTN is OFF)
+  const [pendingMismatchBlocked, setPendingMismatchBlocked] = React.useState<{
+    blockedNumbers: Array<{ phoneNumber: string; detectedNetwork: string; gbAmount: number }>;
+    cleanOrders: Line[];
+    skipped: number;
+    rawText: string | null;
+  } | null>(null);
+
+  // Live in-box verification state
+  const [verificationMap, setVerificationMap] = React.useState<
+    Record<string, "verified" | "unverified">
+  >({});
+  const [mtnVerifyEnabled, setMtnVerifyEnabled] = React.useState<boolean>(true);
+  const [checkingLiveVerification, setCheckingLiveVerification] = React.useState(false);
 
   const fetchBalance = React.useCallback(async () => {
     try {
@@ -250,227 +266,120 @@ export default function SendOrderPage() {
     toast(`Removed ${unavailableIndices.size} disabled/unavailable order(s)`, "info");
   }, [unavailableIndices, toast]);
 
-  const markDuplicates = React.useCallback((list: Line[]): Line[] => {
-    const seen = new Set<string>();
-    return list.map((item) => {
-      const isDup = seen.has(item.phoneNumber);
-      seen.add(item.phoneNumber);
-      return item.isDuplicate === isDup ? item : { ...item, isDuplicate: isDup };
-    });
-  }, []);
-
-  const checkMtnNumbersChunked = React.useCallback(async (phoneNumbers: string[]) => {
-    const uniquePhones = Array.from(new Set(phoneNumbers));
-    const unverifiedSet = new Set<string>();
-    let verificationEnabled = true;
-
-    for (let i = 0; i < uniquePhones.length; i += 500) {
-      const chunk = uniquePhones.slice(i, i + 500);
-      const res = await fetch("/api/mtn-verification/check", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ phoneNumbers: chunk }),
-      });
-      if (!res.ok) {
-        const errorData = await res.json().catch(() => null);
-        throw new Error(errorData?.message || "Failed to verify MTN numbers. Please try again.");
-      }
-      const data = await res.json();
-      if (data.verificationEnabled === false) {
-        verificationEnabled = false;
-      }
-      const unverifiedList: string[] = data.unverifiedNumbers ?? [];
-      for (const n of unverifiedList) {
-        unverifiedSet.add(n);
-      }
+  // Available base networks ("MTN" | "TELECEL" | "AIRTELTIGO") for prefix blocking
+  const activeBaseNetworks = React.useMemo(() => {
+    const s = new Set<string>();
+    for (const n of availableNetworks) {
+      const up = n.toUpperCase();
+      if (up.startsWith("TELECEL")) s.add("TELECEL");
+      else if (up.startsWith("AIRTELTIGO")) s.add("AIRTELTIGO");
+      else s.add("MTN");
     }
+    return s;
+  }, [availableNetworks]);
 
-    return { unverifiedSet, verificationEnabled };
-  }, []);
-
-  const stripPhonesFromBulkText = React.useCallback((phonesToRemove: Set<string>) => {
-    if (phonesToRemove.size === 0) return;
-    skipNextAutoParseRef.current = true;
-    setBulkText((prev) => {
-      if (!prev.trim()) return prev;
-      return prev
-        .split(/\r?\n/)
-        .filter((rawLine) => {
-          const digits = rawLine.replace(/\D/g, "");
-          return !Array.from(phonesToRemove).some(
-            (u) => digits.includes(u) || digits.includes(u.slice(1))
-          );
-        })
-        .join("\n");
-    });
-  }, []);
-
-  const dedupeBulkText = React.useCallback(() => {
-    skipNextAutoParseRef.current = true;
-    setBulkText((prev) => {
-      if (!prev.trim()) return prev;
-      const seen = new Set<string>();
-      return prev
-        .split(/\r?\n/)
-        .filter((rawLine) => {
-          const digits = rawLine.replace(/\D/g, "");
-          const match = digits.match(/(?:0\d{9}|233\d{9})/);
-          if (!match) return true;
-          const normalized = match[0].startsWith("233") ? "0" + match[0].slice(3) : match[0];
-          if (seen.has(normalized)) return false;
-          seen.add(normalized);
-          return true;
-        })
-        .join("\n");
-    });
-  }, []);
-
-  const verifyMtnLinesInline = React.useCallback(
-    async (targetLines: Line[]) => {
-      const mtnPhones = targetLines
-        .filter((l) => l.network === "MTN")
-        .map((l) => l.phoneNumber);
-
-      if (mtnPhones.length === 0) {
-        setCheckingVerification(false);
-        return;
-      }
-
-      const seq = ++autoVerifySeqRef.current;
-      setCheckingVerification(true);
-      setLines((prev) =>
-        prev.map((l) =>
-          l.network === "MTN" && !l.verificationStatus
-            ? { ...l, verificationStatus: "checking" }
-            : l
-        )
-      );
-
-      try {
-        const { unverifiedSet } = await checkMtnNumbersChunked(mtnPhones);
-        if (seq !== autoVerifySeqRef.current) return;
-        setLines((prev) =>
-          prev.map((l) =>
-            l.network === "MTN"
-              ? {
-                  ...l,
-                  verificationStatus: unverifiedSet.has(l.phoneNumber)
-                    ? "unverified"
-                    : "verified",
-                }
-              : { ...l, verificationStatus: undefined }
-          )
-        );
-      } catch {
-        if (seq !== autoVerifySeqRef.current) return;
-        setLines((prev) =>
-          prev.map((l) =>
-            l.verificationStatus === "checking"
-              ? { ...l, verificationStatus: undefined }
-              : l
-          )
-        );
-      } finally {
-        if (seq === autoVerifySeqRef.current) {
-          setCheckingVerification(false);
-        }
-      }
-    },
-    [checkMtnNumbersChunked]
+  // Live line-by-line analysis for the highlighted box
+  const analyzedLines = React.useMemo(
+    () =>
+      analyzeBulkLines(
+        bulkText,
+        packages,
+        activeNetwork,
+        activeBaseNetworks,
+        verificationMap,
+        mtnVerifyEnabled
+      ),
+    [bulkText, packages, activeNetwork, activeBaseNetworks, verificationMap, mtnVerifyEnabled]
   );
 
-  // Auto-parse pasted text and auto-verify MTN numbers
+  // Debounced live MTN verification inside the box (chunked by 500)
   React.useEffect(() => {
-    if (loading || !draftLoaded || packages.length === 0) return;
-
-    if (skipNextAutoParseRef.current) {
-      skipNextAutoParseRef.current = false;
+    if (loading || tab !== "paste" || !activeNetwork.toUpperCase().startsWith("MTN")) {
+      setCheckingLiveVerification(false);
       return;
     }
 
-    if (autoParseTimerRef.current) {
-      clearTimeout(autoParseTimerRef.current);
+    const unchecked = Array.from(
+      new Set(
+        analyzedLines
+          .filter((l) => l.status === "checking" && l.parsed?.phoneNumber)
+          .map((l) => l.parsed!.phoneNumber)
+      )
+    );
+    if (unchecked.length === 0) {
+      setCheckingLiveVerification(false);
+      return;
     }
 
-    autoParseTimerRef.current = setTimeout(() => {
-      const trimmed = bulkText.trim();
-      if (!trimmed) {
-        setCheckingVerification(false);
-        setLines((prev) => {
-          const manualOnly = prev.filter((l) => l.source === "manual");
-          if (manualOnly.length === prev.length && prev.every((l) => !l.isDuplicate)) {
-            return prev;
-          }
-          return markDuplicates(manualOnly);
-        });
-        return;
-      }
-
-      const rawLines = splitOrderLines(bulkText);
-      const parsedPaste: Line[] = [];
-      for (const raw of rawLines) {
-        if (isHeaderLine(raw)) continue;
-        const parsedLine = parseOrderLine(raw, packages, activeNetwork);
-        if (parsedLine) {
-          parsedPaste.push({
-            ...parsedLine,
-            source: "paste",
-            verificationStatus: activeNetwork === "MTN" ? "checking" : undefined,
+    let cancelled = false;
+    const timer = setTimeout(async () => {
+      setCheckingLiveVerification(true);
+      try {
+        let enabled = true;
+        const unverifiedSet = new Set<string>();
+        for (let i = 0; i < unchecked.length; i += 500) {
+          const chunk = unchecked.slice(i, i + 500);
+          const res = await fetch("/api/mtn-verification/check", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ phoneNumbers: chunk }),
           });
+          if (!res.ok || cancelled) return;
+          const data = await res.json();
+          if (cancelled) return;
+          if (data.verificationEnabled === false) enabled = false;
+          for (const u of data.unverifiedNumbers ?? []) unverifiedSet.add(u);
         }
-      }
-
-      setLines((prev) => {
-        const manualLines = prev.filter((l) => l.source === "manual");
-        const combined = markDuplicates([...manualLines, ...parsedPaste]);
-        return combined;
-      });
-
-      if (activeNetwork === "MTN" && parsedPaste.length > 0) {
-        void verifyMtnLinesInline(parsedPaste);
-      } else {
-        setCheckingVerification(false);
+        setMtnVerifyEnabled(enabled);
+        setVerificationMap((prev) => {
+          const next = { ...prev };
+          for (const num of unchecked) {
+            next[num] = enabled && unverifiedSet.has(num) ? "unverified" : "verified";
+          }
+          return next;
+        });
+      } catch {
+        // Ignore transient network errors during live check
+      } finally {
+        if (!cancelled) setCheckingLiveVerification(false);
       }
     }, 350);
 
     return () => {
-      if (autoParseTimerRef.current) {
-        clearTimeout(autoParseTimerRef.current);
-      }
+      cancelled = true;
+      clearTimeout(timer);
     };
-  }, [
-    bulkText,
-    activeNetwork,
-    packages,
-    loading,
-    draftLoaded,
-    markDuplicates,
-    verifyMtnLinesInline,
-  ]);
+  }, [analyzedLines, loading, tab, activeNetwork]);
 
-  const verificationSummary = React.useMemo(() => {
-    let verified = 0;
-    let unverified = 0;
-    let duplicates = 0;
-    for (const l of lines) {
-      if (l.verificationStatus === "verified") verified++;
-      else if (l.verificationStatus === "unverified") unverified++;
-      if (l.isDuplicate) duplicates++;
+  const removeLinesByStatuses = (statuses: LineStatus[]) => {
+    const statusSet = new Set(statuses);
+    const removedCount = analyzedLines.filter((l) => statusSet.has(l.status)).length;
+    const remaining = analyzedLines
+      .filter((l) => !statusSet.has(l.status))
+      .map((l) => l.raw)
+      .join("\n")
+      .replace(/\n{3,}/g, "\n\n")
+      .trim();
+    setBulkText(remaining);
+    if (removedCount > 0) {
+      toast(`Removed ${removedCount} line(s)`, "info");
     }
-    return { verified, unverified, duplicates };
-  }, [lines]);
+  };
 
-  const removeUnverifiedInline = React.useCallback(() => {
-    const unverifiedPhones = new Set(
-      lines.filter((l) => l.verificationStatus === "unverified").map((l) => l.phoneNumber)
-    );
-    if (unverifiedPhones.size === 0) return;
-    stripPhonesFromBulkText(unverifiedPhones);
-    setLines((prev) =>
-      markDuplicates(prev.filter((l) => !unverifiedPhones.has(l.phoneNumber)))
-    );
-    toast(`Removed ${unverifiedPhones.size} unverified number(s)`, "success");
-  }, [lines, stripPhonesFromBulkText, markDuplicates, toast]);
+  const confirmRemoveBlockedMismatch = async () => {
+    if (!pendingMismatchBlocked) return;
+    const modal = pendingMismatchBlocked;
+    setPendingMismatchBlocked(null);
+
+    if (modal.rawText) {
+      const blockedSet = new Set(modal.blockedNumbers.map((b) => b.phoneNumber));
+      setBulkText(removePhoneNumbersFromRawText(modal.rawText, blockedSet));
+    }
+
+    toast(`Removed ${modal.blockedNumbers.length} number(s) from disabled network.`, "info");
+    if (modal.cleanOrders.length === 0) return;
+    await addParsed(modal.cleanOrders, modal.skipped, "pasted text", modal.rawText ?? undefined);
+  };
 
   const checkPortedAndAdd = (items: Line[], skipped = 0) => {
     // Check for non-standard MTN prefixes (potentially ported numbers)
@@ -497,11 +406,60 @@ export default function SendOrderPage() {
       return;
     }
 
-    setLines((l) => markDuplicates([...l, ...items.map((i) => ({ ...i, source: i.source ?? "manual" }))]));
+    setLines((l) => [...l, ...items]);
     toast(
       `${items.length} order(s) added${skipped > 0 ? ` — ${skipped} invalid line(s) skipped` : ""}`,
       "success"
     );
+  };
+
+  const proceedWithMtnVerification = async (
+    itemsToAdd: Line[],
+    skipped = 0,
+    source?: string,
+    rawText?: string
+  ) => {
+    const mtnItems = itemsToAdd.filter((item) => item.network === "MTN");
+    if (mtnItems.length > 0) {
+      try {
+        const uniquePhones = Array.from(new Set(mtnItems.map((item) => item.phoneNumber)));
+        const unverifiedSet = new Set<string>();
+        let enabled = true;
+        for (let i = 0; i < uniquePhones.length; i += 500) {
+          const chunk = uniquePhones.slice(i, i + 500);
+          const checkRes = await fetch("/api/mtn-verification/check", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ phoneNumbers: chunk }),
+          });
+          if (!checkRes.ok) {
+            const errorData = await checkRes.json().catch(() => null);
+            toast(errorData?.message || "Failed to verify MTN numbers. Please try again.", "error");
+            return;
+          }
+          const checkData = await checkRes.json();
+          if (checkData.verificationEnabled === false) enabled = false;
+          for (const u of checkData.unverifiedNumbers ?? []) unverifiedSet.add(u);
+        }
+
+        if (unverifiedSet.size > 0) {
+          setPendingUnverified({
+            toAdd: itemsToAdd,
+            unverifiedNumbers: Array.from(unverifiedSet),
+            verifiedItems: itemsToAdd.filter((item) => !unverifiedSet.has(item.phoneNumber)),
+            verificationEnabled: enabled,
+            rawText: source === "pasted text" ? (rawText ?? null) : null,
+            mode: "add",
+          });
+          return;
+        }
+      } catch {
+        toast("Network error verifying MTN numbers. Please try again.", "error");
+        return;
+      }
+    }
+
+    checkPortedAndAdd(itemsToAdd, skipped);
   };
 
   const addParsed = async (parsed: Line[], skipped: number, source: string, rawText?: string) => {
@@ -515,69 +473,112 @@ export default function SendOrderPage() {
       return;
     }
 
-    // For pasted text, auto-parse already syncs lines cleanly & flags duplicates/verification.
-    // Clicking "Process Order" explicitly refreshes & immediately runs verification without duplicate pop-up.
-    if (source === "pasted text") {
-      const pasteLines: Line[] = parsed.map((p) => ({
-        ...p,
-        source: "paste",
-        verificationStatus: p.network === "MTN" ? "checking" : undefined,
-      }));
-      setLines((prev) => {
-        const manualLines = prev.filter((l) => l.source === "manual");
-        return markDuplicates([...manualLines, ...pasteLines]);
-      });
-      if (pasteLines.some((l) => l.network === "MTN")) {
-        await verifyMtnLinesInline(pasteLines);
+    // 0. Block numbers whose prefix belongs to a currently disabled network
+    // (e.g. MTN prefix pasted onto AirtelTigo while MTN is OFF)
+    const blockedMismatch: Array<{ phoneNumber: string; detectedNetwork: string; gbAmount: number }> = [];
+    const allowedByNetwork: Line[] = [];
+    const selectedBase = activeNetwork.startsWith("TELECEL")
+      ? "TELECEL"
+      : activeNetwork.startsWith("AIRTELTIGO")
+      ? "AIRTELTIGO"
+      : "MTN";
+
+    for (const p of parsed) {
+      const detected = detectNetworkNameByPrefix(p.phoneNumber);
+      const detectedKey =
+        detected === "Telecel"
+          ? "TELECEL"
+          : detected === "AirtelTigo"
+          ? "AIRTELTIGO"
+          : detected === "MTN"
+          ? "MTN"
+          : null;
+      if (
+        detectedKey &&
+        detectedKey !== selectedBase &&
+        activeBaseNetworks.size > 0 &&
+        !activeBaseNetworks.has(detectedKey)
+      ) {
+        blockedMismatch.push({
+          phoneNumber: p.phoneNumber,
+          detectedNetwork: detected,
+          gbAmount: p.gbAmount,
+        });
+      } else {
+        allowedByNetwork.push(p);
       }
-      toast(
-        `${pasteLines.length} order(s) processed${skipped > 0 ? ` — ${skipped} invalid line(s) skipped` : ""}`,
-        "success"
-      );
+    }
+
+    if (blockedMismatch.length > 0) {
+      setPendingMismatchBlocked({
+        blockedNumbers: blockedMismatch,
+        cleanOrders: allowedByNetwork,
+        skipped,
+        rawText: source === "pasted text" ? (rawText ?? null) : null,
+      });
       return;
     }
 
-    // For Excel upload / Quick Entry: mark duplicates inline (pop-up triggers on Send)
-    const manualItems: Line[] = parsed.map((p) => ({
-      ...p,
-      source: "manual",
-      verificationStatus: p.network === "MTN" ? "checking" : undefined,
-    }));
-
-    setLines((prev) => markDuplicates([...prev, ...manualItems]));
-    if (manualItems.some((l) => l.network === "MTN")) {
-      void verifyMtnLinesInline(manualItems);
+    // 1. Deduplicate within the newly parsed items (keep first occurrence)
+    const seenNew = new Set<string>();
+    const uniqueFromInput: Line[] = [];
+    const duplicateItems: Line[] = [];
+    let duplicatesInInput = 0;
+    for (const p of allowedByNetwork) {
+      if (seenNew.has(p.phoneNumber)) {
+        duplicatesInInput++;
+        duplicateItems.push(p);
+      } else {
+        seenNew.add(p.phoneNumber);
+        uniqueFromInput.push(p);
+      }
     }
-    toast(
-      `${manualItems.length} order(s) added${skipped > 0 ? ` — ${skipped} invalid line(s) skipped` : ""}`,
-      "success"
-    );
-    void rawText;
+
+    // 2. Deduplicate against existing queue
+    const existingPhones = new Set(lines.map((l) => l.phoneNumber));
+    const toAdd: Line[] = [];
+    let duplicatesAgainstQueue = 0;
+    for (const p of uniqueFromInput) {
+      if (existingPhones.has(p.phoneNumber)) {
+        duplicatesAgainstQueue++;
+        duplicateItems.push(p);
+      } else {
+        toAdd.push(p);
+      }
+    }
+
+    const totalDuplicates = duplicatesInInput + duplicatesAgainstQueue;
+    if (totalDuplicates > 0) {
+      setDuplicateModal({
+        duplicates: duplicateItems,
+        uniqueItems: toAdd,
+      });
+      return;
+    }
+
+    if (!toAdd.length) return;
+
+    // 3. Check for unverified MTN numbers, then ported numbers
+    await proceedWithMtnVerification(toAdd, skipped, source, rawText);
   };
 
   const confirmUnverifiedAddition = (includeUnverified: boolean) => {
     if (!pendingUnverified) return;
     const mode = pendingUnverified.mode;
-    const unverifiedSet = new Set(pendingUnverified.unverifiedNumbers);
     const items = includeUnverified ? pendingUnverified.toAdd : pendingUnverified.verifiedItems;
     const unverifiedCount = pendingUnverified.unverifiedNumbers.length;
     setPendingUnverified(null);
 
     if (mode === "submit") {
-      if (!includeUnverified && unverifiedCount > 0) {
-        stripPhonesFromBulkText(unverifiedSet);
-      }
       if (items.length > 0) {
-        setLines(markDuplicates(items));
+        setLines(items);
         void executeOrderSubmission(items);
       } else {
-        setLines([]);
         toast("No orders to send — unverified number(s) were removed", "info");
       }
     } else {
       if (items.length > 0) {
         if (!includeUnverified && unverifiedCount > 0) {
-          stripPhonesFromBulkText(unverifiedSet);
           toast(`${unverifiedCount} unverified number(s) removed`, "info");
         }
         checkPortedAndAdd(items, 0);
@@ -591,7 +592,6 @@ export default function SendOrderPage() {
   const [duplicateModal, setDuplicateModal] = React.useState<{
     duplicates: Line[];
     uniqueItems: Line[];
-    mode: "add" | "submit";
   } | null>(null);
   const [copiedDuplicates, setCopiedDuplicates] = React.useState(false);
 
@@ -660,16 +660,20 @@ export default function SendOrderPage() {
     await writeToClipboard(textToCopy);
 
     // Also strip unverified numbers out of bulkText & queue
-    stripPhonesFromBulkText(unverifiedSet);
+    if (bulkText.trim()) {
+      const keptLines = bulkText.split(/\r?\n/).filter((rawLine) => {
+        const digits = rawLine.replace(/\D/g, "");
+        return !Array.from(unverifiedSet).some((u) => digits.includes(u) || digits.includes(u.slice(1)));
+      });
+      setBulkText(keptLines.join("\n"));
+    }
+    setLines((prev) => prev.filter((item) => !unverifiedSet.has(item.phoneNumber)));
     const verified = pendingUnverified.verifiedItems;
     const mode = pendingUnverified.mode;
-    setLines(markDuplicates(verified));
     setPendingUnverified(null);
 
     toast(`Copied & removed ${count} unverified number(s)`, "success");
-    if (mode === "submit" && verified.length > 0) {
-      void proceedSubmitAfterDuplicates(verified);
-    } else if (mode !== "submit" && verified.length > 0) {
+    if (mode !== "submit" && verified.length > 0) {
       checkPortedAndAdd(verified, 0);
     }
   };
@@ -689,35 +693,57 @@ export default function SendOrderPage() {
     }
   };
 
-  const removeDuplicatesAndContinue = () => {
-    if (!duplicateModal) return;
-    const { uniqueItems, duplicates, mode } = duplicateModal;
-    dedupeBulkText();
-    const cleaned = markDuplicates(uniqueItems);
-    setLines(cleaned);
-    setDuplicateModal(null);
-    toast(`Removed ${duplicates.length} duplicate number(s)`, "info");
-    if (mode === "submit" && cleaned.length > 0) {
-      void proceedSubmitAfterDuplicates(cleaned);
-    }
-  };
-
   const copyAndRemoveDuplicates = async () => {
     if (!duplicateModal) return;
-    const { uniqueItems, duplicates, mode } = duplicateModal;
+    const { duplicates, uniqueItems } = duplicateModal;
     const count = duplicates.length;
     const text = duplicates
       .map((d) => `${d.phoneNumber} ${d.gbAmount}`.trim())
       .join("\n");
     await writeToClipboard(text);
 
-    dedupeBulkText();
-    const cleaned = markDuplicates(uniqueItems);
-    setLines(cleaned);
+    // Remove duplicate lines from bulkText, keeping first occurrence of each phone number
+    if (bulkText.trim()) {
+      const seen = new Set<string>();
+      const kept = bulkText.split(/\r?\n/).filter((rawLine) => {
+        const digits = rawLine.replace(/\D/g, "");
+        const match = digits.match(/(?:0\d{9}|233\d{9})/);
+        if (!match) return true;
+        const normalized = match[0].startsWith("233") ? "0" + match[0].slice(3) : match[0];
+        if (seen.has(normalized)) return false;
+        seen.add(normalized);
+        return true;
+      });
+      setBulkText(kept.join("\n"));
+    }
     setDuplicateModal(null);
     toast(`Copied & removed ${count} duplicate number(s)`, "success");
-    if (mode === "submit" && cleaned.length > 0) {
-      void proceedSubmitAfterDuplicates(cleaned);
+    if (uniqueItems.length > 0) {
+      await proceedWithMtnVerification(uniqueItems, 0, "pasted text", bulkText);
+    }
+  };
+
+  const removeDuplicatesAndContinue = async () => {
+    if (!duplicateModal) return;
+    const { duplicates, uniqueItems } = duplicateModal;
+    const count = duplicates.length;
+    if (bulkText.trim()) {
+      const seen = new Set<string>();
+      const kept = bulkText.split(/\r?\n/).filter((rawLine) => {
+        const digits = rawLine.replace(/\D/g, "");
+        const match = digits.match(/(?:0\d{9}|233\d{9})/);
+        if (!match) return true;
+        const normalized = match[0].startsWith("233") ? "0" + match[0].slice(3) : match[0];
+        if (seen.has(normalized)) return false;
+        seen.add(normalized);
+        return true;
+      });
+      setBulkText(kept.join("\n"));
+    }
+    setDuplicateModal(null);
+    toast(`Removed ${count} duplicate(s). Checking remaining ${uniqueItems.length} order(s)...`, "info");
+    if (uniqueItems.length > 0) {
+      await proceedWithMtnVerification(uniqueItems, 0, "pasted text", bulkText);
     }
   };
 
@@ -943,80 +969,21 @@ export default function SendOrderPage() {
     }
   };
 
-  const proceedSubmitAfterDuplicates = async (ordersToSubmit: Line[]) => {
-    if (!ordersToSubmit.length) {
-      toast("Add at least one order", "error");
-      return;
-    }
-
-    // Check for unverified MTN numbers first
-    const mtnLines = ordersToSubmit.filter((l) => l.network === "MTN");
-    if (mtnLines.length > 0) {
-      try {
-        const { unverifiedSet, verificationEnabled } = await checkMtnNumbersChunked(
-          mtnLines.map((l) => l.phoneNumber)
-        );
-        if (unverifiedSet.size > 0) {
-          setLines((prev) =>
-            prev.map((l) =>
-              l.network === "MTN"
-                ? {
-                    ...l,
-                    verificationStatus: unverifiedSet.has(l.phoneNumber)
-                      ? "unverified"
-                      : "verified",
-                  }
-                : l
-            )
-          );
-          setPendingUnverified({
-            toAdd: ordersToSubmit,
-            unverifiedNumbers: Array.from(unverifiedSet),
-            verifiedItems: ordersToSubmit.filter((l) => !unverifiedSet.has(l.phoneNumber)),
-            verificationEnabled,
-            rawText: null,
-            mode: "submit",
-          });
-          return;
-        }
-      } catch (err) {
-        toast(
-          err instanceof Error ? err.message : "Failed to verify MTN numbers. Please try again.",
-          "error"
-        );
-        return;
-      }
-    }
-
-    const currentTotal = ordersToSubmit.reduce((s, l) => s + (l.price ?? 0), 0);
-    if (userBalance !== null && userBalance < currentTotal) {
-      const deficit = Math.max(0, currentTotal - userBalance);
-      setInsufficientBalanceModal({
-        needed: currentTotal,
-        balance: userBalance,
-        deficit,
-        orders: ordersToSubmit,
-        message: `Insufficient balance. You need GHS ${currentTotal.toFixed(2)} but have GHS ${userBalance.toFixed(2)}.`,
-      });
-      return;
-    }
-
-    await executeOrderSubmission(ordersToSubmit);
-  };
-
   const submit = async () => {
     let ordersToSubmit = lines;
     if (!ordersToSubmit.length && tab === "paste" && bulkText.trim()) {
       const rawLines = splitOrderLines(bulkText);
       const parsed: Line[] = [];
+      let skipped = 0;
       rawLines.forEach((line) => {
         if (isHeaderLine(line)) return;
         const parsedLine = parseOrderLine(line, packages, activeNetwork);
-        if (parsedLine) parsed.push({ ...parsedLine, source: "paste" });
+        if (parsedLine) parsed.push(parsedLine);
+        else skipped++;
       });
       if (parsed.length > 0) {
-        ordersToSubmit = markDuplicates(parsed);
-        setLines(ordersToSubmit);
+        addParsed(parsed, skipped, "pasted text", bulkText);
+        return;
       }
     }
 
@@ -1033,28 +1000,57 @@ export default function SendOrderPage() {
       return;
     }
 
-    // Check for duplicate phone numbers when clicking Send Orders Now
-    const seenPhones = new Set<string>();
-    const uniqueItems: Line[] = [];
-    const duplicateItems: Line[] = [];
-    for (const item of ordersToSubmit) {
-      if (seenPhones.has(item.phoneNumber)) {
-        duplicateItems.push(item);
-      } else {
-        seenPhones.add(item.phoneNumber);
-        uniqueItems.push(item);
-      }
-    }
-    if (duplicateItems.length > 0) {
-      setDuplicateModal({
-        duplicates: duplicateItems,
-        uniqueItems,
-        mode: "submit",
+    const currentTotal = ordersToSubmit.reduce((s, l) => s + (l.price ?? 0), 0);
+
+    // Pre-check balance if known
+    if (userBalance !== null && userBalance < currentTotal) {
+      const deficit = Math.max(0, currentTotal - userBalance);
+      setInsufficientBalanceModal({
+        needed: currentTotal,
+        balance: userBalance,
+        deficit,
+        orders: ordersToSubmit,
+        message: `Insufficient balance. You need GHS ${currentTotal.toFixed(2)} but have GHS ${userBalance.toFixed(2)}.`,
       });
       return;
     }
 
-    await proceedSubmitAfterDuplicates(ordersToSubmit);
+    // Pre-submission check for any unverified MTN numbers
+    const mtnLines = ordersToSubmit.filter((l) => l.network === "MTN");
+    if (mtnLines.length > 0) {
+      try {
+        const checkRes = await fetch("/api/mtn-verification/check", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ phoneNumbers: mtnLines.map((l) => l.phoneNumber) }),
+        });
+        if (checkRes.ok) {
+          const checkData = await checkRes.json();
+          const unverifiedList: string[] = checkData.unverifiedNumbers ?? [];
+          if (unverifiedList.length > 0) {
+            const unverifiedSet = new Set(unverifiedList);
+            setPendingUnverified({
+              toAdd: ordersToSubmit,
+              unverifiedNumbers: unverifiedList,
+              verifiedItems: ordersToSubmit.filter((l) => !unverifiedSet.has(l.phoneNumber)),
+              verificationEnabled: checkData.verificationEnabled ?? true,
+              rawText: null,
+              mode: "submit",
+            });
+            return;
+          }
+        } else {
+          const errorData = await checkRes.json().catch(() => null);
+          toast(errorData?.message || "Failed to verify MTN numbers. Please try again.", "error");
+          return;
+        }
+      } catch {
+        toast("Network error verifying MTN numbers. Please try again.", "error");
+        return;
+      }
+    }
+
+    await executeOrderSubmission(ordersToSubmit);
   };
 
   return (
@@ -1346,81 +1342,18 @@ export default function SendOrderPage() {
               ) : (
                 /* Multi-line Paste Terminal */
                 <div className="space-y-3.5">
-                  <div className="relative">
-                    <textarea
-                      rows={7}
-                      placeholder={
-                        "0240000001 1gb\n0241234567, 5\n0500000002 10gb\n0550000004 2"
-                      }
-                      value={bulkText}
-                      onChange={(e) => setBulkText(e.target.value)}
-                      onPaste={(e) => {
-                        const pasted = e.clipboardData?.getData("text");
-                        if (pasted) {
-                          e.preventDefault();
-                          const converted = normalizeTextNumbers(pasted);
-                          const target = e.currentTarget;
-                          const start = target.selectionStart ?? 0;
-                          const end = target.selectionEnd ?? 0;
-                          const val = target.value;
-                          const next = val.slice(0, start) + converted + val.slice(end);
-                          setBulkText(next);
-                        }
-                      }}
-                      onBlur={() => {
-                        if (bulkText) setBulkText(normalizeTextNumbers(bulkText));
-                      }}
-                      className="w-full rounded-md border border-[#DFDBD2] bg-[#F6F4EF] p-4 font-mono text-xs sm:text-sm tabular-nums text-[#141413] outline-none transition-colors placeholder:text-[#5C5A54]/50 focus:border-[#C84B2A] focus:bg-[#FFFFFF] dark:border-[#2E2D28] dark:bg-[#10100E] dark:text-[#F2EFE9] dark:placeholder:text-[#9A968C]/50 dark:focus:border-[#E2603C] dark:focus:bg-[#10100E]"
-                    />
-
-                    {bulkText.trim() && (
-                      <span className="absolute bottom-3 right-3 rounded-sm border border-[#C84B2A]/30 bg-[#C84B2A]/10 px-2 py-0.5 font-mono text-[10px] font-semibold tabular-nums text-[#C84B2A] dark:border-[#E2603C]/30 dark:bg-[#E2603C]/15 dark:text-[#E2603C]">
-                        {splitOrderLines(bulkText).filter((l) => !isHeaderLine(l)).length} LINE(S)
-                      </span>
-                    )}
-                  </div>
-
-                  {/* Live Auto-Parse & Verification Status Bar */}
-                  {bulkText.trim() && (lines.length > 0 || checkingVerification) && (
-                    <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-[#DFDBD2] bg-[#F6F4EF] px-3 py-2 text-xs dark:border-[#2E2D28] dark:bg-[#10100E]">
-                      <div className="flex flex-wrap items-center gap-2">
-                        {checkingVerification && (
-                          <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-medium uppercase text-[#5C5A54] dark:text-[#9A968C]">
-                            <Loader2 className="h-3 w-3 animate-spin" strokeWidth={2} />
-                            Checking MTN numbers…
-                          </span>
-                        )}
-                        {!checkingVerification && verificationSummary.verified > 0 && (
-                          <span className="inline-flex items-center gap-1 rounded-sm border border-[#16A34A]/30 bg-[#16A34A]/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#166534] dark:border-[#22C55E]/30 dark:bg-[#22C55E]/15 dark:text-[#4ADE80]">
-                            <CheckCircle2 className="h-3 w-3" strokeWidth={2} />
-                            {verificationSummary.verified} Verified
-                          </span>
-                        )}
-                        {!checkingVerification && verificationSummary.unverified > 0 && (
-                          <span className="inline-flex items-center gap-1 rounded-sm border border-[#EAB308]/40 bg-[#EAB308]/15 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#854D0E] dark:border-[#FACC15]/40 dark:bg-[#FACC15]/15 dark:text-[#FACC15]">
-                            <AlertTriangle className="h-3 w-3" strokeWidth={2} />
-                            {verificationSummary.unverified} Unverified
-                          </span>
-                        )}
-                        {verificationSummary.duplicates > 0 && (
-                          <span className="inline-flex items-center gap-1 rounded-sm border border-[#C84B2A]/35 bg-[#C84B2A]/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#C84B2A] dark:border-[#E2603C]/35 dark:bg-[#E2603C]/15 dark:text-[#E2603C]">
-                            {verificationSummary.duplicates} Duplicate{verificationSummary.duplicates === 1 ? "" : "s"}
-                          </span>
-                        )}
-                      </div>
-
-                      {!checkingVerification && verificationSummary.unverified > 0 && (
-                        <button
-                          type="button"
-                          onClick={removeUnverifiedInline}
-                          className="inline-flex items-center gap-1 rounded-sm bg-[#EAB308] px-2.5 py-1 font-mono text-[10px] font-bold uppercase text-[#141413] hover:bg-[#CA8A04] transition-colors cursor-pointer"
-                        >
-                          <Trash2 className="h-3 w-3" strokeWidth={2} />
-                          Remove Unverified
-                        </button>
-                      )}
-                    </div>
-                  )}
+                  <HighlightedBulkEditor
+                    value={bulkText}
+                    onChange={setBulkText}
+                    analyzed={analyzedLines}
+                    disabled={!submissionEnabled}
+                    checkingVerification={checkingLiveVerification}
+                    onRemoveByStatuses={removeLinesByStatuses}
+                    onClear={() => setBulkText("")}
+                    placeholder={
+                      "0240000001 1gb\n0241234567, 5\n0500000002 10gb\n0550000004 2"
+                    }
+                  />
 
                   {/* Text Toolbar Actions */}
                   <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
@@ -1510,7 +1443,7 @@ export default function SendOrderPage() {
             lines={lines}
             unavailableIndices={unavailableIndices}
             onRemoveUnavailable={removeUnavailableLines}
-            onRemove={(i) => setLines((ls) => markDuplicates(ls.filter((_, j) => j !== i)))}
+            onRemove={(i) => setLines((ls) => ls.filter((_, j) => j !== i))}
             onClear={() => setLines([])}
           />
         </div>
@@ -1739,9 +1672,7 @@ export default function SendOrderPage() {
                 onClick={() => confirmUnverifiedAddition(false)}
                 className="bg-[#C84B2A] hover:bg-[#A93A1E] dark:bg-[#E2603C] dark:hover:bg-[#C84B2A] text-white"
               >
-                {pendingUnverified.mode === "submit"
-                  ? `Remove Unverified & Continue (${pendingUnverified.verifiedItems.length})`
-                  : `Remove Unverified & Proceed (${pendingUnverified.verifiedItems.length})`}
+                Remove Unverified &amp; Proceed ({pendingUnverified.verifiedItems.length})
               </Button>
             )}
             {pendingUnverified && !pendingUnverified.verificationEnabled && (
@@ -1819,9 +1750,9 @@ export default function SendOrderPage() {
             </Button>
             <Button
               type="button"
+              variant="outline"
               size="sm"
               onClick={copyAndRemoveDuplicates}
-              variant="outline"
               className="gap-1.5"
             >
               <Copy className="h-3.5 w-3.5" />
@@ -1833,12 +1764,63 @@ export default function SendOrderPage() {
               onClick={removeDuplicatesAndContinue}
               className="bg-[#C84B2A] hover:bg-[#A93A1E] dark:bg-[#E2603C] dark:hover:bg-[#C84B2A] text-white gap-1.5"
             >
-              <Trash2 className="h-3.5 w-3.5" />
-              <span>
-                {duplicateModal?.mode === "submit"
-                  ? `Remove Duplicates & Continue (${duplicateModal.uniqueItems.length})`
-                  : "Remove Duplicates"}
-              </span>
+              <span>Remove Duplicates &amp; Continue ({duplicateModal?.uniqueItems.length ?? 0})</span>
+            </Button>
+          </div>
+        </div>
+      </Dialog>
+
+      {/* Blocked Network Mismatch Dialog (e.g. MTN number pasted onto AirtelTigo while MTN is OFF) */}
+      <Dialog
+        open={!!pendingMismatchBlocked}
+        onClose={() => setPendingMismatchBlocked(null)}
+        title="Disabled Network Number(s) Detected"
+      >
+        <div className="space-y-4">
+          <div className="flex items-start gap-3 rounded-md border border-[#DC2626]/30 bg-[#DC2626]/10 p-3.5 text-[#991B1B] dark:border-[#EF4444]/30 dark:bg-[#EF4444]/15 dark:text-[#FCA5A5]">
+            <ShieldAlert className="h-5 w-5 shrink-0 mt-0.5" />
+            <div className="text-xs space-y-1">
+              <p className="font-semibold text-sm">
+                {pendingMismatchBlocked?.blockedNumbers.length} number(s) belong to a network that is currently turned OFF.
+              </p>
+              <p>
+                These numbers cannot be dispatched on another carrier while their network is disabled. Remove them to continue with the remaining orders.
+              </p>
+            </div>
+          </div>
+
+          <div className="max-h-56 overflow-y-auto rounded-md border border-[#DFDBD2] bg-[#F6F4EF] p-3 dark:border-[#2E2D28] dark:bg-[#10100E] space-y-1.5">
+            {pendingMismatchBlocked?.blockedNumbers.map((item) => (
+              <div
+                key={item.phoneNumber}
+                className="flex items-center justify-between rounded-sm border border-[#DFDBD2] bg-white px-3 py-2 text-xs dark:border-[#2E2D28] dark:bg-[#181815]"
+              >
+                <span className="font-mono font-semibold tabular-nums text-[#141413] dark:text-[#F2EFE9]">
+                  {item.phoneNumber}
+                </span>
+                <span className="rounded-sm bg-[#DC2626]/15 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#991B1B] dark:text-[#FCA5A5]">
+                  {item.detectedNetwork} OFF ({item.gbAmount} GB)
+                </span>
+              </div>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-[#DFDBD2] dark:border-[#2E2D28]">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => setPendingMismatchBlocked(null)}
+            >
+              Cancel / Edit
+            </Button>
+            <Button
+              type="button"
+              size="sm"
+              onClick={confirmRemoveBlockedMismatch}
+              className="bg-[#DC2626] hover:bg-[#B91C1C] text-white"
+            >
+              Remove Blocked &amp; Continue ({pendingMismatchBlocked?.cleanOrders.length ?? 0})
             </Button>
           </div>
         </div>
