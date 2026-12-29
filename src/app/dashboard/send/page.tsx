@@ -11,6 +11,7 @@ import {
   normalizeTextNumbers,
   splitOrderLines,
   isHeaderLine,
+  removePhoneNumbersFromRawText,
 } from "@/lib/order-parse";
 import { isMtnPrefix, detectNetworkNameByPrefix } from "@/lib/phone-utils";
 import { cn } from "@/lib/utils";
@@ -96,8 +97,17 @@ export default function SendOrderPage() {
     verifiedItems: Line[];
     verificationEnabled: boolean;
     rawText: string | null;
-    mode: "add" | "submit";
+    mode: "add" | "submit" | "paste";
   } | null>(null);
+
+  // State for duplicate confirmation popup (auto-opens on paste)
+  const [pendingDuplicates, setPendingDuplicates] = React.useState<{
+    duplicateNumbers: string[];
+    totalDuplicateCount: number;
+    rawText: string;
+  } | null>(null);
+
+  const [pasteStatus, setPasteStatus] = React.useState<"idle" | "checking" | "clear">("idle");
 
   // State for confirming ported numbers
   const [pendingPorted, setPendingPorted] = React.useState<{
@@ -376,6 +386,19 @@ export default function SendOrderPage() {
     const unverifiedCount = pendingUnverified.unverifiedNumbers.length;
     setPendingUnverified(null);
 
+    if (mode === "paste") {
+      if (!includeUnverified && unverifiedCount > 0) {
+        const unverifiedSet = new Set(pendingUnverified.unverifiedNumbers);
+        const sourceText = pendingUnverified.rawText || bulkText;
+        setBulkText(removePhoneNumbersFromRawText(sourceText, unverifiedSet));
+        setPasteStatus("clear");
+        toast(`Removed ${unverifiedCount} unverified number(s). Ready to place order.`, "info");
+      } else {
+        setPasteStatus("idle");
+      }
+      return;
+    }
+
     if (mode === "submit") {
       if (items.length > 0) {
         setLines(items);
@@ -557,6 +580,115 @@ export default function SendOrderPage() {
       toast("Ported order addition cancelled — input restored for review", "info");
     }
     setPendingPorted(null);
+  };
+
+  const checkPastedText = async (text: string) => {
+    if (!text.trim() || !packages.length || !submissionEnabled) {
+      setPasteStatus("idle");
+      return;
+    }
+
+    const rawLines = splitOrderLines(text);
+    const parsed: Line[] = [];
+    rawLines.forEach((line) => {
+      if (isHeaderLine(line)) return;
+      const parsedLine = parseOrderLine(line, packages, activeNetwork);
+      if (parsedLine) parsed.push(parsedLine);
+    });
+
+    if (parsed.length === 0) {
+      setPasteStatus("idle");
+      return;
+    }
+
+    setPasteStatus("checking");
+
+    // 1. Auto-popup for duplicate numbers on paste
+    const seen = new Set<string>();
+    const dupSet = new Set<string>();
+    let dupCount = 0;
+    for (const p of parsed) {
+      if (seen.has(p.phoneNumber)) {
+        dupCount++;
+        dupSet.add(p.phoneNumber);
+      } else {
+        seen.add(p.phoneNumber);
+      }
+    }
+    if (dupCount > 0) {
+      setPasteStatus("idle");
+      setPendingDuplicates({
+        duplicateNumbers: Array.from(dupSet),
+        totalDuplicateCount: dupCount,
+        rawText: text,
+      });
+      return;
+    }
+
+    // 2. Auto-popup for unverified MTN numbers on paste (chunked by 500)
+    const mtnItems = parsed.filter((item) => item.network === "MTN");
+    if (mtnItems.length > 0) {
+      try {
+        const uniquePhones = Array.from(new Set(mtnItems.map((item) => item.phoneNumber)));
+        const unverifiedSet = new Set<string>();
+        let enabled = true;
+        for (let i = 0; i < uniquePhones.length; i += 500) {
+          const chunk = uniquePhones.slice(i, i + 500);
+          const checkRes = await fetch("/api/mtn-verification/check", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ phoneNumbers: chunk }),
+          });
+          if (!checkRes.ok) {
+            setPasteStatus("idle");
+            return;
+          }
+          const checkData = await checkRes.json();
+          if (checkData.verificationEnabled === false) enabled = false;
+          for (const u of checkData.unverifiedNumbers ?? []) unverifiedSet.add(u);
+        }
+
+        if (enabled && unverifiedSet.size > 0) {
+          setPasteStatus("idle");
+          setPendingUnverified({
+            toAdd: parsed,
+            unverifiedNumbers: Array.from(unverifiedSet),
+            verifiedItems: parsed.filter((item) => !unverifiedSet.has(item.phoneNumber)),
+            verificationEnabled: true,
+            rawText: text,
+            mode: "paste",
+          });
+          return;
+        }
+      } catch {
+        // Ignore transient errors during paste pre-check; submit will re-check
+      }
+    }
+
+    // Clean paste: stay silently ready with All Clear indicator (no popup)
+    setPasteStatus("clear");
+  };
+
+  const removeDuplicatesFromBulkText = () => {
+    if (!pendingDuplicates) return;
+    const rawLines = splitOrderLines(pendingDuplicates.rawText);
+    const seen = new Set<string>();
+    const keptLines: string[] = [];
+    for (const line of rawLines) {
+      if (isHeaderLine(line)) continue;
+      const parsedLine = parseOrderLine(line, packages, activeNetwork);
+      if (parsedLine) {
+        if (seen.has(parsedLine.phoneNumber)) continue;
+        seen.add(parsedLine.phoneNumber);
+      }
+      keptLines.push(line);
+    }
+    const cleaned = keptLines.join("\n");
+    const count = pendingDuplicates.totalDuplicateCount;
+    setBulkText(cleaned);
+    setPendingDuplicates(null);
+    toast(`Removed ${count} duplicate number(s) — kept 1 order per number.`, "info");
+    void checkPastedText(cleaned);
   };
 
   const handleText = (text: string, source: string) => {
@@ -753,16 +885,35 @@ export default function SendOrderPage() {
     if (!ordersToSubmit.length && tab === "paste" && bulkText.trim()) {
       const rawLines = splitOrderLines(bulkText);
       const parsed: Line[] = [];
-      let skipped = 0;
       rawLines.forEach((line) => {
         if (isHeaderLine(line)) return;
         const parsedLine = parseOrderLine(line, packages, activeNetwork);
         if (parsedLine) parsed.push(parsedLine);
-        else skipped++;
       });
       if (parsed.length > 0) {
-        addParsed(parsed, skipped, "pasted text", bulkText);
-        return;
+        // Deduplicate before submitting (pop up if duplicates exist)
+        const seen = new Set<string>();
+        const unique: Line[] = [];
+        const dupSet = new Set<string>();
+        let dupCount = 0;
+        for (const p of parsed) {
+          if (seen.has(p.phoneNumber)) {
+            dupCount++;
+            dupSet.add(p.phoneNumber);
+          } else {
+            seen.add(p.phoneNumber);
+            unique.push(p);
+          }
+        }
+        if (dupCount > 0) {
+          setPendingDuplicates({
+            duplicateNumbers: Array.from(dupSet),
+            totalDuplicateCount: dupCount,
+            rawText: bulkText,
+          });
+          return;
+        }
+        ordersToSubmit = unique;
       }
     }
 
@@ -1128,7 +1279,10 @@ export default function SendOrderPage() {
                         "0240000001 1gb\n0241234567, 5\n0500000002 10gb\n0550000004 2"
                       }
                       value={bulkText}
-                      onChange={(e) => setBulkText(e.target.value)}
+                      onChange={(e) => {
+                        setBulkText(e.target.value);
+                        setPasteStatus("idle");
+                      }}
                       onPaste={(e) => {
                         const pasted = e.clipboardData?.getData("text");
                         if (pasted) {
@@ -1140,6 +1294,7 @@ export default function SendOrderPage() {
                           const val = target.value;
                           const next = val.slice(0, start) + converted + val.slice(end);
                           setBulkText(next);
+                          void checkPastedText(next);
                         }
                       }}
                       onBlur={() => {
@@ -1149,9 +1304,21 @@ export default function SendOrderPage() {
                     />
 
                     {bulkText.trim() && (
-                      <span className="absolute bottom-3 right-3 rounded-sm border border-[#C84B2A]/30 bg-[#C84B2A]/10 px-2 py-0.5 font-mono text-[10px] font-semibold tabular-nums text-[#C84B2A] dark:border-[#E2603C]/30 dark:bg-[#E2603C]/15 dark:text-[#E2603C]">
-                        {splitOrderLines(bulkText).filter((l) => !isHeaderLine(l)).length} LINE(S)
-                      </span>
+                      <div className="absolute bottom-3 right-3 flex items-center gap-1.5">
+                        {pasteStatus === "checking" && (
+                          <span className="inline-flex items-center gap-1 rounded-sm border border-[#DFDBD2] bg-[#FFFFFF]/90 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#5C5A54] dark:border-[#2E2D28] dark:bg-[#181815] dark:text-[#9A968C]">
+                            <Loader2 className="h-3 w-3 animate-spin" /> Checking...
+                          </span>
+                        )}
+                        {pasteStatus === "clear" && (
+                          <span className="inline-flex items-center gap-1 rounded-sm border border-[#1F5C45]/30 bg-[#1F5C45]/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#1F5C45] dark:border-[#52B788]/30 dark:bg-[#1F5C45]/25 dark:text-[#52B788]">
+                            <Check className="h-3 w-3" /> All Clear
+                          </span>
+                        )}
+                        <span className="rounded-sm border border-[#C84B2A]/30 bg-[#C84B2A]/10 px-2 py-0.5 font-mono text-[10px] font-semibold tabular-nums text-[#C84B2A] dark:border-[#E2603C]/30 dark:bg-[#E2603C]/15 dark:text-[#E2603C]">
+                          {splitOrderLines(bulkText).filter((l) => !isHeaderLine(l)).length} LINE(S)
+                        </span>
+                      </div>
                     )}
                   </div>
 
@@ -1209,12 +1376,21 @@ export default function SendOrderPage() {
 
                     <button
                       type="button"
-                      onClick={() => handleText(bulkText, "pasted text")}
-                      disabled={!bulkText.trim() || !submissionEnabled}
+                      onClick={() => void submit()}
+                      disabled={!bulkText.trim() || !submissionEnabled || submitting}
                       className="inline-flex h-9 items-center gap-2 rounded-md bg-[#C84B2A] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#A93A1E] dark:bg-[#E2603C] dark:hover:bg-[#C84B2A] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                     >
-                      <ClipboardPaste className="h-3.5 w-3.5" strokeWidth={1.75} />
-                      <span>Process Order</span>
+                      {submitting ? (
+                        <Loader2 className="h-3.5 w-3.5 animate-spin" strokeWidth={1.75} />
+                      ) : (
+                        <Send className="h-3.5 w-3.5" strokeWidth={1.75} />
+                      )}
+                      <span>
+                        Place Order
+                        {bulkText.trim()
+                          ? ` (${splitOrderLines(bulkText).filter((l) => !isHeaderLine(l)).length})`
+                          : ""}
+                      </span>
                     </button>
                   </div>
 
@@ -1556,6 +1732,60 @@ export default function SendOrderPage() {
             >
               <Copy className="h-3.5 w-3.5" />
               <span>Copy &amp; Remove Duplicates</span>
+            </Button>
+          </div>
+        </div>
+      </Dialog>
+
+      {/* Duplicate Number(s) Found Dialog (auto-opens on paste) */}
+      <Dialog
+        open={!!pendingDuplicates}
+        onClose={() => setPendingDuplicates(null)}
+        title="Duplicate Number(s) Found"
+      >
+        <div className="space-y-4">
+          <div className="flex items-start gap-3 rounded-md border border-[#B8860B]/30 bg-[#B8860B]/10 p-3.5 text-[#7A5900] dark:border-[#E5B842]/30 dark:bg-[#B8860B]/15 dark:text-[#E5B842]">
+            <AlertTriangle className="h-5 w-5 shrink-0 mt-0.5" />
+            <div className="text-xs space-y-1">
+              <p className="font-semibold text-sm">
+                {pendingDuplicates?.totalDuplicateCount ?? 0} duplicate entry(s) found.
+              </p>
+              <p>
+                Only 1 order per number is allowed. Duplicate entries will be removed, keeping the first occurrence.
+              </p>
+            </div>
+          </div>
+
+          <div className="max-h-48 overflow-y-auto rounded-md border border-[#DFDBD2] bg-[#F6F4EF] p-3 dark:border-[#2E2D28] dark:bg-[#10100E]">
+            <div className="flex flex-wrap gap-2">
+              {pendingDuplicates?.duplicateNumbers.map((num) => (
+                <span
+                  key={num}
+                  className="inline-flex items-center rounded-sm border border-[#B8860B]/40 bg-[#B8860B]/15 px-2.5 py-1 font-mono text-xs font-bold text-[#7A5900] dark:border-[#E5B842]/40 dark:bg-[#B8860B]/20 dark:text-[#E5B842]"
+                >
+                  {num}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-[#DFDBD2] dark:border-[#2E2D28]">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => setPendingDuplicates(null)}
+            >
+              Keep &amp; Edit
+            </Button>
+            <Button
+              type="button"
+              size="sm"
+              onClick={removeDuplicatesFromBulkText}
+              className="bg-[#C84B2A] hover:bg-[#A93A1E] dark:bg-[#E2603C] dark:hover:bg-[#C84B2A] text-white gap-1.5"
+            >
+              <Trash2 className="h-3.5 w-3.5" />
+              Remove Duplicates ({pendingDuplicates?.totalDuplicateCount ?? 0})
             </Button>
           </div>
         </div>
