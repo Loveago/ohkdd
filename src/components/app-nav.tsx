@@ -86,14 +86,13 @@ export const userNav: NavItem[] = [
   { href: "/dashboard/buy-now", label: "Buy Now", icon: Zap },
   { href: "/dashboard/send", label: "Bulk Order", icon: Send },
   { href: "/dashboard/orders", label: "Orders", icon: ListOrdered, badge: true },
-  { href: "/dashboard/not-received", label: "Order Reports", icon: AlertOctagon },
+  { href: "/dashboard/not-received", label: "Complaints", icon: AlertOctagon },
   { href: "/dashboard/affiliate", label: "Subagent", icon: GitBranch },
   { href: "/dashboard/billing", label: "Billing", icon: ReceiptText },
   { href: "/dashboard/transactions", label: "Transactions", icon: Wallet2 },
   { href: "/dashboard/mtn-verification", label: "MTN Verification", icon: BadgeCheck },
   { href: "/dashboard/api", label: "API", icon: Terminal },
-  { href: "/dashboard/packages", label: "Packages", icon: Package2 },
-  { href: "/dashboard/reports", label: "Reports", icon: BarChart2 },
+  { href: "/dashboard/reports", label: "Order Statistics", icon: BarChart2 },
   { href: "/dashboard/profile", label: "Profile", icon: UserRound, mobileOnly: true },
 ];
 

@@ -8,6 +8,7 @@ import {
   Zap,
   Send,
   ListOrdered,
+  AlertOctagon,
   Users2,
   Package2,
   Wallet2,
@@ -59,12 +60,12 @@ const NAV_ITEMS: PortalNavItem[] = [
   { href: "/dashboard/buy-now", label: "Buy Bundle", icon: Zap, section: "Dispatch" },
   { href: "/dashboard/send", label: "Bulk Order", icon: Send, section: "Dispatch" },
   { href: "/dashboard/orders", label: "Orders", icon: ListOrdered, section: "Dispatch" },
+  { href: "/dashboard/not-received", label: "Complaints", icon: AlertOctagon, section: "Dispatch" },
   { href: "/dashboard/customers", label: "Customers", icon: Users2, section: "Dispatch" },
-  { href: "/dashboard/packages", label: "Packages", icon: Package2, section: "Dispatch" },
 
   { href: "/dashboard/billing", label: "Wallet & Billing", icon: Wallet2, section: "Ledger" },
   { href: "/dashboard/transactions", label: "Transactions", icon: ArrowLeftRight, section: "Ledger" },
-  { href: "/dashboard/reports", label: "Reports", icon: BarChart2, section: "Ledger" },
+  { href: "/dashboard/reports", label: "Order Statistics", icon: BarChart2, section: "Ledger" },
 
   { href: "/dashboard/mtn-verification", label: "MTN Verification", icon: BadgeCheck, section: "Tools" },
   { href: "/dashboard/afa", label: "AFA Registration", icon: ShieldCheck, section: "Tools" },

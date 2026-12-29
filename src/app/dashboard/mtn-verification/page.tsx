@@ -54,6 +54,8 @@ export default function UserMtnVerificationPage() {
 
   // Bulk file upload state
   const [uploadFile, setUploadFile] = React.useState<File | null>(null);
+  const [bulkTab, setBulkTab] = React.useState<"paste" | "file">("paste");
+  const [pasteText, setPasteText] = React.useState("");
   const [uploading, setUploading] = React.useState(false);
   const [uploadResult, setUploadResult] = React.useState<{
     success: boolean;
@@ -155,35 +157,61 @@ export default function UserMtnVerificationPage() {
     }
   };
 
-  const handleFileUpload = async () => {
-    if (!uploadFile) return toast("Please select a .txt file first", "error");
+  const pasteLineCount = pasteText
+    ? pasteText
+        .split(/\r?\n/)
+        .map((l) => l.replace(/\D/g, ""))
+        .filter((d) => d.length >= 9).length
+    : 0;
+
+  const handleBulkPaste = async () => {
+    if (!pasteText.trim()) return toast("Paste one or more MTN numbers first", "error");
+    if (pasteLineCount > 50000) {
+      return toast("Maximum 50,000 numbers allowed per submission.", "error");
+    }
     setUploading(true);
     setUploadResult(null);
     try {
-      let data: any;
-      try {
-        const content = await uploadFile.text();
-        const res = await fetch("/api/mtn-verification/upload", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            filename: uploadFile.name,
-            content,
-          }),
-        });
-        data = await res.json();
-        if (!res.ok) throw new Error(data.error ?? "Upload failed");
-      } catch (jsonErr: any) {
-        const safeFilename = uploadFile.name.replace(/[^\w.-]/g, "_");
-        const form = new FormData();
-        form.append("file", uploadFile, safeFilename);
-        const res = await fetch("/api/mtn-verification/upload", {
-          method: "POST",
-          body: form,
-        });
-        data = await res.json();
-        if (!res.ok) throw new Error(data.error ?? jsonErr.message ?? "Upload failed");
+      const res = await fetch("/api/mtn-verification/upload", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          filename: "paste.txt",
+          content: pasteText,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error ?? "Submission failed");
+
+      setUploadResult(data);
+      if (data.submitted > 0) {
+        toast(`${data.submitted} number(s) submitted for verification`, "success");
+        setPasteText("");
+        fetchItems();
+      } else {
+        toast(data.message ?? "No new numbers submitted", "info");
       }
+    } catch (err: any) {
+      toast(err.message ?? "An error occurred", "error");
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  const handleFileUpload = async () => {
+    if (!uploadFile) return toast("Please select a .txt, .csv, or Excel file first", "error");
+    setUploading(true);
+    setUploadResult(null);
+    try {
+      const safeFilename = uploadFile.name.replace(/[^\w.-]/g, "_");
+      const form = new FormData();
+      form.append("file", uploadFile, safeFilename);
+      const res = await fetch("/api/mtn-verification/upload", {
+        method: "POST",
+        body: form,
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error ?? "Upload failed");
 
       setUploadResult(data);
       if (data.submitted > 0) {
@@ -360,87 +388,157 @@ export default function UserMtnVerificationPage() {
           </div>
         </div>
 
-        {/* Bulk TXT Upload Card */}
+        {/* Bulk Paste & File Upload Card */}
         <div className="rounded-lg border border-[#DFDBD2] bg-white p-5 sm:p-6 dark:border-[#2E2D28] dark:bg-[#181815] flex flex-col justify-between space-y-4">
           <div>
             <div className="flex items-center justify-between pb-3 border-b border-[#DFDBD2] dark:border-[#2E2D28]">
               <div className="flex items-center gap-2">
                 <Upload strokeWidth={1.75} className="h-4 w-4 text-[#C84B2A] dark:text-[#E2603C]" />
                 <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#141413] dark:text-[#F2EFE9]">
-                  02 / Bulk Roster (.TXT)
+                  02 / Bulk Roster (Up to 50,000)
                 </h2>
               </div>
               <span className="rounded-sm border border-[#DFDBD2] bg-[#EDEAE2] px-2 py-0.5 font-mono text-[10px] font-semibold uppercase text-[#5C5A54] dark:border-[#2E2D28] dark:bg-[#22221E] dark:text-[#9A968C]">
-                Parallel Batch
+                Smart Filter
               </span>
             </div>
 
-            <p className="mt-3 text-xs text-[#5C5A54] dark:text-[#9A968C] leading-relaxed">
-              Upload a plain-text file (.txt) with one MTN number per row to authorize hundreds of subscriber numbers in bulk.
-            </p>
-
-            <div className="mt-4 space-y-3">
-              <label
-                htmlFor="bulkFile"
-                className={`flex flex-col items-center justify-center gap-2 rounded-md border border-dashed p-5 cursor-pointer transition ${
-                  uploadFile
-                    ? "border-[#C84B2A] bg-[#C84B2A]/5 dark:border-[#E2603C]"
-                    : "border-[#DFDBD2] bg-[#F6F4EF] hover:border-[#141413]/40 dark:border-[#2E2D28] dark:bg-[#22221E] dark:hover:border-[#F2EFE9]/30"
-                }`}
-              >
-                {uploadFile ? (
-                  <>
-                    <FileText strokeWidth={1.75} className="h-6 w-6 text-[#C84B2A] dark:text-[#E2603C]" />
-                    <span className="font-mono text-xs font-semibold text-[#141413] dark:text-[#F2EFE9]">{uploadFile.name}</span>
-                    <span className="font-mono text-[11px] text-[#5C5A54] dark:text-[#9A968C] tabular-nums">
-                      {(uploadFile.size / 1024 / 1024).toFixed(2)} MB · click to replace
-                    </span>
-                  </>
-                ) : (
-                  <>
-                    <Upload strokeWidth={1.75} className="h-6 w-6 text-[#5C5A54] dark:text-[#9A968C]" />
-                    <span className="text-xs font-semibold text-[#141413] dark:text-[#F2EFE9]">
-                      Choose a <span className="font-mono text-[#C84B2A] dark:text-[#E2603C]">.txt</span> file
-                    </span>
-                    <span className="font-mono text-[11px] text-[#5C5A54] dark:text-[#9A968C]">
-                      One MTN number per line · up to 200 MB
-                    </span>
-                  </>
-                )}
-                <input
-                  id="bulkFile"
-                  ref={fileInputRef}
-                  type="file"
-                  accept=".txt,text/plain"
-                  className="sr-only"
-                  onChange={(e) => {
-                    const f = e.target.files?.[0] ?? null;
-                    setUploadFile(f);
-                    setUploadResult(null);
-                  }}
-                  disabled={uploading}
-                />
-              </label>
-
+            {/* Paste / File Underline Tabs */}
+            <div className="mt-3 flex items-center gap-1 border-b border-[#DFDBD2] dark:border-[#2E2D28]">
               <button
                 type="button"
-                onClick={handleFileUpload}
-                disabled={uploading || !uploadFile}
-                className="w-full h-10 rounded-md bg-[#141413] text-[#F2EFE9] hover:bg-[#2E2D28] dark:bg-[#F2EFE9] dark:text-[#10100E] dark:hover:bg-[#DFDBD2] font-mono text-xs font-semibold uppercase tracking-wider transition cursor-pointer disabled:opacity-40 flex items-center justify-center gap-2"
+                onClick={() => setBulkTab("paste")}
+                className={`border-b-2 px-3 py-2 font-mono text-[10px] font-semibold uppercase tracking-wider -mb-px cursor-pointer transition-colors ${
+                  bulkTab === "paste"
+                    ? "border-[#C84B2A] text-[#141413] dark:border-[#E2603C] dark:text-[#F2EFE9]"
+                    : "border-transparent text-[#5C5A54] hover:text-[#141413] dark:text-[#9A968C]"
+                }`}
               >
-                {uploading ? (
-                  <>
-                    <Spinner className="h-4 w-4" />
-                    <span>Processing Bulk Validation...</span>
-                  </>
-                ) : (
-                  <>
-                    <Upload strokeWidth={1.75} className="h-3.5 w-3.5" />
-                    <span>Upload &amp; Authorize Numbers</span>
-                  </>
-                )}
+                Paste Numbers
+              </button>
+              <button
+                type="button"
+                onClick={() => setBulkTab("file")}
+                className={`border-b-2 px-3 py-2 font-mono text-[10px] font-semibold uppercase tracking-wider -mb-px cursor-pointer transition-colors ${
+                  bulkTab === "file"
+                    ? "border-[#C84B2A] text-[#141413] dark:border-[#E2603C] dark:text-[#F2EFE9]"
+                    : "border-transparent text-[#5C5A54] hover:text-[#141413] dark:text-[#9A968C]"
+                }`}
+              >
+                Upload (.txt / .csv / .xlsx)
               </button>
             </div>
+
+            {bulkTab === "paste" ? (
+              <div className="mt-4 space-y-3">
+                <p className="text-xs text-[#5C5A54] dark:text-[#9A968C] leading-relaxed">
+                  Paste up to <strong className="text-[#141413] dark:text-[#F2EFE9]">50,000</strong> MTN numbers (one per line). Letters, labels, and extra symbols are automatically stripped.
+                </p>
+                <div className="relative">
+                  <textarea
+                    rows={6}
+                    value={pasteText}
+                    onChange={(e) => setPasteText(e.target.value)}
+                    disabled={uploading}
+                    placeholder={"0241234567\n0541234567\n233551234567"}
+                    className="w-full rounded-md border border-[#DFDBD2] bg-[#F6F4EF] p-3.5 font-mono text-xs tabular-nums text-[#141413] placeholder:text-[#5C5A54]/50 focus:border-[#C84B2A] focus:bg-[#FFFFFF] focus:outline-none dark:border-[#2E2D28] dark:bg-[#10100E] dark:text-[#F2EFE9] dark:placeholder:text-[#9A968C]/50 dark:focus:border-[#E2603C] dark:focus:bg-[#10100E]"
+                  />
+                  {pasteLineCount > 0 && (
+                    <span className="absolute bottom-2.5 right-2.5 rounded-sm border border-[#C84B2A]/30 bg-[#C84B2A]/10 px-2 py-0.5 font-mono text-[10px] font-semibold tabular-nums text-[#C84B2A] dark:border-[#E2603C]/30 dark:bg-[#E2603C]/15 dark:text-[#E2603C]">
+                      {pasteLineCount.toLocaleString()} / 50,000
+                    </span>
+                  )}
+                </div>
+                <button
+                  type="button"
+                  onClick={handleBulkPaste}
+                  disabled={uploading || !pasteText.trim()}
+                  className="w-full h-10 rounded-md bg-[#141413] text-[#F2EFE9] hover:bg-[#2E2D28] dark:bg-[#F2EFE9] dark:text-[#10100E] dark:hover:bg-[#DFDBD2] font-mono text-xs font-semibold uppercase tracking-wider transition cursor-pointer disabled:opacity-40 flex items-center justify-center gap-2"
+                >
+                  {uploading ? (
+                    <>
+                      <Spinner className="h-4 w-4" />
+                      <span>Processing Bulk Validation...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Send strokeWidth={1.75} className="h-3.5 w-3.5" />
+                      <span>Authorize Pasted Numbers</span>
+                    </>
+                  )}
+                </button>
+              </div>
+            ) : (
+              <div className="mt-4 space-y-3">
+                <p className="text-xs text-[#5C5A54] dark:text-[#9A968C] leading-relaxed">
+                  Upload a <span className="font-mono">.txt</span>, <span className="font-mono">.csv</span>, or Excel (<span className="font-mono">.xlsx / .xls</span>) file (up to 50,000 numbers). Letters and headers are automatically excluded.
+                </p>
+
+                <label
+                  htmlFor="bulkFile"
+                  className={`flex flex-col items-center justify-center gap-2 rounded-md border border-dashed p-5 cursor-pointer transition ${
+                    uploadFile
+                      ? "border-[#C84B2A] bg-[#C84B2A]/5 dark:border-[#E2603C]"
+                      : "border-[#DFDBD2] bg-[#F6F4EF] hover:border-[#141413]/40 dark:border-[#2E2D28] dark:bg-[#22221E] dark:hover:border-[#F2EFE9]/30"
+                  }`}
+                >
+                  {uploadFile ? (
+                    <>
+                      <FileText strokeWidth={1.75} className="h-6 w-6 text-[#C84B2A] dark:text-[#E2603C]" />
+                      <span className="font-mono text-xs font-semibold text-[#141413] dark:text-[#F2EFE9]">{uploadFile.name}</span>
+                      <span className="font-mono text-[11px] text-[#5C5A54] dark:text-[#9A968C] tabular-nums">
+                        {(uploadFile.size / 1024 / 1024).toFixed(2)} MB · click to replace
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      <Upload strokeWidth={1.75} className="h-6 w-6 text-[#5C5A54] dark:text-[#9A968C]" />
+                      <span className="text-xs font-semibold text-[#141413] dark:text-[#F2EFE9]">
+                        Choose a{" "}
+                        <span className="font-mono text-[#C84B2A] dark:text-[#E2603C]">.txt</span>,{" "}
+                        <span className="font-mono text-[#C84B2A] dark:text-[#E2603C]">.csv</span>, or{" "}
+                        <span className="font-mono text-[#C84B2A] dark:text-[#E2603C]">.xlsx</span> file
+                      </span>
+                      <span className="font-mono text-[11px] text-[#5C5A54] dark:text-[#9A968C]">
+                        Smart digit extraction · up to 50,000 numbers
+                      </span>
+                    </>
+                  )}
+                  <input
+                    id="bulkFile"
+                    ref={fileInputRef}
+                    type="file"
+                    accept=".txt,.csv,.xlsx,.xls,text/plain,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel"
+                    className="sr-only"
+                    onChange={(e) => {
+                      const f = e.target.files?.[0] ?? null;
+                      setUploadFile(f);
+                      setUploadResult(null);
+                    }}
+                    disabled={uploading}
+                  />
+                </label>
+
+                <button
+                  type="button"
+                  onClick={handleFileUpload}
+                  disabled={uploading || !uploadFile}
+                  className="w-full h-10 rounded-md bg-[#141413] text-[#F2EFE9] hover:bg-[#2E2D28] dark:bg-[#F2EFE9] dark:text-[#10100E] dark:hover:bg-[#DFDBD2] font-mono text-xs font-semibold uppercase tracking-wider transition cursor-pointer disabled:opacity-40 flex items-center justify-center gap-2"
+                >
+                  {uploading ? (
+                    <>
+                      <Spinner className="h-4 w-4" />
+                      <span>Processing Bulk Validation...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Upload strokeWidth={1.75} className="h-3.5 w-3.5" />
+                      <span>Upload &amp; Authorize Numbers</span>
+                    </>
+                  )}
+                </button>
+              </div>
+            )}
           </div>
 
           {/* Upload result summary */}

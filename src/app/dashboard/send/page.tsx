@@ -291,10 +291,12 @@ export default function SendOrderPage() {
     // 1. Deduplicate within the newly parsed items (keep first occurrence)
     const seenNew = new Set<string>();
     const uniqueFromInput: Line[] = [];
+    const duplicateItems: Line[] = [];
     let duplicatesInInput = 0;
     for (const p of parsed) {
       if (seenNew.has(p.phoneNumber)) {
         duplicatesInInput++;
+        duplicateItems.push(p);
       } else {
         seenNew.add(p.phoneNumber);
         uniqueFromInput.push(p);
@@ -308,6 +310,7 @@ export default function SendOrderPage() {
     for (const p of uniqueFromInput) {
       if (existingPhones.has(p.phoneNumber)) {
         duplicatesAgainstQueue++;
+        duplicateItems.push(p);
       } else {
         toAdd.push(p);
       }
@@ -315,10 +318,10 @@ export default function SendOrderPage() {
 
     const totalDuplicates = duplicatesInInput + duplicatesAgainstQueue;
     if (totalDuplicates > 0) {
-      toast(
-        `${totalDuplicates} duplicate number(s) removed — only 1 order per number is allowed`,
-        "info"
-      );
+      setDuplicateModal({
+        duplicates: duplicateItems,
+        uniqueItems: toAdd,
+      });
     }
 
     if (!toAdd.length) {
@@ -393,6 +396,32 @@ export default function SendOrderPage() {
   };
 
   const [copiedUnverified, setCopiedUnverified] = React.useState(false);
+  const [duplicateModal, setDuplicateModal] = React.useState<{
+    duplicates: Line[];
+    uniqueItems: Line[];
+  } | null>(null);
+  const [copiedDuplicates, setCopiedDuplicates] = React.useState(false);
+
+  const writeToClipboard = async (text: string): Promise<boolean> => {
+    try {
+      if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        const textarea = document.createElement("textarea");
+        textarea.value = text;
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        document.body.appendChild(textarea);
+        textarea.focus();
+        textarea.select();
+        document.execCommand("copy");
+        document.body.removeChild(textarea);
+      }
+      return true;
+    } catch {
+      return false;
+    }
+  };
 
   const copyUnverifiedNumbers = async () => {
     if (!pendingUnverified) return;
@@ -414,26 +443,87 @@ export default function SendOrderPage() {
       .map((item) => `${item.phoneNumber} ${item.gbAmount}`.trim())
       .join("\n");
 
-    try {
-      if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(textToCopy);
-      } else {
-        const textarea = document.createElement("textarea");
-        textarea.value = textToCopy;
-        textarea.style.position = "fixed";
-        textarea.style.opacity = "0";
-        document.body.appendChild(textarea);
-        textarea.focus();
-        textarea.select();
-        document.execCommand("copy");
-        document.body.removeChild(textarea);
-      }
+    const ok = await writeToClipboard(textToCopy);
+    if (ok) {
       setCopiedUnverified(true);
       toast("Copied unverified numbers to clipboard", "success");
       setTimeout(() => setCopiedUnverified(false), 2000);
-    } catch {
+    } else {
       toast("Failed to copy to clipboard", "error");
     }
+  };
+
+  const copyAndRemoveUnverified = async () => {
+    if (!pendingUnverified) return;
+    const unverifiedSet = new Set(pendingUnverified.unverifiedNumbers);
+    const count = pendingUnverified.unverifiedNumbers.length;
+    const textToCopy = pendingUnverified.unverifiedNumbers
+      .map((num) => {
+        const l = pendingUnverified.toAdd.find((item) => item.phoneNumber === num);
+        return `${num} ${l?.gbAmount ?? ""}`.trim();
+      })
+      .join("\n");
+
+    await writeToClipboard(textToCopy);
+
+    // Also strip unverified numbers out of bulkText & queue
+    if (bulkText.trim()) {
+      const keptLines = bulkText.split(/\r?\n/).filter((rawLine) => {
+        const digits = rawLine.replace(/\D/g, "");
+        return !Array.from(unverifiedSet).some((u) => digits.includes(u) || digits.includes(u.slice(1)));
+      });
+      setBulkText(keptLines.join("\n"));
+    }
+    setLines((prev) => prev.filter((item) => !unverifiedSet.has(item.phoneNumber)));
+    const verified = pendingUnverified.verifiedItems;
+    const mode = pendingUnverified.mode;
+    setPendingUnverified(null);
+
+    toast(`Copied & removed ${count} unverified number(s)`, "success");
+    if (mode !== "submit" && verified.length > 0) {
+      checkPortedAndAdd(verified, 0);
+    }
+  };
+
+  const copyDuplicates = async () => {
+    if (!duplicateModal) return;
+    const text = duplicateModal.duplicates
+      .map((d) => `${d.phoneNumber} ${d.gbAmount}`.trim())
+      .join("\n");
+    const ok = await writeToClipboard(text);
+    if (ok) {
+      setCopiedDuplicates(true);
+      toast("Copied duplicate numbers to clipboard", "success");
+      setTimeout(() => setCopiedDuplicates(false), 2000);
+    } else {
+      toast("Failed to copy to clipboard", "error");
+    }
+  };
+
+  const copyAndRemoveDuplicates = async () => {
+    if (!duplicateModal) return;
+    const count = duplicateModal.duplicates.length;
+    const text = duplicateModal.duplicates
+      .map((d) => `${d.phoneNumber} ${d.gbAmount}`.trim())
+      .join("\n");
+    await writeToClipboard(text);
+
+    // Remove duplicate lines from bulkText, keeping first occurrence of each phone number
+    if (bulkText.trim()) {
+      const seen = new Set<string>();
+      const kept = bulkText.split(/\r?\n/).filter((rawLine) => {
+        const digits = rawLine.replace(/\D/g, "");
+        const match = digits.match(/(?:0\d{9}|233\d{9})/);
+        if (!match) return true;
+        const normalized = match[0].startsWith("233") ? "0" + match[0].slice(3) : match[0];
+        if (seen.has(normalized)) return false;
+        seen.add(normalized);
+        return true;
+      });
+      setBulkText(kept.join("\n"));
+    }
+    setDuplicateModal(null);
+    toast(`Copied & removed ${count} duplicate number(s)`, "success");
   };
 
   const cancelUnverifiedAddition = () => {
@@ -833,9 +923,6 @@ export default function SendOrderPage() {
               >
                 <span className={cn("h-2 w-2 rounded-full", dotCls)} />
                 <span>{NETWORK_LABELS[n] ?? n}</span>
-                <span className="font-mono text-[10px] tabular-nums text-[#5C5A54] dark:text-[#9A968C]">
-                  ({netPackages.length})
-                </span>
               </button>
             );
           })}
@@ -1054,7 +1141,7 @@ export default function SendOrderPage() {
                       onBlur={() => {
                         if (bulkText) setBulkText(normalizeTextNumbers(bulkText));
                       }}
-                      className="w-full rounded-md border border-[#DFDBD2] bg-[#F6F4EF] p-4 font-mono text-xs sm:text-sm tabular-nums text-[#141413] outline-none transition-colors placeholder:text-[#5C5A54]/50 focus:border-[#C84B2A] focus:bg-[#FFFFFF] dark:border-[#2E2D28] dark:bg-[#10100E] dark:text-[#F2EFE9] dark:placeholder:text-[#9A968C]/50 dark:focus:border-[#E2603C]"
+                      className="w-full rounded-md border border-[#DFDBD2] bg-[#F6F4EF] p-4 font-mono text-xs sm:text-sm tabular-nums text-[#141413] outline-none transition-colors placeholder:text-[#5C5A54]/50 focus:border-[#C84B2A] focus:bg-[#FFFFFF] dark:border-[#2E2D28] dark:bg-[#10100E] dark:text-[#F2EFE9] dark:placeholder:text-[#9A968C]/50 dark:focus:border-[#E2603C] dark:focus:bg-[#10100E]"
                     />
 
                     {bulkText.trim() && (
@@ -1123,7 +1210,7 @@ export default function SendOrderPage() {
                       className="inline-flex h-9 items-center gap-2 rounded-md bg-[#C84B2A] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#A93A1E] dark:bg-[#E2603C] dark:hover:bg-[#C84B2A] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                     >
                       <ClipboardPaste className="h-3.5 w-3.5" strokeWidth={1.75} />
-                      <span>Parse &amp; Queue Orders</span>
+                      <span>Process Order</span>
                     </button>
                   </div>
 
@@ -1365,6 +1452,15 @@ export default function SendOrderPage() {
                 </>
               )}
             </Button>
+            <Button
+              type="button"
+              size="sm"
+              onClick={copyAndRemoveUnverified}
+              className="bg-[#B3261E] hover:bg-[#8E1E18] text-white gap-1.5"
+            >
+              <Copy className="h-3.5 w-3.5" />
+              <span>Copy &amp; Remove Unverified</span>
+            </Button>
             {pendingUnverified && pendingUnverified.verifiedItems.length > 0 && (
               <Button
                 type="button"
@@ -1386,6 +1482,77 @@ export default function SendOrderPage() {
                 Proceed with All ({pendingUnverified.toAdd.length})
               </Button>
             )}
+          </div>
+        </div>
+      </Dialog>
+
+      {/* Duplicate Numbers Detected Dialog */}
+      <Dialog
+        open={!!duplicateModal}
+        onClose={() => setDuplicateModal(null)}
+        title="Duplicate Number(s) Detected"
+      >
+        <div className="space-y-4">
+          <div className="flex items-start gap-3 rounded-md border border-[#B8860B]/30 bg-[#B8860B]/10 p-3.5 text-[#7A5900] dark:border-[#E5B842]/30 dark:bg-[#B8860B]/15 dark:text-[#E5B842]">
+            <AlertTriangle className="h-5 w-5 shrink-0 mt-0.5" />
+            <div className="text-xs space-y-1">
+              <p className="font-semibold text-sm">
+                {duplicateModal?.duplicates.length} duplicate number(s) found.
+              </p>
+              <p>
+                Only 1 order per phone number is allowed. You can copy and remove these duplicates below.
+              </p>
+            </div>
+          </div>
+
+          <div className="max-h-56 overflow-y-auto rounded-md border border-[#DFDBD2] bg-[#F6F4EF] p-3 dark:border-[#2E2D28] dark:bg-[#10100E] space-y-1.5">
+            <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#5C5A54] dark:text-[#9A968C]">
+              Duplicate Number(s) ({duplicateModal?.duplicates.length}):
+            </p>
+            {duplicateModal?.duplicates.map((d, idx) => (
+              <div
+                key={`${d.phoneNumber}-${idx}`}
+                className="flex items-center justify-between rounded-sm border border-[#DFDBD2] bg-white px-3 py-2 text-xs dark:border-[#2E2D28] dark:bg-[#181815]"
+              >
+                <span className="font-mono font-semibold tabular-nums text-[#141413] dark:text-[#F2EFE9]">
+                  {d.phoneNumber}
+                </span>
+                <span className="rounded-sm bg-[#B8860B]/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#7A5900] dark:text-[#E5B842]">
+                  Duplicate ({d.gbAmount} GB)
+                </span>
+              </div>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-[#DFDBD2] dark:border-[#2E2D28]">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={copyDuplicates}
+              className="gap-1.5"
+            >
+              {copiedDuplicates ? (
+                <>
+                  <Check className="h-3.5 w-3.5 text-[#1F5C45] dark:text-[#4FA886]" />
+                  <span>Copied!</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="h-3.5 w-3.5 text-[#5C5A54]" />
+                  <span>Copy</span>
+                </>
+              )}
+            </Button>
+            <Button
+              type="button"
+              size="sm"
+              onClick={copyAndRemoveDuplicates}
+              className="bg-[#C84B2A] hover:bg-[#A93A1E] text-white gap-1.5"
+            >
+              <Copy className="h-3.5 w-3.5" />
+              <span>Copy &amp; Remove Duplicates</span>
+            </Button>
           </div>
         </div>
       </Dialog>
