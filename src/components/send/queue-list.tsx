@@ -26,6 +26,9 @@ export interface Line {
   network: string;
   gbAmount: number;
   price: number | null;
+  verificationStatus?: "verified" | "unverified" | "checking";
+  isDuplicate?: boolean;
+  source?: "paste" | "manual";
 }
 
 export function QueueList({
@@ -195,6 +198,10 @@ export function QueueList({
             const isBigTime = l.network === "AIRTELTIGO_BIGTIME";
             const isPorted = isMtn && !isMtnPrefix(l.phoneNumber);
             const isUnavailable = unavailableIndices?.has(originalIndex);
+            const isVerified = l.verificationStatus === "verified";
+            const isUnverified = l.verificationStatus === "unverified";
+            const isChecking = l.verificationStatus === "checking";
+            const isDuplicate = Boolean(l.isDuplicate);
 
             return (
               <div
@@ -203,6 +210,10 @@ export function QueueList({
                   "group flex items-center gap-3 px-4 py-2.5 text-xs transition-colors",
                   isUnavailable
                     ? "bg-[#B3261E]/[0.06] dark:bg-[#E05A4F]/10"
+                    : isUnverified
+                    ? "bg-[#EAB308]/[0.08] dark:bg-[#EAB308]/[0.10]"
+                    : isVerified
+                    ? "bg-[#16A34A]/[0.05] dark:bg-[#22C55E]/[0.06]"
                     : "hover:bg-[#F6F4EF] dark:hover:bg-[#22221E]/60"
                 )}
               >
@@ -213,13 +224,45 @@ export function QueueList({
 
                 {/* Number & Flags */}
                 <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono font-semibold tabular-nums text-[#141413] dark:text-[#F2EFE9] text-xs sm:text-sm">
+                  <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                    <span
+                      className={cn(
+                        "font-mono font-semibold tabular-nums text-xs sm:text-sm",
+                        isUnverified
+                          ? "text-[#92400E] dark:text-[#FACC15]"
+                          : isVerified
+                          ? "text-[#166534] dark:text-[#4ADE80]"
+                          : "text-[#141413] dark:text-[#F2EFE9]"
+                      )}
+                    >
                       {l.phoneNumber}
                     </span>
                     {isUnavailable && (
                       <span className="rounded-sm border border-[#B3261E]/30 bg-[#B3261E]/10 px-1.5 py-0.5 font-mono text-[9px] font-semibold uppercase text-[#B3261E] dark:text-[#E05A4F]">
                         Disabled
+                      </span>
+                    )}
+                    {isVerified && !isUnavailable && (
+                      <span className="inline-flex items-center gap-1 rounded-sm border border-[#16A34A]/30 bg-[#16A34A]/10 px-1.5 py-0.5 font-mono text-[9px] font-semibold uppercase text-[#166534] dark:border-[#22C55E]/30 dark:bg-[#22C55E]/15 dark:text-[#4ADE80]">
+                        <CheckCircle2 className="h-2.5 w-2.5" strokeWidth={2} />
+                        Verified
+                      </span>
+                    )}
+                    {isUnverified && !isUnavailable && (
+                      <span className="inline-flex items-center gap-1 rounded-sm border border-[#EAB308]/40 bg-[#EAB308]/15 px-1.5 py-0.5 font-mono text-[9px] font-semibold uppercase text-[#854D0E] dark:border-[#FACC15]/40 dark:bg-[#FACC15]/15 dark:text-[#FACC15]">
+                        <AlertTriangle className="h-2.5 w-2.5" strokeWidth={2} />
+                        Unverified
+                      </span>
+                    )}
+                    {isChecking && !isUnavailable && (
+                      <span className="inline-flex items-center gap-1 rounded-sm border border-[#DFDBD2] bg-[#F6F4EF] px-1.5 py-0.5 font-mono text-[9px] font-medium uppercase text-[#5C5A54] dark:border-[#2E2D28] dark:bg-[#22221E] dark:text-[#9A968C]">
+                        <Loader2 className="h-2.5 w-2.5 animate-spin" strokeWidth={2} />
+                        Checking
+                      </span>
+                    )}
+                    {isDuplicate && !isUnavailable && (
+                      <span className="rounded-sm border border-[#C84B2A]/35 bg-[#C84B2A]/10 px-1.5 py-0.5 font-mono text-[9px] font-semibold uppercase text-[#C84B2A] dark:border-[#E2603C]/35 dark:bg-[#E2603C]/15 dark:text-[#E2603C]">
+                        Duplicate
                       </span>
                     )}
                     {isPorted && !isUnavailable && (
