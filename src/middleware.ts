@@ -84,7 +84,10 @@ export async function middleware(request: NextRequest) {
       pathname === "/privacy-policy" ||
       pathname === "/refund-policy" ||
       pathname === "/refunds" ||
-      pathname === "/cancellation-policy"
+      pathname === "/cancellation-policy" ||
+      pathname === "/about" ||
+      pathname === "/faq" ||
+      pathname === "/reviews"
     ) {
       return NextResponse.next();
     }
@@ -156,6 +159,9 @@ export async function middleware(request: NextRequest) {
     "refund-policy",
     "refunds",
     "cancellation-policy",
+    "about",
+    "faq",
+    "reviews",
     "maintenance",
     "icon.svg",
     "apple-icon.png",

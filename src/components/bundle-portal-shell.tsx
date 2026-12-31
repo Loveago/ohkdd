@@ -31,6 +31,7 @@ import {
 } from "lucide-react";
 import { BrandLogo } from "@/components/brand-logo";
 import { ThemeToggle } from "@/components/app-nav";
+import { InstallAppButton } from "@/components/pwa-install-prompt";
 import { NotificationCenter } from "@/components/notifications/notification-center";
 import { AnnouncementBar } from "@/components/announcement-bar";
 import { PopupAnnouncementModal, type PopupAnnouncementData } from "@/components/popup-announcement-modal";
@@ -316,6 +317,7 @@ export function BundlePortalShell({
 
           {/* okdata Support & Status Footer */}
           <div className="mt-6 pt-3.5 space-y-2.5 border-t border-[#DFDBD2] dark:border-[#2E2D28]">
+            <InstallAppButton />
             <Link
               href={isAdmin ? "/admin/chat" : "/dashboard/not-received"}
               className="group flex items-center justify-between p-2.5 rounded-md border border-[#DFDBD2] dark:border-[#2E2D28] bg-[#F6F4EF] dark:bg-[#22221E] hover:border-[#C84B2A] dark:hover:border-[#E2603C] transition-colors"
@@ -437,6 +439,7 @@ export function BundlePortalShell({
               </nav>
 
               <div className="pt-3 border-t border-[#DFDBD2] dark:border-[#2E2D28] mt-auto space-y-2.5">
+                <InstallAppButton />
                 <div className="flex items-center justify-between px-1">
                   <span className="font-mono text-[10px] uppercase tracking-wider text-[#5C5A54] dark:text-[#9A968C]">
                     Theme
@@ -484,6 +487,18 @@ export function BundlePortalShell({
                   okdata<span className="text-[#C84B2A] dark:text-[#E2603C]">.</span> © {new Date().getFullYear()}
                 </span>
                 <span>/</span>
+                <Link href="/about" target="_blank" className="hover:text-[#C84B2A] dark:hover:text-[#E2603C] transition-colors">
+                  About
+                </Link>
+                <span className="text-[#DFDBD2] dark:text-[#2E2D28]">·</span>
+                <Link href="/faq" target="_blank" className="hover:text-[#C84B2A] dark:hover:text-[#E2603C] transition-colors">
+                  FAQ
+                </Link>
+                <span className="text-[#DFDBD2] dark:text-[#2E2D28]">·</span>
+                <Link href="/reviews" target="_blank" className="hover:text-[#C84B2A] dark:hover:text-[#E2603C] transition-colors">
+                  Reviews
+                </Link>
+                <span className="text-[#DFDBD2] dark:text-[#2E2D28]">·</span>
                 <Link href="/terms" target="_blank" className="hover:text-[#C84B2A] dark:hover:text-[#E2603C] transition-colors">
                   Terms
                 </Link>

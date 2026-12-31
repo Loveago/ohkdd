@@ -16,10 +16,15 @@ import {
   ArrowRight,
   ArrowLeft,
   Store,
+  Info,
+  HelpCircle,
+  Star,
 } from "lucide-react";
 
+type ShellSlug = "about" | "faq" | "reviews" | "terms" | "refund-policy" | "privacy";
+
 interface LegalPageShellProps {
-  currentSlug: "terms" | "refund-policy" | "privacy";
+  currentSlug: ShellSlug;
   title: string;
   badge: string;
   lastUpdated: string;
@@ -28,6 +33,27 @@ interface LegalPageShellProps {
 }
 
 const LEGAL_TABS = [
+  {
+    slug: "about" as const,
+    code: "INFO-01",
+    href: "/about",
+    label: "About Us",
+    icon: Info,
+  },
+  {
+    slug: "faq" as const,
+    code: "INFO-02",
+    href: "/faq",
+    label: "FAQ",
+    icon: HelpCircle,
+  },
+  {
+    slug: "reviews" as const,
+    code: "INFO-03",
+    href: "/reviews",
+    label: "Reviews",
+    icon: Star,
+  },
   {
     slug: "terms" as const,
     code: "DOC-01",
@@ -112,7 +138,7 @@ function OriginStorefrontBanner() {
 function OriginStorefrontTabs({
   currentSlug,
 }: {
-  currentSlug: "terms" | "refund-policy" | "privacy";
+  currentSlug: ShellSlug;
 }) {
   const searchParams = useSearchParams();
   const fromSlug = searchParams?.get("from");
@@ -213,7 +239,9 @@ export function LegalPageShell({
             <div className="hidden sm:flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#5C5A54] dark:text-[#9A968C]">
               <ChevronRight className="h-3.5 w-3.5" strokeWidth={1.75} />
               <span className="text-[#141413] dark:text-[#F2EFE9]">
-                Legal &amp; Compliance
+                {currentSlug === "about" || currentSlug === "faq" || currentSlug === "reviews"
+                  ? "Company & Info"
+                  : "Legal & Compliance"}
               </span>
             </div>
           </div>
@@ -354,6 +382,39 @@ export function LegalPageShell({
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 font-mono text-[11px]">
+            <Link
+              href="/about"
+              className={`hover:text-[#141413] dark:hover:text-[#F2EFE9] transition-colors ${
+                currentSlug === "about"
+                  ? "font-semibold text-brand-500 dark:text-brand-400"
+                  : ""
+              }`}
+            >
+              About
+            </Link>
+            <span className="text-[#DFDBD2] dark:text-[#2E2D28]">/</span>
+            <Link
+              href="/faq"
+              className={`hover:text-[#141413] dark:hover:text-[#F2EFE9] transition-colors ${
+                currentSlug === "faq"
+                  ? "font-semibold text-brand-500 dark:text-brand-400"
+                  : ""
+              }`}
+            >
+              FAQ
+            </Link>
+            <span className="text-[#DFDBD2] dark:text-[#2E2D28]">/</span>
+            <Link
+              href="/reviews"
+              className={`hover:text-[#141413] dark:hover:text-[#F2EFE9] transition-colors ${
+                currentSlug === "reviews"
+                  ? "font-semibold text-brand-500 dark:text-brand-400"
+                  : ""
+              }`}
+            >
+              Reviews
+            </Link>
+            <span className="text-[#DFDBD2] dark:text-[#2E2D28]">/</span>
             <Link
               href="/terms"
               className={`hover:text-[#141413] dark:hover:text-[#F2EFE9] transition-colors ${

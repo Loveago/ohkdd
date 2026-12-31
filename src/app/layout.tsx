@@ -4,6 +4,7 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { ToastProvider } from "@/components/toast";
 import { NavigationProgress } from "@/components/navigation-progress";
+import { PwaInstallPrompt } from "@/components/pwa-install-prompt";
 
 const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -31,12 +32,22 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F6F4EF" },
+    { media: "(prefers-color-scheme: dark)", color: "#10100E" },
+  ],
 };
 
 export const metadata: Metadata = {
   title: "okdata. — Ghana Data Dispatch",
   description:
     "Ghana's precision data bundle dispatch platform for MTN, Telecel, and AirtelTigo.",
+  manifest: "/manifest.webmanifest",
+  appleWebApp: {
+    capable: true,
+    title: "okdata.",
+    statusBarStyle: "black-translucent",
+  },
   icons: {
     icon: [
       { url: "/icon.svg", type: "image/svg+xml" },
@@ -61,7 +72,10 @@ export default function RootLayout({
       <body className="min-h-screen overflow-x-hidden font-sans antialiased bg-[#F6F4EF] text-[#141413] dark:bg-[#10100E] dark:text-[#F2EFE9]">
         <NavigationProgress />
         <ThemeProvider>
-          <ToastProvider>{children}</ToastProvider>
+          <ToastProvider>
+            {children}
+            <PwaInstallPrompt />
+          </ToastProvider>
         </ThemeProvider>
       </body>
     </html>
